@@ -35,7 +35,9 @@ Loosecopy is a small, independently-run tool. It has no user accounts: pasted te
 - [Jargon Checker](https://loosecopy.com/jargon-checker): Flags corporate jargon and buzzwords that don't translate well for a global audience.
 - [Markdown Cleanup Checker](https://loosecopy.com/markdown-cleanup-checker): Catches markdown formatting that won't render correctly when pasted into Twitter or LinkedIn.
 - [Hidden Character Checker](https://loosecopy.com/hidden-character-checker): Finds invisible characters (zero-width spaces, look-alike spaces such as U+202F) and full-width punctuation left by Chinese, Japanese or Korean keyboards, and copies a cleaned version.
-- [Number & Unit Checker](https://loosecopy.com/number-unit-checker): Checks that big numbers and units convert correctly for a global audience.
+- [Lakh & Crore to Million Converter](https://loosecopy.com/number-unit-checker): Type any figure (1.89 crore, 12,10,00,000, 121000000, 3.5 million, 3억, 2.5亿) and get it in millions, in words in both the Indian and international systems, with both comma styles, plus a checker that finds lakh/crore/만/億 figures in a draft.
+- [X (Twitter) Character Counter](https://loosecopy.com/x-character-counter): Counts a post exactly the way X does (links count as 23; Chinese, Japanese, Korean characters and emoji count as 2), explains the difference from what you see, marks where 280 runs out, and splits longer text into a numbered thread that keeps line breaks.
+- [ChatGPT Text Cleaner](https://loosecopy.com/chatgpt-text-cleaner): Paste an AI answer and get plain text for LinkedIn or X: removes Markdown marks (**, ###), a leftover chatbot intro or sign-off line, invisible characters and extra spaces, without changing any words; shows every change.
 - [Privacy-Leak Checker](https://loosecopy.com/privacy-leak-checker): Flags anything in a draft you might not mean to publish.
 - [Readability Score](https://loosecopy.com/readability-score): Scores how hard a draft is to read.
 - [Reads Like a Translation](https://loosecopy.com/reads-like-a-translation): Flags phrasing that reads like a stiff translation rather than natural English.

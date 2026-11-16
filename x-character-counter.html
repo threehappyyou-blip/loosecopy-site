@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('lc_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}try{var f=localStorage.getItem('lc_fontscale');if(f&&f!=='100'){document.documentElement.setAttribute('data-fontsize',f);}}catch(e){}})();</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X (Twitter) Character Counter: Counts Like X — Loosecopy</title>
+<meta name="description" content="Count your post the way X does: links as 23, Korean, Japanese, Chinese and emoji as 2. See where 280 ends and split the rest into a thread.">
+<link rel="canonical" href="https://loosecopy.com/x-character-counter">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://loosecopy.com/x-character-counter">
+<meta property="og:title" content="X (Twitter) Character Counter: Counts Like X — Loosecopy">
+<meta property="og:description" content="Count your post the way X does: links as 23, Korean, Japanese, Chinese and emoji as 2. See where 280 ends and split the rest into a thread.">
+<meta property="og:image" content="https://loosecopy.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="X (Twitter) Character Counter: Counts Like X — Loosecopy">
+<meta name="twitter:description" content="Count your post the way X does: links as 23, Korean, Japanese, Chinese and emoji as 2. See where 280 ends and split the rest into a thread.">
+<meta name="twitter:image" content="https://loosecopy.com/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F7FB; --paper-card:#FFFFFF; --ink:#14161F; --ink-soft:#667085;
+    --redline:#B91C1C; --redline-wash:#FDE8E8; --bluepencil:#1D4ED8; --bluepencil-wash:#E0EAFF; --border:#E3E6EE; --accent:#4F46E5; --accent-hover:#4338CA; --accent-wash:#EEF0FF; --amber:#B45309; --amber-wash:#FEF3C7; --orange-wash:#F3D9C4;
+    --max:820px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  a{color:var(--bluepencil);}
+  :focus-visible{outline:2px solid var(--bluepencil);outline-offset:3px;}
+  h1,h2{font-family:'Sora',sans-serif;font-weight:500;line-height:1.15;margin:0;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  header{padding:26px 0;}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .wordmark{font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:700;}
+  .wordmark em{font-style:normal;color:var(--accent);}
+  .wordmark a{color:inherit;text-decoration:none;}
+  .back{font-size:0.9rem;color:var(--ink-soft);text-decoration:none;}
+  .header-links{display:flex;align-items:center;gap:16px;}
+  .support-link{font-size:0.85rem;color:var(--ink-soft);text-decoration:none;font-weight:600;}
+  .support-link:hover{text-decoration:underline;}
+  .support-text{}
+  @media (max-width:480px){ .support-text{display:none;} .back{display:none;} header .wrap{gap:12px;} }
+
+  main{padding:20px 0 80px;}
+  h1{font-size:clamp(1.6rem,4vw,2.1rem);margin-bottom:8px;}
+  .lede{color:var(--ink-soft);margin:0 0 28px;max-width:64ch;}
+
+  textarea{
+    width:100%; min-height:200px; padding:16px; border:1px solid var(--border);
+    background:var(--paper-card); border-radius:10px; font-family:'Inter',sans-serif;
+    font-size:1rem; color:var(--ink); resize:vertical;
+  }
+  .row{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap;}
+  .muted{color:var(--ink-soft); font-size:0.88rem;}
+
+  .btn-primary{
+    background:var(--accent); color:var(--paper-card); border:none;
+    padding:13px 22px; border-radius:10px; font-family:'Inter',sans-serif;
+    font-weight:600; font-size:1rem; cursor:pointer;
+  }
+  .btn-primary:hover{background:var(--accent-hover);}
+
+  .results{display:none; margin-top:36px;}
+  .verdict{
+    background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
+    padding:16px 18px; margin-bottom:20px; font-size:0.98rem;
+  }
+  .verdict strong{display:block; font-family:'Sora',sans-serif; font-size:1.15rem; font-weight:500; margin-bottom:4px;}
+  .stat-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;}
+  .stat{
+    background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
+    padding:10px 16px; font-size:0.88rem; color:var(--ink-soft); flex:1 1 140px;
+  }
+  .stat b{display:block; font-family:'Sora',sans-serif; font-size:1.3rem; color:var(--ink); font-weight:500;}
+  .highlighted{
+    white-space:pre-wrap; background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
+    padding:16px 18px; font-size:0.96rem; line-height:1.75; margin-bottom:16px;
+  }
+  mark.hc-invisible{background:var(--redline-wash); border-bottom:2px solid var(--redline); font-family:'Space Mono',monospace; font-size:0.72em; padding:0 3px; border-radius:4px;}
+  mark.hc-space, mark.hc-spacing{background:var(--bluepencil-wash); border-bottom:2px solid var(--bluepencil); padding:0 2px;}
+  mark.hc-fullwidth{background:var(--accent-wash); border-bottom:2px solid var(--accent);}
+  .legend{font-size:0.82rem; color:var(--ink-soft); margin:-6px 0 20px;}
+  .legend span{padding:1px 6px; border-radius:10px; margin-right:4px; color:var(--ink);}
+  .legend .hc-l-invisible{background:var(--redline-wash); border-bottom:2px solid var(--redline);}
+  .legend .hc-l-space{background:var(--bluepencil-wash); border-bottom:2px solid var(--bluepencil);}
+  .legend .hc-l-fullwidth{background:var(--accent-wash); border-bottom:2px solid var(--accent);}
+
+  .findings{margin-bottom:20px;}
+  .finding{
+    background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
+    padding:10px 14px; margin-bottom:8px; font-size:0.92rem;
+  }
+  .finding .ftag{
+    display:inline-block; font-family:'Space Mono',monospace; font-size:0.7rem; text-transform:uppercase;
+    padding:2px 7px; border-radius:10px; margin-right:8px; border:1px solid var(--border); color:var(--ink-soft);
+  }
+  .finding .ftag.invisible{border-color:var(--redline); color:var(--redline);}
+  .finding .ftag.space, .finding .ftag.spacing{border-color:var(--bluepencil); color:var(--bluepencil);}
+  .finding .ftag.fullwidth{border-color:var(--accent); color:var(--accent);}
+  .finding .cnt{float:right; font-weight:600; color:var(--ink-soft); margin-left:10px;}
+  .finding .orig{font-family:'Space Mono',monospace; color:var(--ink);}
+  .finding .note{display:block; margin-top:4px; color:var(--ink-soft); font-size:0.88rem;}
+
+  .callout{background:var(--bluepencil-wash); border-radius:10px; padding:16px 18px; font-size:0.92rem;}
+  .callout a{color:var(--bluepencil); font-weight:600;}
+  .disclaimer{font-size:0.82rem; color:var(--ink-soft); margin-top:24px; line-height:1.6;}
+  .source-note{font-size:0.8rem; color:var(--ink-soft); margin-top:8px; line-height:1.6;}
+  .source-note a{color:var(--bluepencil);}
+  .cleaned{margin:4px 0 20px;}
+  .cleaned h2{font-size:1.05rem; margin-bottom:8px;}
+  .cleaned textarea{min-height:120px; background:var(--paper);}
+  .btn-secondary{background:var(--paper-card); color:var(--ink); border:1px solid var(--border); padding:10px 18px; border-radius:10px; font-family:'Inter',sans-serif; font-weight:600; font-size:0.95rem; cursor:pointer;}
+  .btn-secondary:hover{border-color:var(--accent); color:var(--accent);}
+
+  /* Dark mode: manual toggle (data-theme attribute) layers over OS preference. lc_theme in localStorage. */
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0E1016; --paper-card:#171A24; --ink:#ECEDF3; --ink-soft:#9299AC;
+      --redline:#F87171; --redline-wash:#3A2020; --bluepencil:#60A5FA; --bluepencil-wash:#1E293F;
+      --border:#2A2E3C; --accent:#818CF8; --accent-hover:#A5B4FC; --accent-wash:#1E1F38; --amber:#FBBF24; --amber-wash:#3A2E12; --orange-wash:#3B2414; --good:#4ADE80; --good-wash:#16301F;
+    }
+    :root:not([data-theme="light"]) .btn-primary:hover{ background:var(--accent-hover); color:#0E1016; }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0E1016; --paper-card:#171A24; --ink:#ECEDF3; --ink-soft:#9299AC;
+    --redline:#F87171; --redline-wash:#3A2020; --bluepencil:#60A5FA; --bluepencil-wash:#1E293F;
+    --border:#2A2E3C; --accent:#818CF8; --accent-hover:#A5B4FC; --accent-wash:#1E1F38; --amber:#FBBF24; --amber-wash:#3A2E12; --orange-wash:#3B2414; --good:#4ADE80; --good-wash:#16301F;
+  }
+  :root[data-theme="dark"] .btn-primary:hover{ background:var(--accent-hover); color:#0E1016; }
+  .theme-toggle{background:none;border:1px solid var(--border);color:var(--ink-soft);border-radius:10px;width:30px;height:30px;font-size:0.95rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0;}
+  .theme-toggle:hover{border-color:var(--bluepencil);color:var(--bluepencil);}
+  :root[data-fontsize="87.5"]{font-size:87.5%;}
+  :root[data-fontsize="112.5"]{font-size:112.5%;}
+  :root[data-fontsize="125"]{font-size:125%;}
+  .fontsize-btn{font-weight:700;}
+  .theme-toggle:disabled{opacity:0.35;cursor:default;}
+  .lc-all-checks{margin-top:44px; padding-top:24px; border-top:1px solid var(--border);}
+  .lc-all-checks h2{font-size:1.15rem; margin-bottom:4px;}
+  .lc-all-checks > p{margin:0 0 16px;}
+  .lc-ac-groups{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:16px 24px;}
+  .lc-ac-group h3{font-family:'Inter',sans-serif; font-size:0.78rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 6px;}
+  .lc-ac-group ul{list-style:none; margin:0; padding:0;}
+  .lc-ac-group li{font-size:0.92rem; padding:3px 0;}
+  .lc-ac-group a{text-decoration:none;}
+  .lc-ac-group a:hover{text-decoration:underline;}
+  .lc-ac-group [aria-current]{color:var(--ink); font-weight:600;}
+  mark{color:inherit;}
+
+  /* ---- Explainer, examples & FAQ below the tool (SEO round 2026-11) ---- */
+  .lc-more{margin-top:44px;}
+  .lc-more h2{font-size:1.25rem; margin:34px 0 10px;}
+  .lc-more h3{font-size:1rem; margin:20px 0 6px;}
+  .lc-more p, .lc-more li{font-size:0.95rem; line-height:1.65;}
+  .lc-more ul{padding-left:20px; margin:8px 0;}
+  .lc-more li{margin:4px 0;}
+  .lc-more code{font-family:'Space Mono',monospace; font-size:0.86em; background:var(--paper-card); border:1px solid var(--border); border-radius:6px; padding:1px 5px; overflow-wrap:anywhere;}
+  .lc-ex{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0;}
+  .lc-ex > div{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.92rem; overflow-wrap:anywhere;}
+  .lc-ex .lc-ex-h{display:block; font-size:0.74rem; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px;}
+  @media (max-width:560px){ .lc-ex{grid-template-columns:1fr;} }
+
+  /* ---- Single-job tools (2026-11-16): ChatGPT text cleaner, X character counter ---- */
+  .tool-label{display:block; font-weight:600; font-size:0.92rem; margin-bottom:6px;}
+  .btn-primary:disabled{opacity:0.5; cursor:not-allowed;}
+  .cl-status{margin:8px 0 0;}
+  .cl-out{margin-top:20px;}
+  .cl-out[hidden], .xc-why[hidden], .xc-over[hidden], .xc-thread[hidden], .xc-open[hidden]{display:none;}
+  .cl-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:8px;}
+  .cl-head h2{font-size:1.1rem;}
+  #output{min-height:170px; background:var(--paper);}
+  .cl-counts{font-size:0.88rem; color:var(--ink-soft); margin:8px 0 12px;}
+  .cl-counts a{color:var(--bluepencil); font-weight:600;}
+  .cl-details{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:16px;}
+  .cl-details summary{cursor:pointer; font-weight:600; font-size:0.94rem; min-height:28px;}
+  .cl-cats{list-style:none; padding:0; margin:10px 0; display:flex; flex-direction:column; gap:6px; font-size:0.88rem;}
+  .cl-cats label{display:flex; gap:8px; align-items:flex-start; cursor:pointer;}
+  .cl-cats input{margin-top:3px;}
+  .lc-diff{white-space:pre-wrap; word-break:break-word; background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.87rem; line-height:1.7; max-height:300px; overflow:auto;}
+  .lc-diff[hidden]{display:none;}
+  .lc-diff del{background:var(--redline-wash); color:var(--redline); text-decoration:line-through;}
+  .lc-diff ins{background:var(--good-wash, #E3F6E8); color:var(--good, #166534); text-decoration:none;}
+  .lc-diff .lc-code{font-family:'Space Mono',monospace; font-size:0.78em;}
+  .lc-diff .lc-gap{color:var(--ink-soft);}
+  .xc-meter{margin:12px 0 0; padding:12px 16px; background:var(--paper-card); border:1px solid var(--border); border-radius:10px;}
+  .xc-num{font-family:'Sora',sans-serif; font-size:2rem; font-weight:600; line-height:1.1; color:var(--ink);}
+  .xc-of{font-size:1rem; color:var(--ink-soft); font-weight:500;}
+  .xc-bar{height:8px; background:var(--paper); border:1px solid var(--border); border-radius:99px; overflow:hidden; margin:8px 0 6px;}
+  .xc-bar span{display:block; height:100%; width:0; background:var(--accent);}
+  .xc-meter.is-near .xc-bar span{background:var(--amber);}
+  .xc-meter.is-over .xc-bar span{background:var(--redline);}
+  .xc-meter.is-over #xcCount{color:var(--redline);}
+  .xc-left{margin:0; font-size:0.92rem; color:var(--ink);}
+  .xc-why{margin:10px 0 0; padding:10px 14px; background:var(--bluepencil-wash); border-radius:10px; font-size:0.9rem; color:var(--ink);}
+  .xc-over, .xc-thread{margin-top:20px;}
+  .xc-over h2, .xc-thread h2{font-size:1.05rem; margin-bottom:8px;}
+  .xc-preview{white-space:pre-wrap; word-break:break-word; background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; font-size:0.95rem; line-height:1.6;}
+  mark.xc-cut{background:var(--redline-wash); color:var(--ink); text-decoration:line-through; text-decoration-color:var(--redline);}
+  .xc-part{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-top:8px;}
+  .xc-part-text{white-space:pre-wrap; word-break:break-word; font-size:0.94rem;}
+  .xc-part-row{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;}
+  .xc-actions{margin-top:18px;}
+  a.xc-open{text-decoration:none; display:inline-flex; align-items:center;}
+  .xc-else{margin:10px 0 20px;}
+</style>
+<!-- Google AdSense (Auto ads) -- reuses the same publisher account as poppopmake.com; confirm ca-pub-4993996708537660 is correct before this goes live -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4993996708537660" crossorigin="anonymous"></script>
+<script type="application/ld+json" data-lc="app">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "X (Twitter) Character Counter",
+ "url": "https://loosecopy.com/x-character-counter",
+ "description": "Count your post the way X does: links as 23, Korean, Japanese, Chinese and emoji as 2. See where 280 ends and split the rest into a thread.",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "Any",
+ "browserRequirements": "Requires JavaScript",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Loosecopy",
+  "url": "https://loosecopy.com/"
+ }
+}
+</script>
+<script type="application/ld+json" data-lc="faq">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why does X say my post is too long when it’s under 280 characters?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because X weighs characters. Chinese, Japanese and Korean characters and emoji count as 2 each, and every link counts as 23, so a post can look shorter than 280 and still be over the limit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do emojis count as 2 characters on X?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Every emoji counts as 2, including emoji made from several pieces, like 👨‍👩‍👧, and emoji with a skin tone."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many Korean or Japanese characters fit in a post on X?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "140. Each Korean, Japanese or Chinese character counts as 2 toward the 280 limit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How are links counted on X?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Every link counts as 23 characters, no matter how long or short it is."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do spaces and line breaks count on X?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Each space and each line break counts as 1."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="wordmark"><a href="/">Loose<em>copy</em></a></div>
+    <div class="header-links">
+      <button id="fontDec" class="theme-toggle fontsize-btn" type="button" aria-label="Decrease text size" title="Decrease text size">A&minus;</button>
+      <button id="fontInc" class="theme-toggle fontsize-btn" type="button" aria-label="Increase text size" title="Increase text size">A+</button>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">&#9790;</button>
+      <a class="support-link" href="https://ko-fi.com/poppopmake" target="_blank" rel="noopener">&#9749;<span class="support-text"> Support</span></a>
+      <a class="back" href="/">&larr; back to home</a>
+    </div>
+  </div>
+</header>
+
+<script>(function(){
+  var btn = document.getElementById('themeToggle');
+  if(!btn) return;
+  function current(){
+    var attr = document.documentElement.getAttribute('data-theme');
+    if(attr === 'dark') return 'dark';
+    if(attr === 'light') return 'light';
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function paint(){
+    var mode = current();
+    btn.innerHTML = mode === 'dark' ? '&#9728;' : '&#9790;';
+    btn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.setAttribute('title', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  paint();
+  btn.addEventListener('click', function(){
+    var next = current() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('lc_theme', next); }catch(e){}
+    paint();
+  });
+})();</script>
+
+
+<script>(function(){
+  var dec = document.getElementById('fontDec');
+  var inc = document.getElementById('fontInc');
+  if(!dec || !inc) return;
+  var STEPS = ['87.5','100','112.5','125'];
+  function currentStep(){
+    var v = document.documentElement.getAttribute('data-fontsize');
+    var i = STEPS.indexOf(v);
+    return i === -1 ? 1 : i;
+  }
+  function apply(i){
+    i = Math.max(0, Math.min(STEPS.length - 1, i));
+    var step = STEPS[i];
+    if(step === '100'){
+      document.documentElement.removeAttribute('data-fontsize');
+      try{ localStorage.removeItem('lc_fontscale'); }catch(e){}
+    } else {
+      document.documentElement.setAttribute('data-fontsize', step);
+      try{ localStorage.setItem('lc_fontscale', step); }catch(e){}
+    }
+    dec.disabled = (i === 0);
+    inc.disabled = (i === STEPS.length - 1);
+  }
+  apply(currentStep());
+  dec.addEventListener('click', function(){ apply(currentStep() - 1); });
+  inc.addEventListener('click', function(){ apply(currentStep() + 1); });
+})();</script>
+
+
+<main class="wrap">
+  <h1>X (Twitter) character counter</h1>
+  <p class="lede">Most counters count what you see. X doesn’t: every link counts as 23, and Chinese, Japanese and Korean characters and emoji count as 2. This one counts exactly the way X does, so “too long” never surprises you — and it turns anything longer into a thread.</p>
+
+  <label class="tool-label" for="input">Your post</label>
+  <textarea id="input" placeholder="Type or paste your post…"></textarea>
+  <div class="xc-meter" id="xcMeter">
+    <div class="xc-num"><span id="xcCount">0</span><span class="xc-of"> / 280</span></div>
+    <div class="xc-bar" aria-hidden="true"><span id="xcFill"></span></div>
+    <p class="xc-left" id="xcLeft" aria-live="polite">280 characters left</p>
+  </div>
+  <p class="xc-why" id="xcWhy" hidden></p>
+  <div class="xc-over" id="xcOver" hidden>
+    <h2>This part won’t fit</h2>
+    <div class="xc-preview" id="xcPreview"></div>
+  </div>
+  <div class="xc-thread" id="xcThread" hidden>
+    <h2>As a thread</h2>
+    <p class="muted">Post part 1, then reply to it with part 2, and so on. Your line breaks are kept.</p>
+    <div id="xcParts"></div>
+  </div>
+  <div class="row xc-actions">
+    <button type="button" class="btn-primary" id="xcCopy" disabled>Copy post</button>
+    <a class="btn-secondary xc-open" id="xcOpen" href="https://x.com/intent/tweet" target="_blank" rel="noopener" hidden>Open X with this text →</a>
+  </div>
+  <p class="muted xc-else" id="xcElse"></p>
+  <div class="callout">Want the wording checked too? <a href="/app" class="lc-handoff">Run all 21 checks on this text →</a></div>
+
+  <p class="disclaimer">Counts follow <a href="https://docs.x.com/fundamentals/counting-characters" target="_blank" rel="noopener">X’s published counting rules</a> for the standard 280-character limit. X Premium accounts can post longer, but most people can’t. The count runs in your browser; nothing you type is sent anywhere.</p>
+
+  <section class="lc-more" aria-label="About this X character counter">
+  <h2>How X counts characters</h2>
+<ul>
+<li><b>Every link counts as 23</b>, however long or short it is.</li>
+<li><b>Chinese, Japanese and Korean characters count as 2</b> each, so a post written only in Korean fits 140 characters, not 280.</li>
+<li><b>Every emoji counts as 2</b>, including emoji built from several pieces, like 👨‍👩‍👧, or a thumbs-up with a skin tone.</li>
+<li><b>Latin, Cyrillic, Greek, Arabic, Hebrew, Hindi and Thai letters count as 1</b>, and so do spaces and line breaks.</li>
+<li><b>A few symbols count as 2</b>, such as the single-character ellipsis …, while three typed dots count as 3.</li>
+</ul>
+  <h2>Why other counters get it wrong</h2>
+<p>Most character counters count what you see, or the way programming languages store text, where one emoji can count as 2, 4 or even 8. Neither matches X. If you write in Korean, Japanese or Chinese, or use emoji and links, an ordinary counter can say there’s room when X will refuse the post. This counter also shows why its number differs from what you see, and marks exactly where the 280 runs out.</p>
+  <h2>Examples</h2>
+<div class="lc-ex"><div><span class="lc-ex-h">You write</span>안녕하세요 (5 characters)</div><div><span class="lc-ex-h">X counts</span>10</div></div><div class="lc-ex"><div><span class="lc-ex-h">You write</span>Hello 👋 (7 characters)</div><div><span class="lc-ex-h">X counts</span>8</div></div><div class="lc-ex"><div><span class="lc-ex-h">You write</span>a 60-character link</div><div><span class="lc-ex-h">X counts</span>23</div></div><div class="lc-ex"><div><span class="lc-ex-h">You write</span>👨‍👩‍👧 (one family emoji)</div><div><span class="lc-ex-h">X counts</span>2</div></div>
+  <h2>Questions people ask</h2>
+  <h3>Why does X say my post is too long when it’s under 280 characters?</h3>
+  <p>Because X weighs characters. Chinese, Japanese and Korean characters and emoji count as 2 each, and every link counts as 23, so a post can look shorter than 280 and still be over the limit.</p>
+  <h3>Do emojis count as 2 characters on X?</h3>
+  <p>Yes. Every emoji counts as 2, including emoji made from several pieces, like 👨‍👩‍👧, and emoji with a skin tone.</p>
+  <h3>How many Korean or Japanese characters fit in a post on X?</h3>
+  <p>140. Each Korean, Japanese or Chinese character counts as 2 toward the 280 limit.</p>
+  <h3>How are links counted on X?</h3>
+  <p>Every link counts as 23 characters, no matter how long or short it is.</p>
+  <h3>Do spaces and line breaks count on X?</h3>
+  <p>Yes. Each space and each line break counts as 1.</p>
+  </section>
+  <nav class="lc-all-checks" aria-labelledby="lcAllChecksTitle">
+    <h2 id="lcAllChecksTitle">All 21 free checks</h2>
+    <p class="muted">Same rules every time, no AI, nothing leaves your browser. <a href="/app" class="lc-handoff">Or run all of them at once →</a></p>
+    <div class="lc-ac-groups">
+      <div class="lc-ac-group"><h3>Sounds like you</h3><ul>
+        <li><a href="/ai-authenticity-checker">Sounds like AI</a></li>
+        <li><a href="/structural-ai-tell-checker">Structural AI tells</a></li>
+        <li><a href="/sounds-generic">Too generic</a></li>
+        <li><a href="/reads-like-a-translation">Reads stiff or translated</a></li>
+        <li><a href="/jargon-checker">Jargon &amp; acronyms</a></li>
+        <li><a href="/passive-voice-checker">Passive voice</a></li>
+        <li><a href="/rhetorical-question-checker">Rhetorical questions</a></li>
+        <li><a href="/absolute-claims-checker">Overconfident claims</a></li>
+      </ul></div>
+      <div class="lc-ac-group"><h3>Fits the platform</h3><ul>
+        <li><a href="/hook-checker">Opening line</a></li>
+        <li><a href="/hashtag-checker">Hashtags</a></li>
+        <li><a href="/emoji-checker">Emoji</a></li>
+        <li><a href="/link-placement-checker">Link placement</a></li>
+        <li><a href="/wall-of-text-checker">Wall of text</a></li>
+        <li><a href="/readability-score">Readability</a></li>
+        <li><a href="/markdown-cleanup-checker">Leftover formatting</a></li>
+        <li><a href="/hidden-character-checker">Hidden characters</a></li>
+      </ul></div>
+      <div class="lc-ac-group"><h3>Clear &amp; accurate</h3><ul>
+        <li><a href="/unattributed-stat-checker">Unsourced stats</a></li>
+        <li><a href="/number-unit-checker">Big numbers &amp; units</a></li>
+        <li><a href="/date-format-checker">Ambiguous dates</a></li>
+        <li><a href="/time-ambiguity-checker">Ambiguous times</a></li>
+      </ul></div>
+      <div class="lc-ac-group"><h3>Safe to post</h3><ul>
+        <li><a href="/privacy-leak-checker">Privacy leaks</a></li>
+      </ul></div>
+    </div>
+  </nav>
+</main>
+
+<script>
+// ---- engine: copied verbatim from app.html (parity test: verify_1116 parity) ----
+function cfEscapeHtml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function lcEsc(s){ return cfEscapeHtml(String(s)).replace(/"/g, '&quot;'); }
+const LC_X_LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+const LC_X_URL_RE = /\bhttps?:\/\/[^\s<>"')\]]+|\bwww\.[^\s<>"')\]]+|\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:com|net|org|io|co|dev|app|ai|me|info|biz|us|uk|ca|kr|jp|in|de|fr|au|xyz|so|gg|ly|tv|fm|sh|to|site|store|tech|blog)\b(?:\/[^\s<>"')\]]*)?/gi;
+const LC_EMOJI_SEQ_RE = /\p{Regional_Indicator}{2}|[#*0-9]️?⃣|\p{Extended_Pictographic}(?:️|\p{Emoji_Modifier})?(?:‍\p{Extended_Pictographic}(?:️|\p{Emoji_Modifier})?)*/gu;
+function lcXWeight(cp){
+  for (let i = 0; i < LC_X_LIGHT.length; i++){ if (cp >= LC_X_LIGHT[i][0] && cp <= LC_X_LIGHT[i][1]) return 1; }
+  return 2;
+}
+function lcXPlain(s){
+  let total = 0, last = 0, m;
+  const re = new RegExp(LC_EMOJI_SEQ_RE.source, 'gu');
+  while ((m = re.exec(s)) !== null){
+    for (const ch of s.slice(last, m.index)) total += lcXWeight(ch.codePointAt(0));
+    const seq = m[0];
+    // A lone text-style symbol in the 1-weight range (©, ®) only counts as an emoji when it carries U+FE0F.
+    total += (Array.from(seq).length === 1 && lcXWeight(seq.codePointAt(0)) === 1) ? 1 : 2;
+    last = m.index + seq.length;
+  }
+  for (const ch of s.slice(last)) total += lcXWeight(ch.codePointAt(0));
+  return total;
+}
+function lcXUrls(s){
+  const out = []; let m;
+  const re = new RegExp(LC_X_URL_RE.source, 'gi');
+  while ((m = re.exec(s)) !== null){
+    if (s[m.index - 1] === '@') continue;
+    const url = m[0].replace(/[.,;:!?'")\]]+$/, '');
+    if (!url){ re.lastIndex = m.index + 1; continue; }
+    out.push({ index: m.index, text: url });
+    re.lastIndex = m.index + url.length;
+  }
+  return out;
+}
+function lcXLength(text){
+  if (!text) return 0;
+  const s = text.normalize('NFC');
+  let total = 0, cursor = 0;
+  lcXUrls(s).forEach(u => { total += lcXPlain(s.slice(cursor, u.index)) + 23; cursor = u.index + u.text.length; });
+  return total + lcXPlain(s.slice(cursor));
+}
+function lcGraphemes(s){
+  try { if (window.Intl && Intl.Segmenter) return Array.from(new Intl.Segmenter(undefined, { granularity:'grapheme' }).segment(s), x => x.segment); } catch (e) {}
+  return Array.from(s);
+}
+function lcTakeWithin(s, budget, lenFn){
+  let out = '';
+  for (const g of lcGraphemes(s)){ if (lenFn(out + g) > budget) break; out += g; }
+  return out || lcGraphemes(s)[0];
+}
+// ---- end engine ----
+
+// X character counter: the count X itself will use (same engine as "Copy for X" on loosecopy.com/app),
+// why it differs from what you see, where 280 runs out, and the rest as a thread that keeps your line breaks.
+(function(){
+  var LIMIT = 280;
+  var input = document.getElementById('input'), meter = document.getElementById('xcMeter'), countEl = document.getElementById('xcCount');
+  var fill = document.getElementById('xcFill'), leftEl = document.getElementById('xcLeft'), whyEl = document.getElementById('xcWhy');
+  var overBox = document.getElementById('xcOver'), preview = document.getElementById('xcPreview'), threadBox = document.getElementById('xcThread');
+  var partsEl = document.getElementById('xcParts'), copyBtn = document.getElementById('xcCopy'), openA = document.getElementById('xcOpen'), elseEl = document.getElementById('xcElse');
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function s(n, one, many){ return n + ' ' + (n === 1 ? one : many); }
+  // Why X's number isn't what you see — adds up to lcXLength(text) exactly.
+  function breakdown(text){
+    var str = text.normalize('NFC'), b = { links:0, wide:0, emoji:0, normal:0 }, cursor = 0;
+    function tally(part){
+      var last = 0, m, re = new RegExp(LC_EMOJI_SEQ_RE.source, 'gu');
+      function plain(t){ for (var ch of t){ if (lcXWeight(ch.codePointAt(0)) === 2) b.wide++; else b.normal++; } }
+      while ((m = re.exec(part)) !== null){
+        plain(part.slice(last, m.index));
+        var seq = m[0];
+        if (Array.from(seq).length === 1 && lcXWeight(seq.codePointAt(0)) === 1) b.normal++; else b.emoji++;
+        last = m.index + seq.length;
+      }
+      plain(part.slice(last));
+    }
+    lcXUrls(str).forEach(function (u){ tally(str.slice(cursor, u.index)); b.links++; cursor = u.index + u.text.length; });
+    tally(str.slice(cursor));
+    b.total = b.links * 23 + b.wide * 2 + b.emoji * 2 + b.normal;
+    return b;
+  }
+  // The longest start of the text X would still accept (never cuts an emoji or a Korean syllable in half).
+  function fitEnd(text){
+    var g = lcGraphemes(text), ends = [], acc = 0;
+    g.forEach(function (x){ acc += x.length; ends.push(acc); });
+    var lo = 0, hi = g.length;
+    while (lo < hi){
+      var mid = Math.ceil((lo + hi) / 2);
+      if (lcXLength(text.slice(0, ends[mid - 1])) <= LIMIT) lo = mid; else hi = mid - 1;
+    }
+    var end = lo ? ends[lo - 1] : 0;
+    // X counts a link as one block of 23, so never cut through one: if the cut lands inside a link, the whole link moves to the part that won't fit.
+    lcXUrls(text).forEach(function (u){ if (end > u.index && end < u.index + u.text.length) end = u.index; });
+    return end;
+  }
+  // Thread parts of at most 280 by X's count, numbered (1/n); line breaks inside a part stay put.
+  function splitThread(text){
+    var budget = LIMIT - 9, toks = text.trim().split(/(\s+)/), parts = [], cur = '';
+    toks.forEach(function (tok){
+      if (!tok) return;
+      if (lcXLength((cur + tok).replace(/\s+$/, '')) <= budget){ cur += tok; return; }
+      if (/^\s+$/.test(tok)){ if (cur.trim()) parts.push(cur.replace(/\s+$/, '')); cur = ''; return; }
+      if (cur.trim()) parts.push(cur.replace(/\s+$/, ''));
+      var w = tok;
+      while (lcXLength(w) > budget){ var head = lcTakeWithin(w, budget, lcXLength); parts.push(head); w = w.slice(head.length); }
+      cur = w;
+    });
+    if (cur.trim()) parts.push(cur.replace(/\s+$/, ''));
+    return parts.map(function (p, i){ return p.replace(/^\s+/, '') + ' (' + (i + 1) + '/' + parts.length + ')'; });
+  }
+  function copy(text, btn, label){
+    var done = function(){ btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent = label; }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){});
+  }
+  function render(){
+    var text = input.value, n = lcXLength(text), has = !!text.trim();
+    countEl.textContent = fmt(n);
+    fill.style.width = Math.min(100, n / LIMIT * 100) + '%';
+    meter.classList.toggle('is-over', n > LIMIT);
+    meter.classList.toggle('is-near', n > LIMIT - 20 && n <= LIMIT);
+    leftEl.textContent = !has ? '280 characters left' : n <= LIMIT ? (LIMIT - n) + ' left — it fits in one post.' : 'Over by ' + (n - LIMIT) + '. Trim it, or post it as the thread below.';
+    if (has){
+      var b = breakdown(text), seen = lcGraphemes(text).length, bits = [];
+      if (b.links) bits.push(s(b.links, 'link', 'links') + ' × 23 = ' + b.links * 23);
+      if (b.wide) bits.push(s(b.wide, 'Chinese, Japanese, Korean or double-width character', 'Chinese, Japanese, Korean or double-width characters') + ' × 2 = ' + b.wide * 2);
+      if (b.emoji) bits.push(b.emoji + ' emoji × 2 = ' + b.emoji * 2);
+      if (b.normal) bits.push(s(b.normal, 'other character', 'other characters') + ' × 1 = ' + b.normal);
+      whyEl.innerHTML = '<b>You see ' + s(seen, 'character', 'characters') + '. X counts ' + fmt(n) + '.</b> ' +
+        (seen === n ? 'Here they match — nothing in it counts double.' : 'Here’s why: ' + bits.join(' · ') + '.');
+      whyEl.hidden = false;
+    } else whyEl.hidden = true;
+    if (n > LIMIT){
+      var k = fitEnd(text);
+      preview.innerHTML = lcEsc(text.slice(0, k)) + '<mark class="xc-cut">' + lcEsc(text.slice(k)) + '</mark>';
+      overBox.hidden = false;
+      var parts = splitThread(text);
+      partsEl.innerHTML = parts.map(function (p, i){
+        return '<div class="xc-part"><div class="xc-part-text"></div><div class="xc-part-row"><span class="muted">Part ' + (i + 1) + ' of ' + parts.length + ' · ' + lcXLength(p) + ' / 280</span><button type="button" class="btn-secondary xc-part-copy">Copy part ' + (i + 1) + '</button></div></div>';
+      }).join('');
+      Array.prototype.forEach.call(partsEl.querySelectorAll('.xc-part'), function (el, i){
+        el.querySelector('.xc-part-text').textContent = parts[i];
+        var btn = el.querySelector('button');
+        btn.addEventListener('click', function(){ copy(parts[i], btn, 'Copy part ' + (i + 1)); });
+      });
+      threadBox.hidden = false;
+    } else { overBox.hidden = true; threadBox.hidden = true; partsEl.innerHTML = ''; }
+    copyBtn.disabled = !has;
+    copyBtn.textContent = n > LIMIT ? 'Copy all (too long for one post)' : 'Copy post';
+    openA.hidden = !(has && n <= LIMIT);
+    if (!openA.hidden) openA.href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(text);
+    elseEl.textContent = has ? 'Same text elsewhere: LinkedIn ' + fmt(text.length) + ' / 3,000 · Threads ' + fmt(text.length) + ' / 500 · Bluesky ' + fmt(lcGraphemes(text).length) + ' / 300' : '';
+  }
+  input.addEventListener('input', render);
+  copyBtn.addEventListener('click', function(){ copy(input.value, copyBtn, copyBtn.textContent); });
+  // Text handed over from another Loosecopy page (this browser only, used once, ignored after 10 minutes).
+  try {
+    var raw = localStorage.getItem('lc_handoff');
+    if (raw){
+      localStorage.removeItem('lc_handoff');
+      var d = JSON.parse(raw);
+      if (d && typeof d.text === 'string' && d.text.trim() && d.t && Date.now() - d.t < 10 * 60 * 1000 && !input.value.trim()) input.value = d.text;
+    }
+  } catch (e) {}
+  render();
+})();
+</script>
+
+<script>(function(){
+  // "Run all 21 checks on this text": 이 페이지 입력창의 글을 브라우저 안에서만(localStorage, 10분 유효, 한 번 쓰면 삭제) app으로 넘긴다. 서버 전송 없음.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a.lc-handoff') : null;
+    if (!a) return;
+    var ta = document.querySelector('main textarea');
+    var text = ta ? ta.value : '';
+    try { if (text.trim()) localStorage.setItem('lc_handoff', JSON.stringify({ text: text, t: Date.now() })); } catch (err) {}
+  });
+})();</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2d9e6201235044e7a6102cf102d0fdfc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

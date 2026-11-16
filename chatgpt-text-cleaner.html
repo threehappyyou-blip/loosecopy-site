@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('lc_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}try{var f=localStorage.getItem('lc_fontscale');if(f&&f!=='100'){document.documentElement.setAttribute('data-fontsize',f);}}catch(e){}})();</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatGPT Text Cleaner: Remove ** and ### Marks — Loosecopy</title>
+<meta name="description" content="Paste a ChatGPT answer and get clean text for LinkedIn or X: removes ** and ### marks, the “Sure! Here’s…” line and hidden characters.">
+<link rel="canonical" href="https://loosecopy.com/chatgpt-text-cleaner">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://loosecopy.com/chatgpt-text-cleaner">
+<meta property="og:title" content="ChatGPT Text Cleaner: Remove ** and ### Marks — Loosecopy">
+<meta property="og:description" content="Paste a ChatGPT answer and get clean text for LinkedIn or X: removes ** and ### marks, the “Sure! Here’s…” line and hidden characters.">
+<meta property="og:image" content="https://loosecopy.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ChatGPT Text Cleaner: Remove ** and ### Marks — Loosecopy">
+<meta name="twitter:description" content="Paste a ChatGPT answer and get clean text for LinkedIn or X: removes ** and ### marks, the “Sure! Here’s…” line and hidden characters.">
+<meta name="twitter:image" content="https://loosecopy.com/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F7FB; --paper-card:#FFFFFF; --ink:#14161F; --ink-soft:#667085;
+    --redline:#B91C1C; --redline-wash:#FDE8E8; --bluepencil:#1D4ED8; --bluepencil-wash:#E0EAFF; --border:#E3E6EE; --accent:#4F46E5; --accent-hover:#4338CA; --accent-wash:#EEF0FF; --amber:#B45309; --amber-wash:#FEF3C7; --orange-wash:#F3D9C4;
+    --max:820px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  a{color:var(--bluepencil);}
+  :focus-visible{outline:2px solid var(--bluepencil);outline-offset:3px;}
+  h1,h2{font-family:'Sora',sans-serif;font-weight:500;line-height:1.15;margin:0;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  header{padding:26px 0;}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .wordmark{font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:700;}
+  .wordmark em{font-style:normal;color:var(--accent);}
+  .wordmark a{color:inherit;text-decoration:none;}
+  .back{font-size:0.9rem;color:var(--ink-soft);text-decoration:none;}
+  .header-links{display:flex;align-items:center;gap:16px;}
+  .support-link{font-size:0.85rem;color:var(--ink-soft);text-decoration:none;font-weight:600;}
+  .support-link:hover{text-decoration:underline;}
+  .support-text{}
+  @media (max-width:480px){ .support-text{display:none;} .back{display:none;} header .wrap{gap:12px;} }
+
+  main{padding:20px 0 80px;}
+  h1{font-size:clamp(1.6rem,4vw,2.1rem);margin-bottom:8px;}
+  .lede{color:var(--ink-soft);margin:0 0 28px;max-width:64ch;}
+
+  textarea{
+    width:100%; min-height:200px; padding:16px; border:1px solid var(--border);
+    background:var(--paper-card); border-radius:10px; font-family:'Inter',sans-serif;
+    font-size:1rem; color:var(--ink); resize:vertical;
+  }
+  .row{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap;}
+  .muted{color:var(--ink-soft); font-size:0.88rem;}
+
+  .btn-primary{
+    background:var(--accent); color:var(--paper-card); border:none;
+    padding:13px 22px; border-radius:10px; font-family:'Inter',sans-serif;
+    font-weight:600; font-size:1rem; cursor:pointer;
+  }
+  .btn-primary:hover{background:var(--accent-hover);}
+
+  .results{display:none; margin-top:36px;}
+  .verdict{
+    background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
+    padding:16px 18px; margin-bottom:20px; font-size:0.98rem;
+  }
+  .verdict strong{display:block; font-family:'Sora',sans-serif; font-size:1.15rem; font-weight:500; margin-bottom:4px;}
+  .stat-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;}
+  .stat{
+    background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
+    padding:10px 16px; font-size:0.88rem; color:var(--ink-soft); flex:1 1 140px;
+  }
+  .stat b{display:block; font-family:'Sora',sans-serif; font-size:1.3rem; color:var(--ink); font-weight:500;}
+  .highlighted{
+    white-space:pre-wrap; background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
+    padding:16px 18px; font-size:0.96rem; line-height:1.75; margin-bottom:16px;
+  }
+  mark.hc-invisible{background:var(--redline-wash); border-bottom:2px solid var(--redline); font-family:'Space Mono',monospace; font-size:0.72em; padding:0 3px; border-radius:4px;}
+  mark.hc-space, mark.hc-spacing{background:var(--bluepencil-wash); border-bottom:2px solid var(--bluepencil); padding:0 2px;}
+  mark.hc-fullwidth{background:var(--accent-wash); border-bottom:2px solid var(--accent);}
+  .legend{font-size:0.82rem; color:var(--ink-soft); margin:-6px 0 20px;}
+  .legend span{padding:1px 6px; border-radius:10px; margin-right:4px; color:var(--ink);}
+  .legend .hc-l-invisible{background:var(--redline-wash); border-bottom:2px solid var(--redline);}
+  .legend .hc-l-space{background:var(--bluepencil-wash); border-bottom:2px solid var(--bluepencil);}
+  .legend .hc-l-fullwidth{background:var(--accent-wash); border-bottom:2px solid var(--accent);}
+
+  .findings{margin-bottom:20px;}
+  .finding{
+    background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
+    padding:10px 14px; margin-bottom:8px; font-size:0.92rem;
+  }
+  .finding .ftag{
+    display:inline-block; font-family:'Space Mono',monospace; font-size:0.7rem; text-transform:uppercase;
+    padding:2px 7px; border-radius:10px; margin-right:8px; border:1px solid var(--border); color:var(--ink-soft);
+  }
+  .finding .ftag.invisible{border-color:var(--redline); color:var(--redline);}
+  .finding .ftag.space, .finding .ftag.spacing{border-color:var(--bluepencil); color:var(--bluepencil);}
+  .finding .ftag.fullwidth{border-color:var(--accent); color:var(--accent);}
+  .finding .cnt{float:right; font-weight:600; color:var(--ink-soft); margin-left:10px;}
+  .finding .orig{font-family:'Space Mono',monospace; color:var(--ink);}
+  .finding .note{display:block; margin-top:4px; color:var(--ink-soft); font-size:0.88rem;}
+
+  .callout{background:var(--bluepencil-wash); border-radius:10px; padding:16px 18px; font-size:0.92rem;}
+  .callout a{color:var(--bluepencil); font-weight:600;}
+  .disclaimer{font-size:0.82rem; color:var(--ink-soft); margin-top:24px; line-height:1.6;}
+  .source-note{font-size:0.8rem; color:var(--ink-soft); margin-top:8px; line-height:1.6;}
+  .source-note a{color:var(--bluepencil);}
+  .cleaned{margin:4px 0 20px;}
+  .cleaned h2{font-size:1.05rem; margin-bottom:8px;}
+  .cleaned textarea{min-height:120px; background:var(--paper);}
+  .btn-secondary{background:var(--paper-card); color:var(--ink); border:1px solid var(--border); padding:10px 18px; border-radius:10px; font-family:'Inter',sans-serif; font-weight:600; font-size:0.95rem; cursor:pointer;}
+  .btn-secondary:hover{border-color:var(--accent); color:var(--accent);}
+
+  /* Dark mode: manual toggle (data-theme attribute) layers over OS preference. lc_theme in localStorage. */
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0E1016; --paper-card:#171A24; --ink:#ECEDF3; --ink-soft:#9299AC;
+      --redline:#F87171; --redline-wash:#3A2020; --bluepencil:#60A5FA; --bluepencil-wash:#1E293F;
+      --border:#2A2E3C; --accent:#818CF8; --accent-hover:#A5B4FC; --accent-wash:#1E1F38; --amber:#FBBF24; --amber-wash:#3A2E12; --orange-wash:#3B2414; --good:#4ADE80; --good-wash:#16301F;
+    }
+    :root:not([data-theme="light"]) .btn-primary:hover{ background:var(--accent-hover); color:#0E1016; }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0E1016; --paper-card:#171A24; --ink:#ECEDF3; --ink-soft:#9299AC;
+    --redline:#F87171; --redline-wash:#3A2020; --bluepencil:#60A5FA; --bluepencil-wash:#1E293F;
+    --border:#2A2E3C; --accent:#818CF8; --accent-hover:#A5B4FC; --accent-wash:#1E1F38; --amber:#FBBF24; --amber-wash:#3A2E12; --orange-wash:#3B2414; --good:#4ADE80; --good-wash:#16301F;
+  }
+  :root[data-theme="dark"] .btn-primary:hover{ background:var(--accent-hover); color:#0E1016; }
+  .theme-toggle{background:none;border:1px solid var(--border);color:var(--ink-soft);border-radius:10px;width:30px;height:30px;font-size:0.95rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0;}
+  .theme-toggle:hover{border-color:var(--bluepencil);color:var(--bluepencil);}
+  :root[data-fontsize="87.5"]{font-size:87.5%;}
+  :root[data-fontsize="112.5"]{font-size:112.5%;}
+  :root[data-fontsize="125"]{font-size:125%;}
+  .fontsize-btn{font-weight:700;}
+  .theme-toggle:disabled{opacity:0.35;cursor:default;}
+  .lc-all-checks{margin-top:44px; padding-top:24px; border-top:1px solid var(--border);}
+  .lc-all-checks h2{font-size:1.15rem; margin-bottom:4px;}
+  .lc-all-checks > p{margin:0 0 16px;}
+  .lc-ac-groups{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:16px 24px;}
+  .lc-ac-group h3{font-family:'Inter',sans-serif; font-size:0.78rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 6px;}
+  .lc-ac-group ul{list-style:none; margin:0; padding:0;}
+  .lc-ac-group li{font-size:0.92rem; padding:3px 0;}
+  .lc-ac-group a{text-decoration:none;}
+  .lc-ac-group a:hover{text-decoration:underline;}
+  .lc-ac-group [aria-current]{color:var(--ink); font-weight:600;}
+  mark{color:inherit;}
+
+  /* ---- Explainer, examples & FAQ below the tool (SEO round 2026-11) ---- */
+  .lc-more{margin-top:44px;}
+  .lc-more h2{font-size:1.25rem; margin:34px 0 10px;}
+  .lc-more h3{font-size:1rem; margin:20px 0 6px;}
+  .lc-more p, .lc-more li{font-size:0.95rem; line-height:1.65;}
+  .lc-more ul{padding-left:20px; margin:8px 0;}
+  .lc-more li{margin:4px 0;}
+  .lc-more code{font-family:'Space Mono',monospace; font-size:0.86em; background:var(--paper-card); border:1px solid var(--border); border-radius:6px; padding:1px 5px; overflow-wrap:anywhere;}
+  .lc-ex{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0;}
+  .lc-ex > div{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.92rem; overflow-wrap:anywhere;}
+  .lc-ex .lc-ex-h{display:block; font-size:0.74rem; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px;}
+  @media (max-width:560px){ .lc-ex{grid-template-columns:1fr;} }
+
+  /* ---- Single-job tools (2026-11-16): ChatGPT text cleaner, X character counter ---- */
+  .tool-label{display:block; font-weight:600; font-size:0.92rem; margin-bottom:6px;}
+  .btn-primary:disabled{opacity:0.5; cursor:not-allowed;}
+  .cl-status{margin:8px 0 0;}
+  .cl-out{margin-top:20px;}
+  .cl-out[hidden], .xc-why[hidden], .xc-over[hidden], .xc-thread[hidden], .xc-open[hidden]{display:none;}
+  .cl-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:8px;}
+  .cl-head h2{font-size:1.1rem;}
+  #output{min-height:170px; background:var(--paper);}
+  .cl-counts{font-size:0.88rem; color:var(--ink-soft); margin:8px 0 12px;}
+  .cl-counts a{color:var(--bluepencil); font-weight:600;}
+  .cl-details{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:16px;}
+  .cl-details summary{cursor:pointer; font-weight:600; font-size:0.94rem; min-height:28px;}
+  .cl-cats{list-style:none; padding:0; margin:10px 0; display:flex; flex-direction:column; gap:6px; font-size:0.88rem;}
+  .cl-cats label{display:flex; gap:8px; align-items:flex-start; cursor:pointer;}
+  .cl-cats input{margin-top:3px;}
+  .lc-diff{white-space:pre-wrap; word-break:break-word; background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.87rem; line-height:1.7; max-height:300px; overflow:auto;}
+  .lc-diff[hidden]{display:none;}
+  .lc-diff del{background:var(--redline-wash); color:var(--redline); text-decoration:line-through;}
+  .lc-diff ins{background:var(--good-wash, #E3F6E8); color:var(--good, #166534); text-decoration:none;}
+  .lc-diff .lc-code{font-family:'Space Mono',monospace; font-size:0.78em;}
+  .lc-diff .lc-gap{color:var(--ink-soft);}
+  .xc-meter{margin:12px 0 0; padding:12px 16px; background:var(--paper-card); border:1px solid var(--border); border-radius:10px;}
+  .xc-num{font-family:'Sora',sans-serif; font-size:2rem; font-weight:600; line-height:1.1; color:var(--ink);}
+  .xc-of{font-size:1rem; color:var(--ink-soft); font-weight:500;}
+  .xc-bar{height:8px; background:var(--paper); border:1px solid var(--border); border-radius:99px; overflow:hidden; margin:8px 0 6px;}
+  .xc-bar span{display:block; height:100%; width:0; background:var(--accent);}
+  .xc-meter.is-near .xc-bar span{background:var(--amber);}
+  .xc-meter.is-over .xc-bar span{background:var(--redline);}
+  .xc-meter.is-over #xcCount{color:var(--redline);}
+  .xc-left{margin:0; font-size:0.92rem; color:var(--ink);}
+  .xc-why{margin:10px 0 0; padding:10px 14px; background:var(--bluepencil-wash); border-radius:10px; font-size:0.9rem; color:var(--ink);}
+  .xc-over, .xc-thread{margin-top:20px;}
+  .xc-over h2, .xc-thread h2{font-size:1.05rem; margin-bottom:8px;}
+  .xc-preview{white-space:pre-wrap; word-break:break-word; background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; font-size:0.95rem; line-height:1.6;}
+  mark.xc-cut{background:var(--redline-wash); color:var(--ink); text-decoration:line-through; text-decoration-color:var(--redline);}
+  .xc-part{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-top:8px;}
+  .xc-part-text{white-space:pre-wrap; word-break:break-word; font-size:0.94rem;}
+  .xc-part-row{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;}
+  .xc-actions{margin-top:18px;}
+  a.xc-open{text-decoration:none; display:inline-flex; align-items:center;}
+  .xc-else{margin:10px 0 20px;}
+</style>
+<!-- Google AdSense (Auto ads) -- reuses the same publisher account as poppopmake.com; confirm ca-pub-4993996708537660 is correct before this goes live -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4993996708537660" crossorigin="anonymous"></script>
+<script type="application/ld+json" data-lc="app">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "ChatGPT Text Cleaner",
+ "url": "https://loosecopy.com/chatgpt-text-cleaner",
+ "description": "Paste a ChatGPT answer and get clean text for LinkedIn or X: removes ** and ### marks, the “Sure! Here’s…” line and hidden characters.",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "Any",
+ "browserRequirements": "Requires JavaScript",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Loosecopy",
+  "url": "https://loosecopy.com/"
+ }
+}
+</script>
+<script type="application/ld+json" data-lc="faq">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why does text copied from ChatGPT have asterisks?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ChatGPT formats its answers in Markdown, where two asterisks on each side of a word mean bold. LinkedIn and X don’t read Markdown, so the asterisks appear in your post as they are. The cleaner removes them and keeps the words."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the cleaner change my wording?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It only removes formatting marks, a leftover first or last chatbot line, invisible characters and extra spaces. You can see every change and switch any type of change off."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does this remove a ChatGPT watermark?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There’s no evidence that the odd spaces in ChatGPT text are a watermark. Some models produce narrow no-break spaces (U+202F) that look normal but can break hashtags. The cleaner swaps them for ordinary spaces."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can it make text bold on LinkedIn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The bold letters that online generators make are special Unicode symbols, not real formatting. Screen readers read them badly and search may not match them, so the cleaner gives you plain text that works everywhere."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my text sent anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The cleaning runs in your browser, and nothing you paste is uploaded or stored."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="wordmark"><a href="/">Loose<em>copy</em></a></div>
+    <div class="header-links">
+      <button id="fontDec" class="theme-toggle fontsize-btn" type="button" aria-label="Decrease text size" title="Decrease text size">A&minus;</button>
+      <button id="fontInc" class="theme-toggle fontsize-btn" type="button" aria-label="Increase text size" title="Increase text size">A+</button>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">&#9790;</button>
+      <a class="support-link" href="https://ko-fi.com/poppopmake" target="_blank" rel="noopener">&#9749;<span class="support-text"> Support</span></a>
+      <a class="back" href="/">&larr; back to home</a>
+    </div>
+  </div>
+</header>
+
+<script>(function(){
+  var btn = document.getElementById('themeToggle');
+  if(!btn) return;
+  function current(){
+    var attr = document.documentElement.getAttribute('data-theme');
+    if(attr === 'dark') return 'dark';
+    if(attr === 'light') return 'light';
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function paint(){
+    var mode = current();
+    btn.innerHTML = mode === 'dark' ? '&#9728;' : '&#9790;';
+    btn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.setAttribute('title', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  paint();
+  btn.addEventListener('click', function(){
+    var next = current() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('lc_theme', next); }catch(e){}
+    paint();
+  });
+})();</script>
+
+
+<script>(function(){
+  var dec = document.getElementById('fontDec');
+  var inc = document.getElementById('fontInc');
+  if(!dec || !inc) return;
+  var STEPS = ['87.5','100','112.5','125'];
+  function currentStep(){
+    var v = document.documentElement.getAttribute('data-fontsize');
+    var i = STEPS.indexOf(v);
+    return i === -1 ? 1 : i;
+  }
+  function apply(i){
+    i = Math.max(0, Math.min(STEPS.length - 1, i));
+    var step = STEPS[i];
+    if(step === '100'){
+      document.documentElement.removeAttribute('data-fontsize');
+      try{ localStorage.removeItem('lc_fontscale'); }catch(e){}
+    } else {
+      document.documentElement.setAttribute('data-fontsize', step);
+      try{ localStorage.setItem('lc_fontscale', step); }catch(e){}
+    }
+    dec.disabled = (i === 0);
+    inc.disabled = (i === STEPS.length - 1);
+  }
+  apply(currentStep());
+  dec.addEventListener('click', function(){ apply(currentStep() - 1); });
+  inc.addEventListener('click', function(){ apply(currentStep() + 1); });
+})();</script>
+
+
+<main class="wrap">
+  <h1>ChatGPT text cleaner</h1>
+  <p class="lede">Paste an answer from ChatGPT, Claude or Gemini. You get text that pastes cleanly into LinkedIn or X — no stray ** marks, ### headings, “Sure! Here’s a post:” lines or invisible characters — and not one of your words changes.</p>
+
+  <label class="tool-label" for="input">Paste the AI answer here</label>
+  <textarea id="input" placeholder="Paste here — it cleans the moment you paste."></textarea>
+  <p class="muted cl-status" id="clStatus" aria-live="polite">Nothing pasted yet.</p>
+
+  <div class="cl-out" id="clOut" hidden>
+    <div class="cl-head"><h2>Clean text</h2><button type="button" class="btn-primary" id="copyBtn">Copy clean text</button></div>
+    <textarea id="output" readonly aria-label="Clean text"></textarea>
+    <p class="cl-counts" id="clCounts"></p>
+    <details class="cl-details" id="clDetails">
+      <summary>What changed?</summary>
+      <ul class="cl-cats" id="clCats"></ul>
+      <div class="lc-diff" id="clDiff"></div>
+    </details>
+    <div class="callout">
+      Want a second look before you post? <a href="/app" class="lc-handoff">Run all 21 checks on the clean text →</a>
+    </div>
+  </div>
+
+  <p class="disclaimer">Rule-based, not AI, so the same text always comes out the same way. It drops a first or last line only when it reads like the assistant talking to you (“Sure! Here’s a LinkedIn post:”, “Let me know if you’d like any changes”) — a hook like “Here’s what I learned” stays. Headings lose their ### marks but keep their words, a link written as [text](link) becomes “text (link)”, and emoji built from several pieces, like 👩‍💻, stay whole.</p>
+
+  <section class="lc-more" aria-label="About this ChatGPT text cleaner">
+  <h2>What it removes, and what it leaves alone</h2>
+<ul>
+<li><b>Bold and italic marks:</b> <code>**word**</code> and <code>__word__</code> become word</li>
+<li><b>Headings:</b> <code>### Why it matters</code> becomes Why it matters</li>
+<li><b>Code and strike-through marks:</b> <code>`word`</code> and <code>~~word~~</code> become word</li>
+<li><b>Links:</b> <code>[guide](https://example.com)</code> becomes guide (https://example.com)</li>
+<li><b>Dash bullets:</b> <code>- point</code> becomes • point</li>
+<li><b>Chatbot lines:</b> a first line like “Sure! Here’s a LinkedIn post:” or a last line like “Let me know if you’d like any changes.”</li>
+<li><b>Invisible and look-alike characters:</b> zero-width spaces disappear, and narrow no-break spaces (U+202F) become normal spaces</li>
+<li><b>Full-width punctuation in English text:</b> <code>，</code> becomes a normal comma, but only in English text, never next to Chinese, Japanese or Korean</li>
+<li><b>Extra spaces:</b> double spaces and spaces at the end of lines</li>
+</ul>
+<p>It never rewrites, adds or removes words, and it doesn’t touch emoji, hashtags or line breaks. Every change shows up under “What changed?”, and you can switch any type of change off.</p>
+  <h2>Why ChatGPT text looks broken on LinkedIn and X</h2>
+<p>ChatGPT writes in Markdown, a formatting code where two stars around a word mean bold and ### means a heading. The chat window turns that code into formatting. LinkedIn and X posts don’t, so the stars and hash marks show up in your post exactly as typed. Some models also produce characters you can’t see, like narrow no-break spaces, which can break a hashtag in the middle.</p>
+  <h2>Examples</h2>
+<div class="lc-ex"><div><span class="lc-ex-h">Pasted</span><code>**Big news**: we launched today.</code></div><div><span class="lc-ex-h">Clean</span>Big news: we launched today.</div></div><div class="lc-ex"><div><span class="lc-ex-h">Pasted</span><code>### Why it matters</code></div><div><span class="lc-ex-h">Clean</span>Why it matters</div></div><div class="lc-ex"><div><span class="lc-ex-h">Pasted</span>Sure! Here’s a LinkedIn post about your launch:</div><div><span class="lc-ex-h">Clean</span>(line removed)</div></div><div class="lc-ex"><div><span class="lc-ex-h">Pasted</span><code>- Faster setup</code></div><div><span class="lc-ex-h">Clean</span>• Faster setup</div></div>
+  <h2>Questions people ask</h2>
+  <h3>Why does text copied from ChatGPT have asterisks?</h3>
+  <p>ChatGPT formats its answers in Markdown, where two asterisks on each side of a word mean bold. LinkedIn and X don’t read Markdown, so the asterisks appear in your post as they are. The cleaner removes them and keeps the words.</p>
+  <h3>Does the cleaner change my wording?</h3>
+  <p>No. It only removes formatting marks, a leftover first or last chatbot line, invisible characters and extra spaces. You can see every change and switch any type of change off.</p>
+  <h3>Does this remove a ChatGPT watermark?</h3>
+  <p>There’s no evidence that the odd spaces in ChatGPT text are a watermark. Some models produce narrow no-break spaces (U+202F) that look normal but can break hashtags. The cleaner swaps them for ordinary spaces.</p>
+  <h3>Can it make text bold on LinkedIn?</h3>
+  <p>No. The bold letters that online generators make are special Unicode symbols, not real formatting. Screen readers read them badly and search may not match them, so the cleaner gives you plain text that works everywhere.</p>
+  <h3>Is my text sent anywhere?</h3>
+  <p>No. The cleaning runs in your browser, and nothing you paste is uploaded or stored.</p>
+  </section>
+  <nav class="lc-all-checks" aria-labelledby="lcAllChecksTitle">
+    <h2 id="lcAllChecksTitle">All 21 free checks</h2>
+    <p class="muted">Same rules every time, no AI, nothing leaves your browser. <a href="/app" class="lc-handoff">Or run all of them at once →</a></p>
+    <div class="lc-ac-groups">
+      <div class="lc-ac-group"><h3>Sounds like you</h3><ul>
+        <li><a href="/ai-authenticity-checker">Sounds like AI</a></li>
+        <li><a href="/structural-ai-tell-checker">Structural AI tells</a></li>
+        <li><a href="/sounds-generic">Too generic</a></li>
+        <li><a href="/reads-like-a-translation">Reads stiff or translated</a></li>
+        <li><a href="/jargon-checker">Jargon &amp; acronyms</a></li>
+        <li><a href="/passive-voice-checker">Passive voice</a></li>
+        <li><a href="/rhetorical-question-checker">Rhetorical questions</a></li>
+        <li><a href="/absolute-claims-checker">Overconfident claims</a></li>
+      </ul></div>
+      <div class="lc-ac-group"><h3>Fits the platform</h3><ul>
+        <li><a href="/hook-checker">Opening line</a></li>
+        <li><a href="/hashtag-checker">Hashtags</a></li>
+        <li><a href="/emoji-checker">Emoji</a></li>
+        <li><a href="/link-placement-checker">Link placement</a></li>
+        <li><a href="/wall-of-text-checker">Wall of text</a></li>
+        <li><a href="/readability-score">Readability</a></li>
+        <li><a href="/markdown-cleanup-checker">Leftover formatting</a></li>
+        <li><a href="/hidden-character-checker">Hidden characters</a></li>
+      </ul></div>
+      <div class="lc-ac-group"><h3>Clear &amp; accurate</h3><ul>
+        <li><a href="/unattributed-stat-checker">Unsourced stats</a></li>
+        <li><a href="/number-unit-checker">Big numbers &amp; units</a></li>
+        <li><a href="/date-format-checker">Ambiguous dates</a></li>
+        <li><a href="/time-ambiguity-checker">Ambiguous times</a></li>
+      </ul></div>
+      <div class="lc-ac-group"><h3>Safe to post</h3><ul>
+        <li><a href="/privacy-leak-checker">Privacy leaks</a></li>
+      </ul></div>
+    </div>
+  </nav>
+</main>
+
+<script>
+// ---- engine: copied verbatim from app.html (parity test: verify_1116 parity) ----
+// <lc-hidden-core>
+// ---- Hidden-character checker core: rules only, no AI ----
+// Finds invisible characters, spaces that only look like spaces, full-width punctuation left
+// over from Chinese/Japanese/Korean input methods, and a space typed before punctuation.
+// Kept identical in hidden-character-checker.html and app.html (Check everything) — edit both together.
+var LC_HC_INVISIBLE = {
+  0x200B:'zero-width space', 0x200C:'zero-width non-joiner', 0x200D:'zero-width joiner',
+  0x200E:'left-to-right mark', 0x200F:'right-to-left mark', 0x2060:'word joiner',
+  0xFEFF:'byte-order mark', 0x00AD:'soft hyphen', 0x180E:'Mongolian vowel separator',
+  0x202A:'left-to-right embedding', 0x202B:'right-to-left embedding', 0x202C:'pop directional formatting',
+  0x202D:'left-to-right override', 0x202E:'right-to-left override', 0x2066:'left-to-right isolate',
+  0x2067:'right-to-left isolate', 0x2068:'first strong isolate', 0x2069:'pop directional isolate'
+};
+var LC_HC_SPACES = {
+  0x00A0:'no-break space', 0x202F:'narrow no-break space', 0x205F:'medium mathematical space',
+  0x2000:'en quad', 0x2001:'em quad', 0x2002:'en space', 0x2003:'em space', 0x2004:'three-per-em space',
+  0x2005:'four-per-em space', 0x2006:'six-per-em space', 0x2007:'figure space',
+  0x2008:'punctuation space', 0x2009:'thin space', 0x200A:'hair space'
+};
+var LC_HC_CJK_PUNCT = { 0x3000:' ', 0x3001:',', 0x3002:'.', 0x300C:'"', 0x300D:'"', 0x300E:'"', 0x300F:'"', 0x3010:'[', 0x3011:']' };
+var LC_HC_FW_NAMES = {
+  0x3000:'full-width space', 0x3001:'ideographic comma', 0x3002:'ideographic full stop',
+  0x300C:'corner bracket', 0x300D:'corner bracket', 0x300E:'white corner bracket', 0x300F:'white corner bracket',
+  0x3010:'lenticular bracket', 0x3011:'lenticular bracket', 0xFF0C:'full-width comma', 0xFF0E:'full-width period',
+  0xFF01:'full-width exclamation mark', 0xFF1F:'full-width question mark', 0xFF1A:'full-width colon',
+  0xFF1B:'full-width semicolon', 0xFF08:'full-width parenthesis', 0xFF09:'full-width parenthesis'
+};
+var LC_HC_OPENERS = [0x300C, 0x300E, 0x3010, 0xFF08, 0xFF3B, 0xFF5B];
+var LC_HC_CLOSERS = [0x300D, 0x300F, 0x3011, 0xFF09, 0xFF3D, 0xFF5D, 0x3001, 0x3002, 0xFF0C, 0xFF0E, 0xFF01, 0xFF1F, 0xFF1A, 0xFF1B];
+var LC_HC_INVISIBLE_RE = /[​-‏⁠﻿­᠎‪-‮⁦-⁩]/g;
+var LC_HC_SPACE_RE = /[  -   ]/g;
+var LC_HC_FW_RUN_RE = /[　-。「-』【】！-～]+/g;
+var LC_HC_CJK_RE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+var LC_HC_PICTO_RE = /\p{Extended_Pictographic}/u;
+var LC_HC_ALNUM_RE = /[\p{L}\p{N}]/u;
+var LC_HC_SPACE_BEFORE_RE = /( +)(?=[!?，；：！？、。]|,|[:;](?=\s|$)|\.(?=\s|$|["'”’)\]]))/g;
+
+function lcHcCodeBefore(text, i){
+  if (i <= 0) return null;
+  var c = text.charCodeAt(i - 1);
+  if (c >= 0xDC00 && c <= 0xDFFF && i >= 2) return text.codePointAt(i - 2);
+  return c;
+}
+function lcHcCodeAt(text, i){ return i < text.length ? text.codePointAt(i) : null; }
+function lcHcIsCjk(cp){ return cp != null && LC_HC_CJK_RE.test(String.fromCodePoint(cp)); }
+function lcHcIsAlnum(cp){ return cp != null && LC_HC_ALNUM_RE.test(String.fromCodePoint(cp)); }
+function lcHcIsWs(cp){ return cp == null || cp === 0x20 || cp === 0x09 || cp === 0x0A || cp === 0x0D; }
+// Nearest character before/after a position, skipping plain spaces and tabs (a newline stops the search).
+function lcHcNeighborBefore(text, i){
+  while (i > 0 && (text[i - 1] === ' ' || text[i - 1] === '\t')) i--;
+  return lcHcCodeBefore(text, i);
+}
+function lcHcNeighborAfter(text, j){
+  while (j < text.length && (text[j] === ' ' || text[j] === '\t')) j++;
+  return lcHcCodeAt(text, j);
+}
+function lcHcEmojiJoiner(text, i){
+  var before = lcHcCodeBefore(text, i), after = lcHcCodeAt(text, i + 1);
+  var beforeOk = before != null && (LC_HC_PICTO_RE.test(String.fromCodePoint(before)) || before === 0xFE0F || (before >= 0x1F3FB && before <= 0x1F3FF));
+  return beforeOk && after != null && LC_HC_PICTO_RE.test(String.fromCodePoint(after));
+}
+function lcHcConvertRun(run){
+  var out = '';
+  for (var k = 0; k < run.length; k++){
+    var cp = run.charCodeAt(k);
+    if (LC_HC_CJK_PUNCT[cp] !== undefined) out += LC_HC_CJK_PUNCT[cp];
+    else if (cp >= 0xFF01 && cp <= 0xFF5E) out += String.fromCharCode(cp - 0xFEE0);
+    else out += run[k];
+  }
+  return out;
+}
+function lcHcRunName(run){
+  if (run.length === 1) return LC_HC_FW_NAMES[run.charCodeAt(0)] || 'full-width character';
+  if (/^[０-９]+$/.test(run)) return 'full-width digits';
+  if (/^[Ａ-Ｚａ-ｚ]+$/.test(run)) return 'full-width letters';
+  return 'full-width characters';
+}
+
+function lcHiddenScan(text){
+  var hits = [], m, i;
+  if (!text) return hits;
+
+  LC_HC_INVISIBLE_RE.lastIndex = 0;
+  while ((m = LC_HC_INVISIBLE_RE.exec(text)) !== null){
+    var cp = m[0].charCodeAt(0);
+    if (cp === 0x200D && lcHcEmojiJoiner(text, m.index)) continue;
+    hits.push({ index:m.index, text:m[0], cat:'invisible', name:LC_HC_INVISIBLE[cp], fix:'' });
+  }
+
+  LC_HC_SPACE_RE.lastIndex = 0;
+  while ((m = LC_HC_SPACE_RE.exec(text)) !== null){
+    var before = lcHcCodeBefore(text, m.index), after = lcHcCodeAt(text, m.index + 1);
+    var nextIsPunct = after != null && /[,;:!?.，；：！？、。]/.test(String.fromCodePoint(after));
+    var fix = (lcHcIsWs(before) || lcHcIsWs(after) || nextIsPunct) ? '' : ' ';
+    hits.push({ index:m.index, text:m[0], cat:'space', name:LC_HC_SPACES[m[0].charCodeAt(0)], fix:fix });
+  }
+
+  LC_HC_FW_RUN_RE.lastIndex = 0;
+  while ((m = LC_HC_FW_RUN_RE.exec(text)) !== null){
+    var start = m.index, end = m.index + m[0].length;
+    if (lcHcIsCjk(lcHcNeighborBefore(text, start)) || lcHcIsCjk(lcHcNeighborAfter(text, end))) continue;
+    var conv = lcHcConvertRun(m[0]);
+    var prevCp = lcHcCodeBefore(text, start), nextCp = lcHcCodeAt(text, end);
+    var firstCp = m[0].charCodeAt(0), lastCp = m[0].charCodeAt(m[0].length - 1);
+    if (LC_HC_OPENERS.indexOf(firstCp) !== -1 && lcHcIsAlnum(prevCp)) conv = ' ' + conv;
+    // A full-width comma/period sitting between digits is a number separator (3，000 / 3．5): no space after it.
+    var beforeLast = m[0].length > 1 ? lcHcConvertRun(m[0].charAt(m[0].length - 2)) : text.charAt(start - 1);
+    var numberSep = (lastCp === 0xFF0C || lastCp === 0xFF0E) && /\d/.test(beforeLast) && nextCp != null && /\d/.test(String.fromCodePoint(nextCp));
+    if (LC_HC_CLOSERS.indexOf(lastCp) !== -1 && lcHcIsAlnum(nextCp) && !numberSep) conv = conv + ' ';
+    if (lcHcIsWs(prevCp)) conv = conv.replace(/^ +/, '');
+    if (lcHcIsWs(nextCp)) conv = conv.replace(/ +$/, '');
+    hits.push({ index:start, text:m[0], cat:'fullwidth', name:lcHcRunName(m[0]), fix:conv });
+  }
+
+  LC_HC_SPACE_BEFORE_RE.lastIndex = 0;
+  while ((m = LC_HC_SPACE_BEFORE_RE.exec(text)) !== null){
+    var prev = lcHcCodeBefore(text, m.index);
+    if (!lcHcIsAlnum(prev) || lcHcIsCjk(prev)) continue;
+    hits.push({ index:m.index, text:m[1], cat:'spacing', name:'space before punctuation', fix:'' });
+  }
+
+  hits.sort(function(a, b){ return a.index - b.index; });
+  var out = [], lastEnd = -1;
+  for (i = 0; i < hits.length; i++){
+    if (hits[i].index >= lastEnd){ out.push(hits[i]); lastEnd = hits[i].index + hits[i].text.length; }
+  }
+  return out;
+}
+
+function lcHiddenClean(text){
+  for (var pass = 0; pass < 5; pass++){
+    var hits = lcHiddenScan(text);
+    if (!hits.length) break;
+    var out = '', cursor = 0;
+    for (var i = 0; i < hits.length; i++){
+      out += text.slice(cursor, hits[i].index) + hits[i].fix;
+      cursor = hits[i].index + hits[i].text.length;
+    }
+    text = out + text.slice(cursor);
+  }
+  return text;
+}
+// </lc-hidden-core>
+function cfEscapeHtml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function lcEsc(s){ return cfEscapeHtml(String(s)).replace(/"/g, '&quot;'); }
+const LC_CHAT_INTRO_RES = [
+  /^(?:sure|certainly|absolutely|of course|okay|ok|great question|got it|no problem|happy to help)\b[!,.:—–-]?[^\n]{0,120}?\b(?:here(?:'|’)s|here is|here are|below is|below are)\b[^\n]{0,160}$/i,
+  /^(?:sure|certainly|absolutely|of course)\s*[!.]$/i,
+  /^here(?:(?:'|’)s| is| are)\b[^\n]{0,140}\b(?:your|for you|revised|polished|improved|rewritten|refined|updated|shorter|longer|cleaner|tighter|draft|suggested|alternative)\b[^\n]{0,80}:$/i,
+  /^(?:(?:linkedin|twitter|x|instagram|threads)\s+)?(?:post|thread|tweet|caption|draft|option|version)(?:\s+(?:draft|version|\d+))?\s*:$/i
+];
+const LC_CHAT_OUTRO_RES = [
+  /^let me know if you(?:(?:'|’)d| would)? (?:like|want|need)\b[^\n]{0,40}\b(?:me to|changes|adjustments|tweaks|edits|revisions|version|versions|variations|options|shorter|longer|tone)\b/i,
+  /^(?:i )?hope (?:this|that) helps[!.]?$/i,
+  /^feel free to (?:adjust|tweak|edit|modify|customi[sz]e|change|personali[sz]e)\b/i,
+  /^would you like me to\b/i,
+  /^if you(?:(?:'|’)d| would) like,? i can\b/i,
+  /^i can also (?:make|create|write|adjust|provide|tweak|shorten|expand|draft)\b/i
+];
+const LC_RULE_LINE_RE = /^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/;
+function lcChatPlain(line){ return line.trim().replace(/^[*_#>\s]+/, '').replace(/[*_\s]+$/, ''); }
+function lcFindChatter(text){
+  const lines = text.split('\n');
+  const nonEmpty = [];
+  lines.forEach((l, i) => { if (l.trim()) nonEmpty.push(i); });
+  if (nonEmpty.length < 2) return [];   // a single line is never "chatbot intro + your post"
+  const found = [];
+  const first = nonEmpty[0], last = nonEmpty[nonEmpty.length - 1];
+  if (LC_CHAT_INTRO_RES.some(re => re.test(lcChatPlain(lines[first])))) found.push({ line: first, kind:'intro', text: lines[first].trim() });
+  if (LC_CHAT_OUTRO_RES.some(re => re.test(lcChatPlain(lines[last])))) found.push({ line: last, kind:'outro', text: lines[last].trim() });
+  return found;
+}
+function lcRemoveChatter(text){
+  const found = lcFindChatter(text);
+  if (!found.length) return { text, count: 0 };
+  const lines = text.split('\n');
+  const drop = new Set();
+  found.forEach(f => {
+    drop.add(f.line);
+    const step = f.kind === 'intro' ? 1 : -1;
+    let j = f.line + step;
+    while (j >= 0 && j < lines.length && !lines[j].trim()) j += step;
+    if (j >= 0 && j < lines.length && LC_RULE_LINE_RE.test(lines[j])) drop.add(j);
+  });
+  const out = lines.filter((l, i) => !drop.has(i)).join('\n').replace(/^(?:[ \t]*\n)+/, '').replace(/(?:\n[ \t]*)+$/, '');
+  return { text: out, count: found.length };
+}
+function lcFixMarkdown(text){
+  let n = 0;
+  let t = text;
+  t = t.replace(/\*\*([^*\n]{1,100}?)\*\*/g, (m, a) => { n++; return a; });
+  t = t.replace(/__([^_\n]{1,100}?)__/g, (m, a) => { n++; return a; });
+  t = t.replace(/~~([^~\n]{1,100}?)~~/g, (m, a) => { n++; return a; });
+  t = t.replace(/`([^`\n]{1,100}?)`/g, (m, a) => { n++; return a; });
+  t = t.replace(/^ {0,3}#{1,6}\s+(.+)$/gm, (m, a) => { n++; return a; });
+  t = t.replace(/\[([^\]\n]{1,60})\]\((https?:\/\/[^\s)]+)\)/g, (m, a, u) => { n++; return a + ' (' + u + ')'; });
+  return { text: t, count: n };
+}
+function lcFixBullets(text){
+  let n = 0;
+  const t = text.replace(/^([ \t]*)[-*][ \t]+(?=\S)/gm, (m, ind) => { n++; return ind + '• '; });
+  return { text: t, count: n };
+}
+function lcHiddenFix(text, cats){
+  let count = 0;
+  for (let pass = 0; pass < 5; pass++){
+    const hits = lcHiddenScan(text).filter(h => cats.has(h.cat));
+    if (!hits.length) break;
+    if (pass === 0) count = hits.length;
+    let out = '', cursor = 0;
+    hits.forEach(h => { out += text.slice(cursor, h.index) + h.fix; cursor = h.index + h.text.length; });
+    text = out + text.slice(cursor);
+  }
+  return { text, count };
+}
+function lcFixSpaces(text){
+  let n = 0;
+  let t = text.replace(/[ \t]+$/gm, () => { n++; return ''; });
+  t = t.replace(/(\S) {2,}(?=\S)/g, (m, a) => { n++; return a + ' '; });
+  return { text: t, count: n };
+}
+const LC_FIX_ORDER = ['chatter', 'markdown', 'bullets', 'hidden', 'fullwidth', 'spacing', 'spaces'];
+const LC_FIX_LABELS = {
+  chatter:'Leftover chatbot line (“Sure! Here’s a post:”, “Let me know if you’d like changes”)',
+  markdown:'Formatting symbols that won’t show up (**, #, `, [text](link))',
+  bullets:'Dash bullets → •',
+  hidden:'Invisible or look-alike characters',
+  fullwidth:'Full-width punctuation in English text (，→ ,)',
+  spacing:'Space before punctuation',
+  spaces:'Double spaces and spaces at line ends'
+};
+function lcApplyFix(id, text){
+  switch (id){
+    case 'chatter': return lcRemoveChatter(text);
+    case 'markdown': return lcFixMarkdown(text);
+    case 'bullets': return lcFixBullets(text);
+    case 'hidden': return lcHiddenFix(text, new Set(['invisible', 'space']));
+    case 'fullwidth': return lcHiddenFix(text, new Set(['fullwidth']));
+    case 'spacing': return lcHiddenFix(text, new Set(['spacing']));
+    case 'spaces': return lcFixSpaces(text);
+  }
+  return { text, count: 0 };
+}
+function lcSafeFixScan(text){
+  return LC_FIX_ORDER.map(id => ({ id, label: LC_FIX_LABELS[id], count: lcApplyFix(id, text).count })).filter(c => c.count > 0);
+}
+function lcSafeFixApply(text, ids){
+  let total = 0;
+  LC_FIX_ORDER.forEach(id => { if (!ids.includes(id)) return; const r = lcApplyFix(id, text); total += r.count; text = r.text; });
+  return { text, count: total };
+}
+function lcTokens(s){ return s.match(/[\p{L}\p{N}_'’]+|\s+|[\s\S]/gu) || []; }
+function lcDiff(a, b){
+  const A = lcTokens(a), B = lcTokens(b);
+  let s = 0;
+  while (s < A.length && s < B.length && A[s] === B[s]) s++;
+  let ea = A.length, eb = B.length;
+  while (ea > s && eb > s && A[ea - 1] === B[eb - 1]){ ea--; eb--; }
+  const a2 = A.slice(s, ea), b2 = B.slice(s, eb), n = a2.length, m = b2.length;
+  if (n * m > 3e6) return null;
+  const W = m + 1, dp = new Uint16Array((n + 1) * W);
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    dp[i * W + j] = a2[i] === b2[j] ? dp[(i + 1) * W + j + 1] + 1 : Math.max(dp[(i + 1) * W + j], dp[i * W + j + 1]);
+  const ops = [];
+  A.slice(0, s).forEach(t => ops.push(['=', t]));
+  let i = 0, j = 0;
+  while (i < n && j < m){
+    if (a2[i] === b2[j]){ ops.push(['=', a2[i]]); i++; j++; }
+    else if (dp[(i + 1) * W + j] >= dp[i * W + j + 1]){ ops.push(['-', a2[i]]); i++; }
+    else { ops.push(['+', b2[j]]); j++; }
+  }
+  while (i < n) ops.push(['-', a2[i++]]);
+  while (j < m) ops.push(['+', b2[j++]]);
+  A.slice(ea).forEach(t => ops.push(['=', t]));
+  return ops;
+}
+function lcVisibleWs(t){
+  return Array.from(t).map(ch => {
+    const cp = ch.codePointAt(0);
+    if (LC_HC_INVISIBLE[cp] !== undefined || LC_HC_SPACES[cp] !== undefined) return '\u0001U+' + cp.toString(16).toUpperCase().padStart(4, '0') + '\u0002';
+    if (ch === ' ') return '·';
+    if (ch === '\n') return '↵\n';
+    if (ch === '\t') return '→';
+    return ch;
+  }).join('');
+}
+function lcDiffHtml(ops){
+  const merged = [];
+  ops.forEach(([t, s]) => { const last = merged[merged.length - 1]; if (last && last[0] === t) last[1] += s; else merged.push([t, s]); });
+  let html = '';
+  merged.forEach(([t, s], i) => {
+    if (t === '='){
+      if (s.length > 90){
+        const head = i === 0 ? '' : s.slice(0, 40), tail = i === merged.length - 1 ? '' : s.slice(-40);
+        html += lcEsc(head) + '<span class="lc-gap"> … </span>' + lcEsc(tail);
+      } else html += lcEsc(s);
+    } else {
+      const vis = lcEsc(lcVisibleWs(s)).replace(/\u0001([^\u0002]*)\u0002/g, '<span class="lc-code">$1</span>');
+      html += t === '-' ? `<del>${vis}</del>` : `<ins>${vis}</ins>`;
+    }
+  });
+  return html;
+}
+const LC_X_LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+const LC_X_URL_RE = /\bhttps?:\/\/[^\s<>"')\]]+|\bwww\.[^\s<>"')\]]+|\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:com|net|org|io|co|dev|app|ai|me|info|biz|us|uk|ca|kr|jp|in|de|fr|au|xyz|so|gg|ly|tv|fm|sh|to|site|store|tech|blog)\b(?:\/[^\s<>"')\]]*)?/gi;
+const LC_EMOJI_SEQ_RE = /\p{Regional_Indicator}{2}|[#*0-9]️?⃣|\p{Extended_Pictographic}(?:️|\p{Emoji_Modifier})?(?:‍\p{Extended_Pictographic}(?:️|\p{Emoji_Modifier})?)*/gu;
+function lcXWeight(cp){
+  for (let i = 0; i < LC_X_LIGHT.length; i++){ if (cp >= LC_X_LIGHT[i][0] && cp <= LC_X_LIGHT[i][1]) return 1; }
+  return 2;
+}
+function lcXPlain(s){
+  let total = 0, last = 0, m;
+  const re = new RegExp(LC_EMOJI_SEQ_RE.source, 'gu');
+  while ((m = re.exec(s)) !== null){
+    for (const ch of s.slice(last, m.index)) total += lcXWeight(ch.codePointAt(0));
+    const seq = m[0];
+    // A lone text-style symbol in the 1-weight range (©, ®) only counts as an emoji when it carries U+FE0F.
+    total += (Array.from(seq).length === 1 && lcXWeight(seq.codePointAt(0)) === 1) ? 1 : 2;
+    last = m.index + seq.length;
+  }
+  for (const ch of s.slice(last)) total += lcXWeight(ch.codePointAt(0));
+  return total;
+}
+function lcXUrls(s){
+  const out = []; let m;
+  const re = new RegExp(LC_X_URL_RE.source, 'gi');
+  while ((m = re.exec(s)) !== null){
+    if (s[m.index - 1] === '@') continue;
+    const url = m[0].replace(/[.,;:!?'")\]]+$/, '');
+    if (!url){ re.lastIndex = m.index + 1; continue; }
+    out.push({ index: m.index, text: url });
+    re.lastIndex = m.index + url.length;
+  }
+  return out;
+}
+function lcXLength(text){
+  if (!text) return 0;
+  const s = text.normalize('NFC');
+  let total = 0, cursor = 0;
+  lcXUrls(s).forEach(u => { total += lcXPlain(s.slice(cursor, u.index)) + 23; cursor = u.index + u.text.length; });
+  return total + lcXPlain(s.slice(cursor));
+}
+// ---- end engine ----
+
+// ChatGPT text cleaner: paste, and the clean text is ready — no button to find. Same engine as the
+// one-tap fixes on loosecopy.com/app, so the two never disagree. Nothing leaves the browser.
+(function(){
+  var input = document.getElementById('input'), out = document.getElementById('output'), box = document.getElementById('clOut');
+  var statusEl = document.getElementById('clStatus'), countsEl = document.getElementById('clCounts'), catsEl = document.getElementById('clCats');
+  var diffEl = document.getElementById('clDiff'), copyBtn = document.getElementById('copyBtn');
+  var off = new Set();   // kinds of change switched off for this visit
+  var NAMES = { chatter:['chatbot line', 'chatbot lines'], markdown:['formatting mark', 'formatting marks'], bullets:['dash bullet', 'dash bullets'],
+    hidden:['hidden character', 'hidden characters'], fullwidth:['full-width punctuation mark', 'full-width punctuation marks'],
+    spacing:['space before punctuation', 'spaces before punctuation'], spaces:['extra space', 'extra spaces'] };
+  function name(f){ return f.count + ' ' + NAMES[f.id][f.count === 1 ? 0 : 1]; }
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function run(){
+    var text = input.value;
+    if (!text.trim()){ box.hidden = true; statusEl.textContent = 'Nothing pasted yet.'; return; }
+    var found = lcSafeFixScan(text);
+    var on = found.filter(function (f){ return !off.has(f.id); });
+    var res = lcSafeFixApply(text, on.map(function (f){ return f.id; }));
+    out.value = res.text;
+    box.hidden = false;
+    if (!found.length) statusEl.textContent = 'Nothing to clean — this text is already clean, so you can copy it as it is.';
+    else statusEl.textContent = (on.length ? 'Cleaned: ' + on.map(name).join(', ') + '.' : 'Nothing changed.') +
+      (found.length > on.length ? ' Left as is, as you asked: ' + found.filter(function (f){ return off.has(f.id); }).map(name).join(', ') + '.' : '');
+    catsEl.innerHTML = found.length ? found.map(function (f){
+      return '<li><label><input type="checkbox" data-cat="' + f.id + '"' + (off.has(f.id) ? '' : ' checked') + '> ' + lcEsc(f.label) + ' <b>(' + f.count + ')</b></label></li>';
+    }).join('') : '<li>Nothing to change.</li>';
+    var ops = found.length ? lcDiff(text, res.text) : null;
+    diffEl.innerHTML = !found.length ? '' : (ops ? lcDiffHtml(ops) : '<span class="lc-gap">Too long to show every change here — the counts above are exact.</span>');
+    diffEl.hidden = !found.length;
+    var x = lcXLength(res.text);
+    countsEl.innerHTML = 'LinkedIn ' + fmt(res.text.length) + ' / 3,000 · X ' + fmt(x) + ' / 280' +
+      (x > 280 ? ' — too long for one post. <a href="/x-character-counter" data-cl-to="x">Split it into an X thread →</a>' : '') +
+      ' · Threads ' + fmt(res.text.length) + ' / 500';
+  }
+  var timer = null;
+  input.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(run, 120); });
+  input.addEventListener('paste', function(){ setTimeout(run, 0); });
+  catsEl.addEventListener('change', function(e){
+    var c = e.target.closest && e.target.closest('[data-cat]');
+    if (!c) return;
+    if (c.checked) off.delete(c.dataset.cat); else off.add(c.dataset.cat);
+    run();
+  });
+  copyBtn.addEventListener('click', function(){
+    var done = function(){ copyBtn.textContent = 'Copied ✓'; setTimeout(function(){ copyBtn.textContent = 'Copy clean text'; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.value).then(done, function(){ out.select(); try { document.execCommand('copy'); done(); } catch (e) {} });
+    else { out.select(); try { document.execCommand('copy'); done(); } catch (e) {} }
+  });
+  // Hand the clean text (not the raw paste) to the next tool — in this browser only, used once, gone after 10 minutes.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a.lc-handoff, a[data-cl-to]');
+    if (!a) return;
+    var text = !box.hidden && out.value.trim() ? out.value : input.value;
+    try { if (text.trim()) localStorage.setItem('lc_handoff', JSON.stringify({ text: text, t: Date.now() })); } catch (err) {}
+  });
+  if (input.value.trim()) run();
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2d9e6201235044e7a6102cf102d0fdfc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

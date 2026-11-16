@@ -6,16 +6,16 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lakh &amp; Crore to Million Converter, plus 만/億 — Loosecopy</title>
-<meta name="description" content="Convert lakh, crore, 만, 万, 억 and 億 figures to the right million or billion, and catch currency with no USD reference before you post. Free.">
+<meta name="description" content="Type any number — 1.89 crore, 12,10,00,000, 3.5 million or 3억 — and get it in millions, in words and with Indian or international commas.">
 <link rel="canonical" href="https://loosecopy.com/number-unit-checker">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://loosecopy.com/number-unit-checker">
 <meta property="og:title" content="Lakh &amp; Crore to Million Converter, plus 만/億 — Loosecopy">
-<meta property="og:description" content="Convert lakh, crore, 만, 万, 억 and 億 figures to the right million or billion, and catch currency with no USD reference before you post. Free.">
+<meta property="og:description" content="Type any number — 1.89 crore, 12,10,00,000, 3.5 million or 3억 — and get it in millions, in words and with Indian or international commas.">
 <meta property="og:image" content="https://loosecopy.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lakh &amp; Crore to Million Converter, plus 만/億 — Loosecopy">
-<meta name="twitter:description" content="Convert lakh, crore, 만, 万, 억 and 億 figures to the right million or billion, and catch currency with no USD reference before you post. Free.">
+<meta name="twitter:description" content="Type any number — 1.89 crore, 12,10,00,000, 3.5 million or 3억 — and get it in millions, in words and with Indian or international commas.">
 <meta name="twitter:image" content="https://loosecopy.com/og-image.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -59,28 +59,34 @@
   section h2{font-size:1.1rem; margin-bottom:6px;}
   .sec-sub{color:var(--ink-soft); font-size:0.88rem; margin:0 0 16px;}
 
-  .calc-card{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:18px 20px;}
-  .calc-row{display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap;}
-  .calc-row input[type=number]{
-    width:140px; padding:9px 12px; border:1px solid var(--border); background:var(--paper);
-    border-radius:10px; font-family:'Space Mono',monospace; font-size:0.95rem; color:var(--ink);
-  }
-  .calc-row select{
-    padding:9px 10px; border:1px solid var(--border); background:var(--paper); border-radius:10px;
-    font-family:'Inter',sans-serif; font-size:0.9rem; color:var(--ink);
-    max-width:100%; min-width:0; text-overflow:ellipsis;
-  }
-  .calc-row .rm-row{background:none; border:none; color:var(--ink-soft); cursor:pointer; font-size:0.85rem; text-decoration:underline; padding:4px;}
-  .calc-add{
-    background:none; border:1px dashed var(--border); color:var(--ink-soft); padding:7px 14px;
-    border-radius:10px; font-size:0.85rem; cursor:pointer; font-family:'Inter',sans-serif; margin-top:4px;
-  }
-  .calc-add:hover{border-color:var(--ink);}
-  .calc-total{
-    margin-top:16px; padding-top:16px; border-top:1px solid var(--border);
-    font-family:'Sora',sans-serif; font-size:1.3rem; color:var(--redline);
-  }
-  .calc-total .sub{font-family:'Space Mono',monospace; font-size:0.85rem; color:var(--ink-soft); display:block; margin-top:4px;}
+  /* ---- One-box converter (2026-11-16): type it any way, get every form ---- */
+  .nc{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:0 0 34px;}
+  .nc h2{font-size:1.15rem; margin-bottom:12px;}
+  .nc-label{display:block; font-weight:600; font-size:0.92rem; margin-bottom:6px;}
+  #ncIn{width:100%; padding:13px 14px; border:1px solid var(--border); background:var(--paper); border-radius:10px; font-family:'Space Mono',monospace; font-size:1.05rem; color:var(--ink);}
+  #ncIn:focus{border-color:var(--accent); outline:none; box-shadow:0 0 0 3px var(--accent-wash);}
+  #ncIn::placeholder{color:var(--ink-soft); opacity:1;}
+  .nc-chips{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:10px 0 0; font-size:0.82rem; color:var(--ink-soft);}
+  .nc-chips button{background:var(--paper); border:1px solid var(--border); color:var(--ink); border-radius:999px; padding:4px 11px; font-family:'Inter',sans-serif; font-size:0.84rem; cursor:pointer; min-height:34px;}
+  .nc-chips button:hover{border-color:var(--accent); color:var(--accent);}
+  .nc-out:empty{display:none;}
+  .nc-out{margin-top:16px; padding-top:14px; border-top:1px solid var(--border);}
+  .nc-main{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+  .nc-big{font-family:'Sora',sans-serif; font-size:clamp(1.5rem,5vw,2rem); font-weight:600; color:var(--ink); overflow-wrap:anywhere;}
+  .nc-rows{margin:10px 0 0;}
+  .nc-row{display:grid; grid-template-columns:150px 1fr; gap:10px; align-items:center; padding:7px 0; border-top:1px dashed var(--border);}
+  .nc-row dt{font-family:'Space Mono',monospace; font-size:0.76rem; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-soft);}
+  .nc-row dd{margin:0; display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:0.98rem;}
+  .nc-val{overflow-wrap:anywhere;}
+  .nc-post .nc-val{font-weight:600;}
+  .nc-copy{background:var(--paper); border:1px solid var(--border); color:var(--ink); border-radius:8px; padding:4px 11px; font-family:'Inter',sans-serif; font-weight:600; font-size:0.8rem; cursor:pointer; min-height:34px;}
+  .nc-copy:hover{border-color:var(--accent); color:var(--accent);}
+  .nc-copy.done{border-color:var(--good, #166534); color:var(--good, #166534);}
+  .nc-cjk, .nc-note{font-size:0.88rem; color:var(--ink-soft); margin:10px 0 0;}
+  .nc-msg{font-size:0.92rem; color:var(--ink); margin:0;}
+  .nc-link{background:none; border:none; padding:0; color:var(--bluepencil); font:inherit; font-weight:600; text-decoration:underline; cursor:pointer;}
+  @media (max-width:560px){ .nc-row{grid-template-columns:1fr; gap:2px;} }
+  @media (pointer:coarse){ #ncIn{font-size:max(16px, 1rem);} }
 
   textarea{
     width:100%; min-height:160px; padding:16px; border:1px solid var(--border);
@@ -170,7 +176,7 @@
  "@type": "WebApplication",
  "name": "Lakh, Crore and 만/億 Converter",
  "url": "https://loosecopy.com/number-unit-checker",
- "description": "Convert lakh, crore, 만, 万, 억 and 億 figures to the right million or billion, and catch currency with no USD reference before you post. Free.",
+ "description": "Type any number — 1.89 crore, 12,10,00,000, 3.5 million or 3억 — and get it in millions, in words and with Indian or international commas.",
  "applicationCategory": "UtilitiesApplication",
  "operatingSystem": "Any",
  "browserRequirements": "Requires JavaScript",
@@ -206,6 +212,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "1 lakh is 100,000, which is 0.1 million. It takes 10 lakh to make 1 million, and 100 lakh to make 1 crore."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do you write 1.89 crore in numbers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "1.89 crore is 1,89,00,000 with Indian commas, which is 18,900,000 — 18.9 million — in international style."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do you read 121000000 in lakh and crore?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "121000000 is 12,10,00,000 with Indian commas, read as twelve crore ten lakh. In millions it’s 121 million."
    }
   },
   {
@@ -306,18 +328,16 @@
 
 
 <main class="wrap">
-  <h1>Convert lakh, crore, 만 and 億 to millions</h1>
-  <p class="lede">A lot of the world doesn't count in English's thousand/million/billion groups. Korean and Japanese count in 10,000s (만/万) and 100,000,000s (억/億) — Chinese shares those two but not the next one up. India, Pakistan, Bangladesh, Nepal, and Sri Lanka count in lakh (100,000) and crore (10,000,000). Converting any of these to English in your head is where a whole digit's worth of value quietly goes missing.</p>
+  <h1>Lakh and crore to million converter, plus 만 and 億</h1>
+  <p class="lede">Type a figure the way you’d write it — 1.89 crore, 12,10,00,000, 121000000, 3.5 million or 3억 — and get it in millions, in words, and with both Indian and international commas. Exact, instant, and nothing leaves your browser.</p>
   <div class="fact-note">1억/億 = 100 million &nbsp;·&nbsp; 1 crore = 10 million &nbsp;·&nbsp; 1 lakh = 100,000</div>
 
-  <section>
-    <h2>Calculator</h2>
-    <p class="sec-sub">Enter the Korean-style figure (add a row for compound numbers like 3억 2천만) and get the correct English number.</p>
-    <div class="calc-card">
-      <div id="calcRows"></div>
-      <button type="button" class="calc-add" id="calcAddRow">+ Add another unit</button>
-      <div class="calc-total" id="calcTotal">= 0</div>
-    </div>
+  <section class="nc" aria-labelledby="ncTitle">
+    <h2 id="ncTitle">Converter</h2>
+    <label class="nc-label" for="ncIn">Type a number the way you’d write it</label>
+    <input id="ncIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="1.89 crore · 121000000 · 12,10,00,000 · 3억">
+    <div class="nc-chips"><span>Try:</span><button type="button" data-nc-fill="10 lakh">10 lakh</button><button type="button" data-nc-fill="1.89 crore">1.89 crore</button><button type="button" data-nc-fill="121000000">121000000</button><button type="button" data-nc-fill="12,10,00,000">12,10,00,000</button><button type="button" data-nc-fill="100 crore">100 crore</button><button type="button" data-nc-fill="1.5 lakh crore">1.5 lakh crore</button><button type="button" data-nc-fill="3.5 million">3.5 million</button><button type="button" data-nc-fill="3억 2천만">3억 2천만</button></div>
+    <div class="nc-out" id="ncOut" aria-live="polite"></div>
   </section>
 
   <section>
@@ -336,10 +356,12 @@
     Curious if your draft also reads too formal? <a href="/reads-like-a-translation">Check that too →</a>
   </div>
 
-  <p class="disclaimer">This tool handles single-unit figures and the common "thousand-prefix" compounds (5천만, 5千万, 2천5백만, 3천억). It does NOT auto-sum additive compounds like "3억 2천만" — it shows 3억 and 2천만 as two separate conversions instead of guessing how to combine them, since a wrong sum would be worse than no sum. When in doubt, use the calculator above — it's built to handle exactly that case correctly. <b>About 兆:</b> in Japanese it reliably means one trillion, same as Korean 조 — but in Chinese, 兆 is genuinely ambiguous and has been used for one million, one trillion, and ten quadrillion depending on era and context. Because of that, the auto-scanner deliberately skips 兆 entirely; the calculator offers it only as an explicit, clearly-labeled manual choice, so you're the one confirming which value you mean, not the tool guessing. <b>About currency:</b> the scanner flags a non-USD amount (₩, ₹, ¥, €, £, or a code like KRW/INR/JPY/EUR/GBP) when there's no "$"/USD mention in the same sentence — but it never computes a conversion itself. Exchange rates move daily, so a hardcoded rate baked into this tool would quietly go stale and mislead you; adding your own rough, current number is safer than trusting an old one from us.</p>
+  <p class="disclaimer">This tool handles single-unit figures and the common "thousand-prefix" compounds (5천만, 5千万, 2천5백만, 3천억). It does NOT auto-sum additive compounds like "3억 2천만" — it shows 3억 and 2천만 as two separate conversions instead of guessing how to combine them, since a wrong sum would be worse than no sum. When in doubt, type the whole figure into the converter above — it adds compounds like 3억 2천만 correctly, because you’ve told it the figure is one number. <b>About 兆:</b> in Japanese it reliably means one trillion, same as Korean 조 — but in Chinese, 兆 is genuinely ambiguous and has been used for one million, one trillion, and ten quadrillion depending on era and context. Because of that, the auto-scanner deliberately skips 兆 entirely; the converter reads it only when you type it yourself, as the Japanese and Korean trillion, and says so next to the result. <b>About currency:</b> the scanner flags a non-USD amount (₩, ₹, ¥, €, £, or a code like KRW/INR/JPY/EUR/GBP) when there's no "$"/USD mention in the same sentence — but it never computes a conversion itself. Exchange rates move daily, so a hardcoded rate baked into this tool would quietly go stale and mislead you; adding your own rough, current number is safer than trusting an old one from us.</p>
   <section class="lc-more" aria-label="About this lakh, crore and 만/億 converter">
   <h2>How the converter works</h2>
-<p>Use the calculator for a single figure, or paste a draft. The draft scan finds 만, 万, 억, 億, 亿 and 조 figures, the words lakh and crore, and currency amounts in ₩, ₹, ¥, € or £ (or codes like KRW and INR) that have no US-dollar figure nearby.</p>
+<p>Type one figure into the converter: plain digits, Indian commas (12,10,00,000), a unit (lakh, crore, arab, million, billion, 만, 억, 万, 億), short forms like 5L, 1.2 Cr or 250k, or Hindi (लाख, करोड़). It reads compounds such as 12 crore 10 lakh, 1.5 lakh crore and 3억 2천만 exactly — whole-number maths, so 1.89 crore is 18,900,000 and never 18,899,999 — and gives you the number in millions, in words in both systems, with both comma styles, and as a line ready to paste into a post.</p>
+<p>A lot of the world doesn't count in English's thousand/million/billion groups. Korean and Japanese count in 10,000s (만/万) and 100,000,000s (억/億) — Chinese shares those two but not the next one up. India, Pakistan, Bangladesh, Nepal, and Sri Lanka count in lakh (100,000) and crore (10,000,000). Converting any of these to English in your head is where a whole digit's worth of value quietly goes missing.</p>
+<p>To check a whole draft instead, paste it into the box under the converter. The draft scan finds 만, 万, 억, 億, 亿 and 조 figures, the words lakh and crore, and currency amounts in ₩, ₹, ¥, € or £ (or codes like KRW and INR) that have no US-dollar figure nearby.</p>
 <p>It converts single figures and the common thousand-prefix compounds like 5천만 or 3천억. It doesn't add up mixed compounds such as 3억 2천만. Those show as two separate conversions, so you can add them yourself.</p>
   <h2>Quick conversion table</h2>
 <ul>
@@ -356,6 +378,10 @@
   <p>1 crore is 10,000,000, or 10 million. 10 crore is 100 million, and 100 crore is 1 billion.</p>
   <h3>How many million is 1 lakh?</h3>
   <p>1 lakh is 100,000, which is 0.1 million. It takes 10 lakh to make 1 million, and 100 lakh to make 1 crore.</p>
+  <h3>How do you write 1.89 crore in numbers?</h3>
+  <p>1.89 crore is 1,89,00,000 with Indian commas, which is 18,900,000 — 18.9 million — in international style.</p>
+  <h3>How do you read 121000000 in lakh and crore?</h3>
+  <p>121000000 is 12,10,00,000 with Indian commas, read as twelve crore ten lakh. In millions it’s 121 million.</p>
   <h3>How do I convert 억 or 億 to million?</h3>
   <p>1억 (億 in Japanese, 亿 in Chinese) is 100,000,000, so 1억 is 100 million and 10억 is 1 billion. The usual slip is reading 1억 as 1 million, which is off by a factor of 100.</p>
   <h3>What is 만 in English numbers?</h3>
@@ -422,50 +448,6 @@
     return { digits, words };
   }
 
-  // ---- Calculator ----
-  const calcRowsEl = document.getElementById('calcRows');
-  const calcTotalEl = document.getElementById('calcTotal');
-  let rowId = 0;
-
-  function addRow(){
-    const id = 'r' + (rowId++);
-    const row = document.createElement('div');
-    row.className = 'calc-row';
-    row.dataset.id = id;
-    row.innerHTML = `
-      <input type="number" step="any" placeholder="0" class="calc-num">
-      <select class="calc-unit">
-        <option value="1">plain number (no unit)</option>
-        <option value="10000">만 / 万 — 10,000</option>
-        <option value="100000000">억 / 億 / 亿 — 100,000,000</option>
-        <option value="1000000000000">조 (Korean) — 1,000,000,000,000</option>
-        <option value="1000000000000">兆 (Japanese only — see note below) — 1,000,000,000,000</option>
-        <option value="100000">lakh — 100,000</option>
-        <option value="10000000">crore — 10,000,000</option>
-      </select>
-      ${calcRowsEl.children.length > 0 ? '<button type="button" class="rm-row">Remove</button>' : ''}
-    `;
-    calcRowsEl.appendChild(row);
-    row.querySelector('.calc-num').addEventListener('input', updateCalc);
-    row.querySelector('.calc-unit').addEventListener('change', updateCalc);
-    const rm = row.querySelector('.rm-row');
-    if (rm) rm.addEventListener('click', () => { row.remove(); updateCalc(); });
-    updateCalc();
-  }
-
-  function updateCalc(){
-    let total = 0;
-    calcRowsEl.querySelectorAll('.calc-row').forEach(row => {
-      const n = parseFloat(row.querySelector('.calc-num').value);
-      const u = parseFloat(row.querySelector('.calc-unit').value);
-      if (!isNaN(n)) total += n * u;
-    });
-    const f = formatEnglish(total);
-    calcTotalEl.innerHTML = '= ' + f.digits + (f.words ? `<span class="sub">${f.words}</span>` : '');
-  }
-
-  document.getElementById('calcAddRow').addEventListener('click', addRow);
-  addRow();
 
   // ---- Paste scanner ----
   // 복합 표현(예: 5천만, 5千万, 2천5백만)을 먼저 찾고, 그 구간과 겹치지 않는 단일 숫자+단위만 추가로 찾는다.
@@ -598,6 +580,274 @@
     try { if (text.trim()) localStorage.setItem('lc_handoff', JSON.stringify({ text: text, t: Date.now() })); } catch (err) {}
   });
 })();</script>
+<script>
+// <lc-number-core>
+// Reads a number however people write it — "1.89 crore", "12,10,00,000", "121000000", "1.5 lakh crore",
+// "3.5 million", "5L", "3억 2천만", "2.5亿" — and gives it back in every form. Exact: whole-number maths
+// with BigInt (12 decimal places kept), so 1.89 crore is 18,900,000 and never 18,899,999.99.
+var NC_S = 12;
+function ncPow(k){ var r = 1n; for (var i = 0; i < k; i++) r *= 10n; return r; }
+var NC_ONE = ncPow(NC_S);
+// power of ten, and whether the unit closes a group ("big": crore, million, 만, 억 …) or sits inside one ("small": lakh, thousand, 천 …)
+var NC_WORDS = {
+  hundred:[2,'s'], hundreds:[2,'s'],
+  thousand:[3,'s'], thousands:[3,'s'], k:[3,'s'],
+  lakh:[5,'s'], lakhs:[5,'s'], lac:[5,'s'], lacs:[5,'s'], l:[5,'s'],
+  crore:[7,'b'], crores:[7,'b'], cr:[7,'b'], crs:[7,'b'],
+  arab:[9,'b'], arabs:[9,'b'], kharab:[11,'b'], kharabs:[11,'b'],
+  million:[6,'b'], millions:[6,'b'], mn:[6,'b'], mil:[6,'b'], m:[6,'b'],
+  billion:[9,'b'], billions:[9,'b'], bn:[9,'b'], b:[9,'b'],
+  trillion:[12,'b'], trillions:[12,'b'], tn:[12,'b'], t:[12,'b']
+};
+var NC_CJK = { '십':[1,'s'], '十':[1,'s'], '拾':[1,'s'], '백':[2,'s'], '百':[2,'s'], '佰':[2,'s'], '천':[3,'s'], '千':[3,'s'], '仟':[3,'s'],
+  '만':[4,'b'], '万':[4,'b'], '萬':[4,'b'], '억':[8,'b'], '億':[8,'b'], '亿':[8,'b'], '조':[12,'b'], '兆':[12,'b'] };
+var NC_HI = {};   // Hindi: लाख, करोड़, अरब, खरब, हज़ार (keys normalised the same way as the input)
+[['लाख',5,'s'],['करोड़',7,'b'],['करोड',7,'b'],['अरब',9,'b'],['खरब',11,'b'],['हज़ार',3,'s'],['हजार',3,'s']].forEach(function (w){ NC_HI[w[0].normalize('NFKC')] = [w[1], w[2]]; });
+var NC_SYSTEM = { lakh:'in', lakhs:'in', lac:'in', lacs:'in', l:'in', crore:'in', crores:'in', cr:'in', crs:'in', arab:'in', arabs:'in', kharab:'in', kharabs:'in' };
+// Currency people type around a number: symbol (goes in front), code (goes in front), or word (goes after).
+var NC_CURRENCY = [
+  [/₹/g, '₹', 'pre'], [/\bus\$/g, 'US$', 'pre'], [/\$/g, '$', 'pre'], [/₩/g, '₩', 'pre'], [/¥/g, '¥', 'pre'], [/€/g, '€', 'pre'], [/£/g, '£', 'pre'],
+  [/\brs\.?(?=[\s\d.]|$)/g, '₹', 'pre'], [/\b(inr|usd|krw|jpy|cny|rmb|eur|gbp)\b/g, null, 'code'],
+  [/\b(rupees?)\b/g, 'rupees', 'post'], [/\b(dollars?)\b/g, 'dollars', 'post'], [/\b(won)\b/g, 'won', 'post'], [/원/g, 'won', 'post'],
+  [/\b(yen)\b/g, 'yen', 'post'], [/円/g, 'yen', 'post'], [/\b(yuan)\b/g, 'yuan', 'post'], [/元/g, 'yuan', 'post'],
+  [/\b(euros?)\b/g, 'euros', 'post'], [/\b(pounds?)\b/g, 'pounds', 'post']
+];
+function ncParseNumber(tok){
+  var t = tok.replace(/,/g, '');
+  var m = /^(\d*)(?:\.(\d*))?$/.exec(t);
+  if (!m || (!m[1] && !m[2])) return null;
+  var frac = (m[2] || '').slice(0, NC_S);
+  return BigInt(m[1] || '0') * NC_ONE + BigInt((frac + '0'.repeat(NC_S)).slice(0, NC_S) || '0');
+}
+function ncParse(raw){
+  var src = String(raw || '').normalize('NFKC').trim();
+  if (!src) return { empty: true };
+  var s = src.toLowerCase().replace(/\/[-=]\s*$/, ' ').replace(/[()]/g, ' ');
+  var currency = null;
+  NC_CURRENCY.forEach(function (c){
+    s = s.replace(c[0], function (m){ if (!currency) currency = { text: c[1] || m.toUpperCase().replace('RMB', 'CNY'), place: c[2] === 'post' ? 'post' : 'pre' }; return ' '; });
+  });
+  s = s.replace(/[.,;:!?]+\s*$/, '');
+  var re = /(\d[\d,]*(?:\.\d+)?|\.\d+)|([a-z]+)|([십백천만억조十拾百佰千仟万萬億亿兆])|([\u0900-\u097F]+)|(\s+)|([\s\S])/gu, m;
+  var total = 0n, section = 0n, pending = null, lastTerm = null, sawNumber = false, sawUnit = false, sys = { in: false, intl: false, cjk: false, hangul: false, kanji: false, simp: false, trad: false, zhao: false }, words = 0, unknown = [];
+  while ((m = re.exec(s)) !== null){
+    if (m[5]) continue;
+    if (m[1]){
+      if (pending !== null) return { error: 'two-numbers', src: src };
+      pending = ncParseNumber(m[1]);
+      lastTerm = null;
+      if (pending === null) return { error: 'bad-number', src: src };
+      sawNumber = true;
+      if (/^\d{1,2},\d{2},/.test(m[1]) || /^\d+,\d{2},\d{3}/.test(m[1])) sys.in = true;
+      continue;
+    }
+    var unit = null;
+    if (m[2]){
+      words++;
+      if (m[2] === 'and') continue;
+      unit = NC_WORDS[m[2]];
+      if (!unit){ unknown.push(m[2]); continue; }
+      if (NC_SYSTEM[m[2]]) sys.in = true; else if (unit[0] >= 6) sys.intl = true;
+    } else if (m[3]){
+      unit = NC_CJK[m[3]];
+      sys.cjk = true;
+      if (/[가-힣]/.test(m[3])) sys.hangul = true;
+      if (m[3] === '億' || m[3] === '萬') sys.kanji = true;
+      if (m[3] === '亿') sys.simp = true;
+      if (m[3] === '兆') sys.zhao = true;
+    } else if (m[4]){
+      unit = NC_HI[m[4]];
+      if (!unit){ unknown.push(m[4]); continue; }
+      sys.in = true;
+    } else { unknown.push(m[6]); continue; }
+    sawUnit = true;
+    var mult = ncPow(unit[0]);
+    if (unit[1] === 's'){
+      section += (pending === null ? NC_ONE : pending) * mult;
+      lastTerm = null;
+    } else if (pending === null && section === 0n && lastTerm !== null){
+      // a big unit straight after another one multiplies it: "1 crore crore" = 10^14
+      total += lastTerm * (mult - 1n);
+      lastTerm *= mult;
+    } else {
+      var group = section + (pending === null ? 0n : pending);
+      if (group === 0n) group = NC_ONE;
+      lastTerm = group * mult;
+      total += lastTerm;
+      section = 0n;
+    }
+    pending = null;
+  }
+  if (unknown.length){
+    return { error: words >= 3 || unknown.length >= 2 ? 'sentence' : 'unknown', unknown: unknown, src: src };
+  }
+  if (!sawNumber && !sawUnit) return { error: 'nothing', src: src };
+  total += section + (pending === null ? 0n : pending);
+  if (total >= ncPow(21) * NC_ONE) return { error: 'too-big', src: src };
+  return { value: total, sys: sys, currency: currency, src: src };
+}
+// ---- formatting ----
+function ncInt(v){ return v / NC_ONE; }
+function ncFrac(v){ var f = (v % NC_ONE).toString().padStart(NC_S, '0').replace(/0+$/, ''); return f; }
+function ncGroup3(s){ return s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function ncGroupIndian(s){
+  if (s.length <= 3) return s;
+  return s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + s.slice(-3);
+}
+function ncDigits(v, indian){
+  var i = ncInt(v).toString(), f = ncFrac(v);
+  return (indian ? ncGroupIndian(i) : ncGroup3(i)) + (f ? '.' + f.slice(0, 6) : '');
+}
+// value / 10^k shown with up to 2 decimals; "≈" when that rounding hides digits
+function ncScaled(v, k, indian){
+  var unit = ncPow(k) * NC_ONE, hundredths = (v * 100n + unit / 2n) / unit;
+  var whole = hundredths / 100n, dec = (hundredths % 100n).toString().padStart(2, '0').replace(/0+$/, '');
+  var exact = hundredths * unit === v * 100n;
+  return { text: (indian ? ncGroupIndian(whole.toString()) : ncGroup3(whole.toString())) + (dec ? '.' + dec : ''), exact: exact };
+}
+function ncShortIntl(v){
+  var n = ncInt(v);
+  var steps = [[12, 'trillion'], [9, 'billion'], [6, 'million']];
+  for (var i = 0; i < steps.length; i++){
+    if (n >= ncPow(steps[i][0])){ var r = ncScaled(v, steps[i][0], false); return (r.exact ? '' : '≈ ') + r.text + ' ' + steps[i][1]; }
+  }
+  return ncDigits(v, false);
+}
+function ncShortIndian(v){
+  var n = ncInt(v);
+  if (n >= ncPow(12)){ var a = ncScaled(v, 12, true); return (a.exact ? '' : '≈ ') + a.text + ' lakh crore'; }
+  if (n >= ncPow(7)){ var b = ncScaled(v, 7, true); return (b.exact ? '' : '≈ ') + b.text + ' crore'; }
+  if (n >= ncPow(5)){ var c = ncScaled(v, 5, true); return (c.exact ? '' : '≈ ') + c.text + ' lakh'; }
+  return ncDigits(v, true);
+}
+var NC_ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+var NC_TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+function ncWords999(n){
+  var out = [], h = Math.floor(n / 100), r = n % 100;
+  if (h) out.push(NC_ONES[h] + ' hundred');
+  if (r) out.push(r < 20 ? NC_ONES[r] : NC_TENS[Math.floor(r / 10)] + (r % 10 ? '-' + NC_ONES[r % 10] : ''));
+  return out.join(' ');
+}
+function ncWordsIntl(n){
+  if (n === 0n) return 'zero';
+  var parts = [], steps = [[12n, 'trillion'], [9n, 'billion'], [6n, 'million'], [3n, 'thousand']];
+  steps.forEach(function (st){ var u = 10n ** st[0]; if (n >= u){ parts.push(ncWords999(Number(n / u)) + ' ' + st[1]); n %= u; } });
+  if (n > 0n) parts.push(ncWords999(Number(n)));
+  return parts.join(' ');
+}
+function ncWordsIndian(n){
+  if (n === 0n) return 'zero';
+  var parts = [];
+  if (n >= 10000000n){ parts.push(ncWordsIndian(n / 10000000n) + ' crore'); n %= 10000000n; }
+  if (n >= 100000n){ parts.push(ncWords999(Number(n / 100000n)) + ' lakh'); n %= 100000n; }
+  if (n >= 1000n){ parts.push(ncWords999(Number(n / 1000n)) + ' thousand'); n %= 1000n; }
+  if (n > 0n) parts.push(ncWords999(Number(n)));
+  return parts.join(' ');
+}
+function ncWordsOk(v){ return ncFrac(v) === '' && ncInt(v) < ncPow(15); }
+// 만/万 units: Korean keeps commas inside each group and spaces between; Japanese/Chinese run together.
+function ncCjk(v, style){
+  var n = ncInt(v);
+  if (ncFrac(v) !== '' || n >= ncPow(16)) return null;
+  if (n === 0n) return '0';
+  var names = style === 'ko' ? ['조', '억', '만', ''] : style === 'ja' ? ['兆', '億', '万', ''] : ['兆', '亿', '万', ''];
+  var out = [], rest = n;
+  [12n, 8n, 4n, 0n].forEach(function (p, i){
+    var u = 10n ** p, g = rest / u; rest %= u;
+    if (g > 0n) out.push((style === 'ko' ? ncGroup3(g.toString()) : g.toString()) + names[i]);
+  });
+  return out.join(style === 'ko' ? ' ' : '');
+}
+function ncConvert(raw){
+  var p = ncParse(raw);
+  if (p.error || p.empty) return p;
+  var v = p.value, words = ncWordsOk(v);
+  var r = {
+    value: v, sys: p.sys, currency: p.currency,
+    intl: ncDigits(v, false), indian: ncDigits(v, true),
+    shortIntl: ncShortIntl(v), shortIndian: ncShortIndian(v),
+    wordsIntl: words ? ncWordsIntl(ncInt(v)) : null, wordsIndian: words ? ncWordsIndian(ncInt(v)) : null,
+    ko: ncCjk(v, 'ko'), ja: ncCjk(v, 'ja'), zh: ncCjk(v, 'zh'), notes: []
+  };
+  if (p.sys.zhao) r.notes.push('兆 is read as a trillion here, its meaning in Japanese and Korean. In Chinese it has meant other amounts, so check before you use it.');
+  if (ncInt(v) >= ncPow(9) && ncInt(v) < ncPow(12) && p.sys.in) r.notes.push('1 arab = 100 crore = 1 billion. Most Indian English writing says “100 crore” rather than “1 arab”.');
+  // The line to paste into a post for readers worldwide: millions first, your own system in brackets.
+  var local = p.sys.cjk ? (p.sys.hangul ? r.ko : (p.sys.simp ? r.zh : r.ja)) : r.shortIndian;
+  var cur = p.currency, pre = cur && cur.place === 'pre' ? cur.text + (/^[A-Z]{3}$/.test(cur.text) ? ' ' : '') : '', post = cur && cur.place === 'post' ? ' ' + cur.text : '';
+  var main = ncInt(v) >= 1000000n ? r.shortIntl : r.intl;
+  r.post = local && local !== main && ncInt(v) >= 100000n ? pre + main + post + ' (' + pre + local + post + ')' : pre + main + post;
+  return r;
+}
+// </lc-number-core>
+
+// The converter box: type a figure any way you write it, every form appears at once — nothing to choose, nothing sent anywhere.
+(function(){
+  var inEl = document.getElementById('ncIn'), out = document.getElementById('ncOut');
+  if (!inEl || !out) return;
+  function esc(s){ return String(s).replace(/[&<>"]/g, function (c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  function copyBtn(v){ return '<button type="button" class="nc-copy" data-copy="' + esc(v) + '" aria-label="Copy ' + esc(v) + '">Copy</button>'; }
+  function row(label, value, cls){
+    if (!value) return '';
+    return '<div class="nc-row' + (cls ? ' ' + cls : '') + '"><dt>' + label + '</dt><dd><span class="nc-val">' + esc(value) + '</span>' + copyBtn(value) + '</dd></div>';
+  }
+  function render(){
+    var r = ncConvert(inEl.value);
+    if (r.empty){ out.innerHTML = ''; return; }
+    if (r.error){
+      var msg;
+      if (r.error === 'sentence') msg = 'That looks like a sentence. <button type="button" class="nc-link" data-nc-scan>Check it with the draft checker below</button> — it finds every figure in it.';
+      else if (r.error === 'two-numbers') msg = 'Type one number at a time — for example <b>12 crore 10 lakh</b> or <b>12,10,00,000</b>.';
+      else if (r.error === 'too-big') msg = 'That number is too big to be useful here.';
+      else msg = 'Type a number like <b>10 lakh</b>, <b>1.89 crore</b>, <b>121000000</b> or <b>3억</b>.' + (r.unknown && r.unknown[0] ? ' “' + esc(r.unknown[0]) + '” isn’t a unit this converter knows.' : '');
+      out.innerHTML = '<p class="nc-msg">' + msg + '</p>';
+      var scan = out.querySelector('[data-nc-scan]');
+      if (scan) scan.addEventListener('click', function(){
+        var ta = document.getElementById('input'), btn = document.getElementById('scanBtn');
+        if (!ta || !btn) return;
+        ta.value = inEl.value;
+        btn.click();
+        ta.scrollIntoView({ behavior:'smooth', block:'center' });
+      });
+      return;
+    }
+    var html = '<div class="nc-main"><span class="nc-big">' + esc(r.intl) + '</span>' + copyBtn(r.intl) + '</div><dl class="nc-rows">';
+    html += row('In millions', r.shortIntl !== r.intl ? r.shortIntl : '');
+    html += row('In words', r.wordsIntl);
+    html += row('Indian commas', r.indian !== r.intl ? r.indian : '');
+    html += row('In lakh / crore', r.shortIndian !== r.indian ? r.shortIndian : '');
+    html += row('Indian words', r.wordsIndian && r.wordsIndian !== r.wordsIntl ? r.wordsIndian : '');
+    html += row('For a global post', r.post !== r.intl ? r.post : '', 'nc-post');
+    html += '</dl>';
+    if (r.sys.cjk && r.ko) html += '<p class="nc-cjk">In 만 / 万 units: <span lang="ko">' + esc(r.ko) + '</span> (Korean) · <span lang="ja">' + esc(r.ja) + '</span> (Japanese) · <span lang="zh">' + esc(r.zh) + '</span> (Chinese)</p>';
+    if (!r.wordsIntl && ncFrac(r.value) !== '') html += '<p class="nc-note">Words are shown for whole numbers only.</p>';
+    r.notes.forEach(function (n){ html += '<p class="nc-note">' + esc(n) + '</p>'; });
+    out.innerHTML = html;
+  }
+  function copy(text, btn){
+    var done = function(){ btn.textContent = 'Copied'; btn.classList.add('done'); setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var t = document.createElement('textarea');
+      t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      t.remove();
+    }
+  }
+  out.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.nc-copy');
+    if (b) copy(b.dataset.copy, b);
+  });
+  inEl.addEventListener('input', render);
+  inEl.addEventListener('keydown', function(e){ if (e.key === 'Enter') e.preventDefault(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-nc-fill]'), function (b){
+    b.addEventListener('click', function(){ inEl.value = b.dataset.ncFill; render(); inEl.focus(); });
+  });
+  try { var q = new URLSearchParams(location.search).get('n'); if (q){ inEl.value = q.slice(0, 80); render(); } } catch (e) {}
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2d9e6201235044e7a6102cf102d0fdfc"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
