@@ -259,7 +259,7 @@
    "name": "Does this remove a ChatGPT watermark?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "There’s no evidence that the odd spaces in ChatGPT text are a watermark. Some models produce narrow no-break spaces (U+202F) that look normal but can break hashtags. The cleaner swaps them for ordinary spaces."
+    "text": "No. OpenAI is adding a watermark to ChatGPT text in the EU (announced in October 2026), but that watermark is in the choice of words, not in characters, so no cleaner can remove it. The odd spaces some models produce (U+202F) aren’t the watermark. The cleaner swaps them for normal spaces because they can break hashtags."
    }
   },
   {
@@ -267,7 +267,7 @@
    "name": "Can it make text bold on LinkedIn?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. The bold letters that online generators make are special Unicode symbols, not real formatting. Screen readers read them badly and search may not match them, so the cleaner gives you plain text that works everywhere."
+    "text": "No. The bold letters that online generators make are math symbols, not real formatting. Screen readers read them badly and search may not match them, so the cleaner turns any it finds back into normal letters, just like the fancy text converter."
    }
   },
   {
@@ -383,6 +383,7 @@
 <li><b>Code and strike-through marks:</b> <code>`word`</code> and <code>~~word~~</code> become word</li>
 <li><b>Links:</b> <code>[guide](https://example.com)</code> becomes guide (https://example.com)</li>
 <li><b>Dash bullets:</b> <code>- point</code> becomes • point</li>
+<li><b>Fancy letters:</b> 𝗯𝗼𝗹𝗱 or 𝘪𝘵𝘢𝘭𝘪𝘤 letters from font generators become normal letters</li>
 <li><b>Chatbot lines:</b> a first line like “Sure! Here’s a LinkedIn post:” or a last line like “Let me know if you’d like any changes.”</li>
 <li><b>Invisible and look-alike characters:</b> zero-width spaces disappear, and narrow no-break spaces (U+202F) become normal spaces</li>
 <li><b>Full-width punctuation in English text:</b> <code>，</code> becomes a normal comma, but only in English text, never next to Chinese, Japanese or Korean</li>
@@ -399,9 +400,9 @@
   <h3>Does the cleaner change my wording?</h3>
   <p>No. It only removes formatting marks, a leftover first or last chatbot line, invisible characters and extra spaces. You can see every change and switch any type of change off.</p>
   <h3>Does this remove a ChatGPT watermark?</h3>
-  <p>There’s no evidence that the odd spaces in ChatGPT text are a watermark. Some models produce narrow no-break spaces (U+202F) that look normal but can break hashtags. The cleaner swaps them for ordinary spaces.</p>
+  <p>No. <a href="/ai-text-watermarks">OpenAI is adding a watermark to ChatGPT text in the EU</a> (announced in October 2026), but that watermark is in the choice of words, not in characters, so no cleaner can remove it. The odd spaces some models produce (U+202F) aren’t the watermark. The cleaner swaps them for normal spaces because they can break hashtags.</p>
   <h3>Can it make text bold on LinkedIn?</h3>
-  <p>No. The bold letters that online generators make are special Unicode symbols, not real formatting. Screen readers read them badly and search may not match them, so the cleaner gives you plain text that works everywhere.</p>
+  <p>No. The bold letters that online generators make are math symbols, not real formatting. Screen readers read them badly and search may not match them, so the cleaner turns any it finds back into normal letters, just like the <a href="/fancy-text-to-normal">fancy text converter</a>.</p>
   <h3>Is my text sent anywhere?</h3>
   <p>No. The cleaning runs in your browser, and nothing you paste is uploaded or stored.</p>
   </section>
@@ -443,7 +444,7 @@
 </main>
 
 <script>
-// ---- engine: copied verbatim from app.html (parity test: verify_1116 parity) ----
+// ---- engine: copied verbatim from app.html (parity test: verify_1118 parity) ----
 // <lc-hidden-core>
 // ---- Hidden-character checker core: rules only, no AI ----
 // Finds invisible characters, spaces that only look like spaces, full-width punctuation left
@@ -587,6 +588,130 @@ function lcHiddenClean(text){
   return text;
 }
 // </lc-hidden-core>
+// <lc-fancy-core>
+// ---- Fancy-letter core: rules only, no AI ----
+// "Bold", "italic" or "bubble" letters from font generators aren't letters at all: 𝗯 is MATHEMATICAL SANS-SERIF
+// BOLD SMALL B (U+1D5EF), not b. Screen readers often skip them or read out each symbol's name, and search may not
+// match them. This finds them and maps them back to plain letters. Emoji, flags, keycaps, ordinals like 1º,
+// units like m² and every other language are left alone.
+// Kept identical in fancy-text-to-normal.html, chatgpt-text-cleaner.html and app.html — edit all three together.
+var LC_FT_MATH = [
+  [0x1D400,0x1D433,'bold'], [0x1D434,0x1D467,'italic'], [0x1D468,0x1D49B,'bolditalic'], [0x1D49C,0x1D4CF,'script'],
+  [0x1D4D0,0x1D503,'boldscript'], [0x1D504,0x1D537,'fraktur'], [0x1D538,0x1D56B,'doublestruck'], [0x1D56C,0x1D59F,'boldfraktur'],
+  [0x1D5A0,0x1D5D3,'sans'], [0x1D5D4,0x1D607,'sansbold'], [0x1D608,0x1D63B,'sansitalic'], [0x1D63C,0x1D66F,'sansbolditalic'],
+  [0x1D670,0x1D6A3,'mono'], [0x1D6A4,0x1D6A5,'italic'], [0x1D6A8,0x1D6E1,'bold'], [0x1D6E2,0x1D71B,'italic'],
+  [0x1D71C,0x1D755,'bolditalic'], [0x1D756,0x1D78F,'sansbold'], [0x1D790,0x1D7C9,'sansbolditalic'], [0x1D7CA,0x1D7CB,'bold'],
+  [0x1D7CE,0x1D7D7,'bold'], [0x1D7D8,0x1D7E1,'doublestruck'], [0x1D7E2,0x1D7EB,'sans'], [0x1D7EC,0x1D7F5,'sansbold'],
+  [0x1D7F6,0x1D7FF,'mono']
+];
+// Letters the math block borrows from older symbols (ℋ, ℭ, ℝ…). Only changed inside a word that already has math letters,
+// so a lone ℝ in "x ∈ ℝ" stays.
+var LC_FT_HOLES = {
+  0x210E:'italic', 0x212C:'script', 0x2130:'script', 0x2131:'script', 0x210B:'script', 0x2110:'script', 0x2112:'script',
+  0x2133:'script', 0x211B:'script', 0x212F:'script', 0x210A:'script', 0x2134:'script', 0x2113:'script', 0x212D:'fraktur',
+  0x210C:'fraktur', 0x2111:'fraktur', 0x211C:'fraktur', 0x2128:'fraktur', 0x2102:'doublestruck', 0x210D:'doublestruck',
+  0x2115:'doublestruck', 0x2119:'doublestruck', 0x211A:'doublestruck', 0x211D:'doublestruck', 0x2124:'doublestruck'
+};
+var LC_FT_SMALLCAPS = {
+  0x1D00:'a', 0x0299:'b', 0x1D04:'c', 0x1D05:'d', 0x1D07:'e', 0xA730:'f', 0x0262:'g', 0x029C:'h', 0x026A:'i', 0x1D0A:'j',
+  0x1D0B:'k', 0x029F:'l', 0x1D0D:'m', 0x0274:'n', 0x1D0F:'o', 0x1D18:'p', 0xA7AF:'q', 0x01EB:'q', 0x0280:'r', 0xA731:'s',
+  0x1D1B:'t', 0x1D1C:'u', 0x1D20:'v', 0x1D21:'w', 0x028F:'y', 0x1D22:'z'
+};
+var LC_FT_TINY_RE = /[ʰʲʳʷʸˡˢˣᴬᴮᴰᴱᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂᵃᵇᵈᵉᵍᵏᵐᵒᵖᵗᵘᵛᶜᶠᶻⁱⁿⱽᵢᵣᵤᵥₐₑₒₓₕₖₗₘₙₚₛₜⱼ]/;
+var LC_FT_TINY_DIGIT_RE = /[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]/;
+// Combining marks that generators stack on letters for s̶t̶r̶i̶k̶e̶ or u̲n̲d̲e̲r̲l̲i̲n̲e̲ (never the keycap mark in 1️⃣).
+var LC_FT_LINES = { 0x0305:1, 0x0332:1, 0x0333:1, 0x0334:1, 0x0335:1, 0x0336:1, 0x0337:1, 0x0338:1, 0x035F:1, 0x20D2:1, 0x20DD:1, 0x20DE:1, 0x20E0:1, 0x20E5:1 };
+var LC_FT_GROUPS = ['enclosed', 'smallcaps', 'tiny'];
+
+function lcFtMathStyle(cp){
+  if (cp < 0x1D400 || cp > 0x1D7FF) return null;
+  for (var i = 0; i < LC_FT_MATH.length; i++){ if (cp >= LC_FT_MATH[i][0] && cp <= LC_FT_MATH[i][1]) return LC_FT_MATH[i][2]; }
+  return null;
+}
+function lcFtEnclosed(cp){
+  if (cp >= 0x24B6 && cp <= 0x24CF) return { style:'circled', ch:String.fromCharCode(65 + cp - 0x24B6) };
+  if (cp >= 0x24D0 && cp <= 0x24E9) return { style:'circled', ch:String.fromCharCode(97 + cp - 0x24D0) };
+  if (cp >= 0x249C && cp <= 0x24B5) return { style:'circled', ch:String.fromCharCode(97 + cp - 0x249C) };
+  if (cp >= 0x1F130 && cp <= 0x1F149) return { style:'squared', ch:String.fromCharCode(65 + cp - 0x1F130) };
+  if (cp >= 0x1F150 && cp <= 0x1F169) return { style:'circled', ch:String.fromCharCode(65 + cp - 0x1F150) };
+  if (cp >= 0x1F170 && cp <= 0x1F189) return { style:'squared', ch:String.fromCharCode(65 + cp - 0x1F170) };
+  return null;
+}
+// What one character is, if it's a fancy letter: { kind, style, plain }.
+function lcFtClass(cp){
+  var st = lcFtMathStyle(cp);
+  if (st) return { kind:'math', style:st, plain: cp === 0x1D6A4 ? 'i' : cp === 0x1D6A5 ? 'j' : String.fromCodePoint(cp).normalize('NFKC') };
+  if (LC_FT_HOLES[cp]) return { kind:'hole', style:LC_FT_HOLES[cp], plain:String.fromCodePoint(cp).normalize('NFKC') };
+  var en = lcFtEnclosed(cp);
+  if (en) return { kind:'enclosed', style:en.style, plain:en.ch };
+  if (LC_FT_SMALLCAPS[cp]) return { kind:'smallcaps', style:'smallcaps', plain:LC_FT_SMALLCAPS[cp] };
+  var ch = String.fromCodePoint(cp);
+  if (LC_FT_TINY_RE.test(ch)) return { kind:'tiny', style:'tiny', plain:ch.normalize('NFKC') };
+  if (LC_FT_TINY_DIGIT_RE.test(ch)) return { kind:'tinydigit', style:'tiny', plain:ch.normalize('NFKC') };
+  if (LC_FT_LINES[cp]) return { kind:'lines', style:'lines', plain:'' };
+  return null;
+}
+// True when a word starts a line (only bullets, emoji or symbols before it) or a new sentence.
+function lcFtSentenceStart(text, index){
+  var before = text.slice(text.lastIndexOf('\n', index - 1) + 1, index);
+  return !/[\p{L}\p{N}]/u.test(before) || /[.!?…]["'”’)\]]*\s+$/u.test(before);
+}
+// One hit per word that changes: { index, text, fix, styles:{ style: letters } }.
+// Bubble, small-cap and tiny letters also have ordinary uses (Ⓜ️, IPA, 1º), so they only change in a word with two
+// or more of them, or a one-letter word sitting next to such a word on the same line ("ɪ ʟᴏᴠᴇ ɪᴛ").
+function lcFancyScan(text){
+  var hits = [], words = [], re = /\S+/g, m, line = 0, lastEnd = 0;
+  if (!text) return hits;
+  while ((m = re.exec(text)) !== null){
+    line += (text.slice(lastEnd, m.index).match(/\n/g) || []).length;
+    lastEnd = m.index + m[0].length;
+    var w = { index:m.index, text:m[0], line:line, chars:[], n:{ math:0, hole:0, enclosed:0, smallcaps:0, tiny:0, tinydigit:0, lines:0 } };
+    for (var ch of m[0]){ var c = lcFtClass(ch.codePointAt(0)); w.chars.push({ ch:ch, c:c }); if (c) w.n[c.kind]++; }
+    words.push(w);
+  }
+  words.forEach(function (w, i){
+    w.ok = {};
+    LC_FT_GROUPS.forEach(function (k){
+      var near = function (o){ return o && o.line === w.line && o.n[k] >= 2; };
+      w.ok[k] = w.n[k] >= 2 || (w.n[k] === 1 && (near(words[i - 1]) || near(words[i + 1])));
+    });
+  });
+  words.forEach(function (w){
+    var out = '', styles = {}, changed = false;
+    for (var j = 0; j < w.chars.length; j++){
+      var x = w.chars[j], c = x.c, use = false;
+      if (c){
+        if (c.kind === 'math' || c.kind === 'lines') use = true;
+        else if (c.kind === 'hole') use = w.n.math > 0;
+        else if (c.kind === 'tinydigit') use = w.ok.tiny;
+        else use = w.ok[c.kind];
+      }
+      if (!use){ out += x.ch; continue; }
+      out += c.plain; changed = true;
+      styles[c.style] = (styles[c.style] || 0) + 1;
+      // 🅰️ and Ⓜ️ carry an emoji selector; drop it once the letter is plain again
+      if (c.kind === 'enclosed' && w.chars[j + 1] && /^[︎️]$/.test(w.chars[j + 1].ch)) j++;
+    }
+    if (!changed) return;
+    // small-cap generators turn "I" into "ɪ": the pronoun comes back as a capital
+    if (styles.smallcaps && /^i(?![\p{L}\p{N}])/u.test(out)) out = 'I' + out.slice(1);
+    // small capitals have no lower case, so the capital that started a line or sentence was lost: put it back
+    var lead = null;
+    for (var k = 0; k < w.chars.length; k++){ if (w.chars[k].c || /[\p{L}\p{N}]/u.test(w.chars[k].ch)){ lead = w.chars[k]; break; } }
+    if (lead && lead.c && lead.c.kind === 'smallcaps' && w.ok.smallcaps && lcFtSentenceStart(text, w.index))
+      out = out.replace(/\p{L}/u, function (c){ return c.toUpperCase(); });
+    hits.push({ index:w.index, text:w.text, fix:out, styles:styles });
+  });
+  return hits;
+}
+function lcFancyFix(text){
+  var hits = lcFancyScan(text);
+  if (!hits.length) return { text:text, count:0 };
+  var out = '', cursor = 0;
+  hits.forEach(function (h){ out += text.slice(cursor, h.index) + h.fix; cursor = h.index + h.text.length; });
+  return { text: out + text.slice(cursor), count: hits.length };
+}
+// </lc-fancy-core>
 function cfEscapeHtml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function lcEsc(s){ return cfEscapeHtml(String(s)).replace(/"/g, '&quot;'); }
 const LC_CHAT_INTRO_RES = [
@@ -665,10 +790,11 @@ function lcFixSpaces(text){
   t = t.replace(/(\S) {2,}(?=\S)/g, (m, a) => { n++; return a + ' '; });
   return { text: t, count: n };
 }
-const LC_FIX_ORDER = ['chatter', 'markdown', 'bullets', 'hidden', 'fullwidth', 'spacing', 'spaces'];
+const LC_FIX_ORDER = ['chatter', 'markdown', 'fancy', 'bullets', 'hidden', 'fullwidth', 'spacing', 'spaces'];
 const LC_FIX_LABELS = {
   chatter:'Leftover chatbot line (“Sure! Here’s a post:”, “Let me know if you’d like changes”)',
   markdown:'Formatting symbols that won’t show up (**, #, `, [text](link))',
+  fancy:'Fancy letters made from symbols (𝗯𝗼𝗹𝗱 → bold)',
   bullets:'Dash bullets → •',
   hidden:'Invisible or look-alike characters',
   fullwidth:'Full-width punctuation in English text (，→ ,)',
@@ -679,6 +805,7 @@ function lcApplyFix(id, text){
   switch (id){
     case 'chatter': return lcRemoveChatter(text);
     case 'markdown': return lcFixMarkdown(text);
+    case 'fancy': return lcFancyFix(text);
     case 'bullets': return lcFixBullets(text);
     case 'hidden': return lcHiddenFix(text, new Set(['invisible', 'space']));
     case 'fullwidth': return lcHiddenFix(text, new Set(['fullwidth']));
@@ -795,7 +922,7 @@ function lcXLength(text){
   var statusEl = document.getElementById('clStatus'), countsEl = document.getElementById('clCounts'), catsEl = document.getElementById('clCats');
   var diffEl = document.getElementById('clDiff'), copyBtn = document.getElementById('copyBtn');
   var off = new Set();   // kinds of change switched off for this visit
-  var NAMES = { chatter:['chatbot line', 'chatbot lines'], markdown:['formatting mark', 'formatting marks'], bullets:['dash bullet', 'dash bullets'],
+  var NAMES = { chatter:['chatbot line', 'chatbot lines'], markdown:['formatting mark', 'formatting marks'], fancy:['word in fancy letters', 'words in fancy letters'], bullets:['dash bullet', 'dash bullets'],
     hidden:['hidden character', 'hidden characters'], fullwidth:['full-width punctuation mark', 'full-width punctuation marks'],
     spacing:['space before punctuation', 'spaces before punctuation'], spaces:['extra space', 'extra spaces'] };
   function name(f){ return f.count + ' ' + NAMES[f.id][f.count === 1 ? 0 : 1]; }

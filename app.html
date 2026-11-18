@@ -311,6 +311,7 @@
   .lc-guard p{margin:0 0 8px;}
   .lc-guard p:last-child{margin-bottom:0;}
   .lc-linkbtn{background:none; border:none; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit; font-weight:600;}
+  .lc-dash-link{display:block; width:fit-content; margin:6px 0 10px;}
   .lc-guard .lc-linkbtn{color:var(--ink);}
 
   .lc-fix{background:var(--paper-card); border:1px solid var(--border); border-left:3px solid var(--good); border-radius:var(--radius-md); padding:12px 16px; margin-bottom:14px; box-shadow:var(--shadow-sm);}
@@ -1272,18 +1273,22 @@ function cfMdFindPlaceholders(text){
 }
 function cfCheckMarkdown(text){
   if (!text.trim()) return { status:'good', headline:'Nothing to check.', detail:'', count:0, markedHtml:null, extraHtml:null };
-  const all = cfDedupeOverlaps([...cfMdFindFormatIssues(text), ...cfMdFindPlaceholders(text)]);
+  const fancy = lcFancyScan(text).map(h => ({ text: h.text, index: h.index, cat:'fancy' }));
+  const all = cfDedupeOverlaps([...cfMdFindFormatIssues(text), ...cfMdFindPlaceholders(text), ...fancy]);
   const formatCount = all.filter(h => h.cat === 'format').length;
   const placeholderCount = all.filter(h => h.cat === 'placeholder').length;
+  const fancyCount = all.filter(h => h.cat === 'fancy').length;
 
   let status, headline, detail;
   if (all.length === 0) { status='good'; headline='Clean.'; detail="Nothing that would show up broken or unfinished."; }
+  else if (fancyCount === all.length) { status = fancyCount <= 2 ? 'notice' : 'warn'; headline = fancyCount === 1 ? 'A word in fancy letters.' : 'Words in fancy letters.';
+    detail = 'Letters like 𝗯𝗼𝗹𝗱 or 𝘪𝘵𝘢𝘭𝘪𝘤 are math symbols, not text: screen readers may skip them or read out symbol names, and search may not find them. The one-tap fix turns them back into normal letters.'; }
   else if (all.length <= 2) { status='notice'; headline='Almost clean.'; detail='One or two things to clean up before you post.'; }
   else if (all.length <= 5) { status='warn'; headline='A few spots to fix.'; detail="Several bits of formatting or leftover text won't survive as-is."; }
   else { status='warn'; headline='Needs a cleanup pass.'; detail='That many symbols or placeholders will look unfinished.'; }
 
-  return { status, headline, detail, count: all.length, markedHtml: all.length ? cfMarkHtml(text, all, h => 'cf-mark-'+h.cat) : null,
-    extraHtml: (formatCount || placeholderCount) ? `<div class="cf-stat-row"><span>${formatCount} formatting</span><span>${placeholderCount} placeholders</span></div>` : null };
+  return { status, headline, detail, count: all.length, markedHtml: all.length ? cfMarkHtml(text, all, h => 'cf-mark-' + (h.cat === 'fancy' ? 'format' : h.cat)) : null,
+    extraHtml: (formatCount || placeholderCount || fancyCount) ? `<div class="cf-stat-row"><span>${formatCount} formatting</span><span>${placeholderCount} placeholders</span>${fancyCount ? `<span>${fancyCount} in fancy letters</span>` : ''}</div>` : null };
 }
 
 // ---- 6. Did you leave an email or key in there? (privacy-leak-checker.html) ----
@@ -2219,6 +2224,131 @@ function lcHiddenClean(text){
   return text;
 }
 // </lc-hidden-core>
+
+// <lc-fancy-core>
+// ---- Fancy-letter core: rules only, no AI ----
+// "Bold", "italic" or "bubble" letters from font generators aren't letters at all: 𝗯 is MATHEMATICAL SANS-SERIF
+// BOLD SMALL B (U+1D5EF), not b. Screen readers often skip them or read out each symbol's name, and search may not
+// match them. This finds them and maps them back to plain letters. Emoji, flags, keycaps, ordinals like 1º,
+// units like m² and every other language are left alone.
+// Kept identical in fancy-text-to-normal.html, chatgpt-text-cleaner.html and app.html — edit all three together.
+var LC_FT_MATH = [
+  [0x1D400,0x1D433,'bold'], [0x1D434,0x1D467,'italic'], [0x1D468,0x1D49B,'bolditalic'], [0x1D49C,0x1D4CF,'script'],
+  [0x1D4D0,0x1D503,'boldscript'], [0x1D504,0x1D537,'fraktur'], [0x1D538,0x1D56B,'doublestruck'], [0x1D56C,0x1D59F,'boldfraktur'],
+  [0x1D5A0,0x1D5D3,'sans'], [0x1D5D4,0x1D607,'sansbold'], [0x1D608,0x1D63B,'sansitalic'], [0x1D63C,0x1D66F,'sansbolditalic'],
+  [0x1D670,0x1D6A3,'mono'], [0x1D6A4,0x1D6A5,'italic'], [0x1D6A8,0x1D6E1,'bold'], [0x1D6E2,0x1D71B,'italic'],
+  [0x1D71C,0x1D755,'bolditalic'], [0x1D756,0x1D78F,'sansbold'], [0x1D790,0x1D7C9,'sansbolditalic'], [0x1D7CA,0x1D7CB,'bold'],
+  [0x1D7CE,0x1D7D7,'bold'], [0x1D7D8,0x1D7E1,'doublestruck'], [0x1D7E2,0x1D7EB,'sans'], [0x1D7EC,0x1D7F5,'sansbold'],
+  [0x1D7F6,0x1D7FF,'mono']
+];
+// Letters the math block borrows from older symbols (ℋ, ℭ, ℝ…). Only changed inside a word that already has math letters,
+// so a lone ℝ in "x ∈ ℝ" stays.
+var LC_FT_HOLES = {
+  0x210E:'italic', 0x212C:'script', 0x2130:'script', 0x2131:'script', 0x210B:'script', 0x2110:'script', 0x2112:'script',
+  0x2133:'script', 0x211B:'script', 0x212F:'script', 0x210A:'script', 0x2134:'script', 0x2113:'script', 0x212D:'fraktur',
+  0x210C:'fraktur', 0x2111:'fraktur', 0x211C:'fraktur', 0x2128:'fraktur', 0x2102:'doublestruck', 0x210D:'doublestruck',
+  0x2115:'doublestruck', 0x2119:'doublestruck', 0x211A:'doublestruck', 0x211D:'doublestruck', 0x2124:'doublestruck'
+};
+var LC_FT_SMALLCAPS = {
+  0x1D00:'a', 0x0299:'b', 0x1D04:'c', 0x1D05:'d', 0x1D07:'e', 0xA730:'f', 0x0262:'g', 0x029C:'h', 0x026A:'i', 0x1D0A:'j',
+  0x1D0B:'k', 0x029F:'l', 0x1D0D:'m', 0x0274:'n', 0x1D0F:'o', 0x1D18:'p', 0xA7AF:'q', 0x01EB:'q', 0x0280:'r', 0xA731:'s',
+  0x1D1B:'t', 0x1D1C:'u', 0x1D20:'v', 0x1D21:'w', 0x028F:'y', 0x1D22:'z'
+};
+var LC_FT_TINY_RE = /[ʰʲʳʷʸˡˢˣᴬᴮᴰᴱᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂᵃᵇᵈᵉᵍᵏᵐᵒᵖᵗᵘᵛᶜᶠᶻⁱⁿⱽᵢᵣᵤᵥₐₑₒₓₕₖₗₘₙₚₛₜⱼ]/;
+var LC_FT_TINY_DIGIT_RE = /[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]/;
+// Combining marks that generators stack on letters for s̶t̶r̶i̶k̶e̶ or u̲n̲d̲e̲r̲l̲i̲n̲e̲ (never the keycap mark in 1️⃣).
+var LC_FT_LINES = { 0x0305:1, 0x0332:1, 0x0333:1, 0x0334:1, 0x0335:1, 0x0336:1, 0x0337:1, 0x0338:1, 0x035F:1, 0x20D2:1, 0x20DD:1, 0x20DE:1, 0x20E0:1, 0x20E5:1 };
+var LC_FT_GROUPS = ['enclosed', 'smallcaps', 'tiny'];
+
+function lcFtMathStyle(cp){
+  if (cp < 0x1D400 || cp > 0x1D7FF) return null;
+  for (var i = 0; i < LC_FT_MATH.length; i++){ if (cp >= LC_FT_MATH[i][0] && cp <= LC_FT_MATH[i][1]) return LC_FT_MATH[i][2]; }
+  return null;
+}
+function lcFtEnclosed(cp){
+  if (cp >= 0x24B6 && cp <= 0x24CF) return { style:'circled', ch:String.fromCharCode(65 + cp - 0x24B6) };
+  if (cp >= 0x24D0 && cp <= 0x24E9) return { style:'circled', ch:String.fromCharCode(97 + cp - 0x24D0) };
+  if (cp >= 0x249C && cp <= 0x24B5) return { style:'circled', ch:String.fromCharCode(97 + cp - 0x249C) };
+  if (cp >= 0x1F130 && cp <= 0x1F149) return { style:'squared', ch:String.fromCharCode(65 + cp - 0x1F130) };
+  if (cp >= 0x1F150 && cp <= 0x1F169) return { style:'circled', ch:String.fromCharCode(65 + cp - 0x1F150) };
+  if (cp >= 0x1F170 && cp <= 0x1F189) return { style:'squared', ch:String.fromCharCode(65 + cp - 0x1F170) };
+  return null;
+}
+// What one character is, if it's a fancy letter: { kind, style, plain }.
+function lcFtClass(cp){
+  var st = lcFtMathStyle(cp);
+  if (st) return { kind:'math', style:st, plain: cp === 0x1D6A4 ? 'i' : cp === 0x1D6A5 ? 'j' : String.fromCodePoint(cp).normalize('NFKC') };
+  if (LC_FT_HOLES[cp]) return { kind:'hole', style:LC_FT_HOLES[cp], plain:String.fromCodePoint(cp).normalize('NFKC') };
+  var en = lcFtEnclosed(cp);
+  if (en) return { kind:'enclosed', style:en.style, plain:en.ch };
+  if (LC_FT_SMALLCAPS[cp]) return { kind:'smallcaps', style:'smallcaps', plain:LC_FT_SMALLCAPS[cp] };
+  var ch = String.fromCodePoint(cp);
+  if (LC_FT_TINY_RE.test(ch)) return { kind:'tiny', style:'tiny', plain:ch.normalize('NFKC') };
+  if (LC_FT_TINY_DIGIT_RE.test(ch)) return { kind:'tinydigit', style:'tiny', plain:ch.normalize('NFKC') };
+  if (LC_FT_LINES[cp]) return { kind:'lines', style:'lines', plain:'' };
+  return null;
+}
+// True when a word starts a line (only bullets, emoji or symbols before it) or a new sentence.
+function lcFtSentenceStart(text, index){
+  var before = text.slice(text.lastIndexOf('\n', index - 1) + 1, index);
+  return !/[\p{L}\p{N}]/u.test(before) || /[.!?…]["'”’)\]]*\s+$/u.test(before);
+}
+// One hit per word that changes: { index, text, fix, styles:{ style: letters } }.
+// Bubble, small-cap and tiny letters also have ordinary uses (Ⓜ️, IPA, 1º), so they only change in a word with two
+// or more of them, or a one-letter word sitting next to such a word on the same line ("ɪ ʟᴏᴠᴇ ɪᴛ").
+function lcFancyScan(text){
+  var hits = [], words = [], re = /\S+/g, m, line = 0, lastEnd = 0;
+  if (!text) return hits;
+  while ((m = re.exec(text)) !== null){
+    line += (text.slice(lastEnd, m.index).match(/\n/g) || []).length;
+    lastEnd = m.index + m[0].length;
+    var w = { index:m.index, text:m[0], line:line, chars:[], n:{ math:0, hole:0, enclosed:0, smallcaps:0, tiny:0, tinydigit:0, lines:0 } };
+    for (var ch of m[0]){ var c = lcFtClass(ch.codePointAt(0)); w.chars.push({ ch:ch, c:c }); if (c) w.n[c.kind]++; }
+    words.push(w);
+  }
+  words.forEach(function (w, i){
+    w.ok = {};
+    LC_FT_GROUPS.forEach(function (k){
+      var near = function (o){ return o && o.line === w.line && o.n[k] >= 2; };
+      w.ok[k] = w.n[k] >= 2 || (w.n[k] === 1 && (near(words[i - 1]) || near(words[i + 1])));
+    });
+  });
+  words.forEach(function (w){
+    var out = '', styles = {}, changed = false;
+    for (var j = 0; j < w.chars.length; j++){
+      var x = w.chars[j], c = x.c, use = false;
+      if (c){
+        if (c.kind === 'math' || c.kind === 'lines') use = true;
+        else if (c.kind === 'hole') use = w.n.math > 0;
+        else if (c.kind === 'tinydigit') use = w.ok.tiny;
+        else use = w.ok[c.kind];
+      }
+      if (!use){ out += x.ch; continue; }
+      out += c.plain; changed = true;
+      styles[c.style] = (styles[c.style] || 0) + 1;
+      // 🅰️ and Ⓜ️ carry an emoji selector; drop it once the letter is plain again
+      if (c.kind === 'enclosed' && w.chars[j + 1] && /^[︎️]$/.test(w.chars[j + 1].ch)) j++;
+    }
+    if (!changed) return;
+    // small-cap generators turn "I" into "ɪ": the pronoun comes back as a capital
+    if (styles.smallcaps && /^i(?![\p{L}\p{N}])/u.test(out)) out = 'I' + out.slice(1);
+    // small capitals have no lower case, so the capital that started a line or sentence was lost: put it back
+    var lead = null;
+    for (var k = 0; k < w.chars.length; k++){ if (w.chars[k].c || /[\p{L}\p{N}]/u.test(w.chars[k].ch)){ lead = w.chars[k]; break; } }
+    if (lead && lead.c && lead.c.kind === 'smallcaps' && w.ok.smallcaps && lcFtSentenceStart(text, w.index))
+      out = out.replace(/\p{L}/u, function (c){ return c.toUpperCase(); });
+    hits.push({ index:w.index, text:w.text, fix:out, styles:styles });
+  });
+  return hits;
+}
+function lcFancyFix(text){
+  var hits = lcFancyScan(text);
+  if (!hits.length) return { text:text, count:0 };
+  var out = '', cursor = 0;
+  hits.forEach(function (h){ out += text.slice(cursor, h.index) + h.fix; cursor = h.index + h.text.length; });
+  return { text: out + text.slice(cursor), count: hits.length };
+}
+// </lc-fancy-core>
 function cfHiddenCode(s){ return Array.from(s).map(ch => 'U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')).join(' '); }
 function cfHiddenMarkHtml(text, hits){
   let html = '', cursor = 0;
@@ -2516,6 +2646,13 @@ function runInputCheck(force){
 }
 
 instantCheckBtn.addEventListener('click', runInputCheck);
+
+// ---- 다른 도구로 글 넘기기: data-lc-send 링크를 누르면 지금 입력창의 글을 넘긴다 (이 브라우저 안에서만, 한 번 쓰고 삭제, 10분 지나면 무시) ----
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[data-lc-send]');
+  if (!a) return;
+  try { if (input.value.trim()) localStorage.setItem('lc_handoff', JSON.stringify({ text: input.value, t: Date.now() })); } catch (err) {}
+});
 
 // ---- 체커 페이지에서 넘어온 글 받기 (lc_handoff — 브라우저 안에서만, 한 번 쓰고 삭제, 10분 지나면 무시) ----
 // 체커 페이지의 "Run all 21 checks on this text"를 누르면 그 글을 입력창에 넣고 바로 21개 검사를 돌린다.
@@ -2898,16 +3035,21 @@ const LC_ACTIONS = {
   absolute:'Soften the claim that sounds too sure', timeamb:'Add a time zone or the exact day', rhetorical:'Cut a filler question',
   hidden:'Remove the hidden characters'
 };
+// The formatting row found fancy letters (𝗯𝗼𝗹𝗱) and nothing else: say that, not "formatting symbols".
+function lcFancyOnly(row){
+  return lcRowHas(row, t => lcFancyScan(t).length > 0) && !lcRowHas(row, t => cfMdFindFormatIssues(t).length > 0);
+}
 function lcActionFor(row){
   const id = row.chk.id;
   if (id === 'privacy' && row.status === 'warn') return 'Remove the key, token or card number before posting';
   if (id === 'markdown' && lcRowHas(row, t => cfMdFindPlaceholders(t).length > 0)) return 'Fill in the leftover placeholder';
+  if (id === 'markdown' && lcFancyOnly(row)) return 'Turn fancy letters back into normal ones';
   return LC_ACTIONS[id] || row.chk.label;
 }
 function lcHasSafeFix(row){
   const t = row.perPlatform.map(pp => pp.text || '').join('\n');
   if (row.chk.id === 'hidden') return lcHiddenScan(t).length > 0;
-  if (row.chk.id === 'markdown') return !cfMdFindPlaceholders(t).length && (lcFixMarkdown(t).count + lcFixBullets(t).count) > 0;
+  if (row.chk.id === 'markdown') return !cfMdFindPlaceholders(t).length && (lcFixMarkdown(t).count + lcFixBullets(t).count + lcFancyFix(t).count) > 0;
   return false;
 }
 // Where in the pasted text is the first thing a row flagged? Read it back out of the row's highlighted copy.
@@ -3030,10 +3172,11 @@ function lcFixSpaces(text){
   t = t.replace(/(\S) {2,}(?=\S)/g, (m, a) => { n++; return a + ' '; });
   return { text: t, count: n };
 }
-const LC_FIX_ORDER = ['chatter', 'markdown', 'bullets', 'hidden', 'fullwidth', 'spacing', 'spaces'];
+const LC_FIX_ORDER = ['chatter', 'markdown', 'fancy', 'bullets', 'hidden', 'fullwidth', 'spacing', 'spaces'];
 const LC_FIX_LABELS = {
   chatter:'Leftover chatbot line (“Sure! Here’s a post:”, “Let me know if you’d like changes”)',
   markdown:'Formatting symbols that won’t show up (**, #, `, [text](link))',
+  fancy:'Fancy letters made from symbols (𝗯𝗼𝗹𝗱 → bold)',
   bullets:'Dash bullets → •',
   hidden:'Invisible or look-alike characters',
   fullwidth:'Full-width punctuation in English text (，→ ,)',
@@ -3044,6 +3187,7 @@ function lcApplyFix(id, text){
   switch (id){
     case 'chatter': return lcRemoveChatter(text);
     case 'markdown': return lcFixMarkdown(text);
+    case 'fancy': return lcFancyFix(text);
     case 'bullets': return lcFixBullets(text);
     case 'hidden': return lcHiddenFix(text, new Set(['invisible', 'space']));
     case 'fullwidth': return lcHiddenFix(text, new Set(['fullwidth']));
@@ -3766,8 +3910,8 @@ const LC_EXPLAIN = {
     ko:{ name:'해시태그', act:'해시태그 정리', what:'해시태그가 너무 많거나 읽기 어려워요.', why:'태그가 길게 이어지면 스팸처럼 보이고, 소문자로 붙여 쓴 태그는 읽기 힘들어요.', fix:'관련 있는 몇 개만 쓰고, 단어마다 첫 글자를 대문자로 쓰세요(#RemoteWork).' } },
   linkplacement: { what:'Your post has a link in the body.', why:'LinkedIn tends to show posts with outside links to fewer people, especially from company pages.', fix:'Optional: put the link in the first comment and say so in the post.',
     ko:{ name:'링크 위치', act:'링크를 첫 댓글로(선택)', what:'본문에 링크가 있어요.', why:'링크드인은 외부 링크가 있는 글을 덜 보여주는 경향이 있어요(특히 회사 페이지).', fix:'선택 사항이에요. 링크는 첫 댓글에 넣고, 본문에 “링크는 댓글에”라고 적으세요.' } },
-  markdown: { what:'Markdown symbols like ** or ###, or a leftover placeholder like [Your Name].', why:'LinkedIn and X don’t turn ** into bold — readers just see the stars.', fix:'Remove the symbols (the one-tap fix does it) and fill in any placeholder.', ex:['**Big news**: we launched.', 'Big news: we launched.'],
-    ko:{ name:'서식 기호', act:'서식 기호 지우기', what:'** 나 ### 같은 마크다운 기호, 또는 [Your Name] 같은 빈칸이 남아 있어요.', why:'링크드인과 X는 **를 굵은 글씨로 바꾸지 않아서 별표가 그대로 보여요.', fix:'기호를 지우고(원탭 수정으로 가능), 빈칸은 채우세요.' } },
+  markdown: { what:'Markdown symbols like ** or ###, fancy letters like 𝗯𝗼𝗹𝗱 made from math symbols, or a leftover placeholder like [Your Name].', why:'LinkedIn and X don’t turn ** into bold, so readers just see the stars. Fancy letters look bold, but screen readers may skip them and search may not find them.', fix:'Remove the symbols and turn fancy letters back into normal ones (the one-tap fix does both), then fill in any placeholder.', ex:['**Big news**: we launched.', 'Big news: we launched.'],
+    ko:{ name:'서식 기호', act:'서식 기호 지우기', what:'** 나 ### 같은 마크다운 기호, 수학 기호로 만든 𝗯𝗼𝗹𝗱 같은 꾸민 글씨, 또는 [Your Name] 같은 빈칸이 남아 있어요.', why:'링크드인과 X는 **를 굵은 글씨로 바꾸지 않아서 별표가 그대로 보여요. 꾸민 글씨는 굵어 보여도 화면 낭독기가 건너뛰거나 기호 이름을 읽고, 검색에도 잘 안 잡혀요.', fix:'기호를 지우고 꾸민 글씨는 보통 글씨로 바꾸세요(원탭 수정으로 둘 다 가능). 빈칸은 채우세요.' } },
   numbers: { what:'A big number written in a unit English readers may not follow — like 3억, 5 lakh or 2 crore — or a currency that isn’t clear.', why:'English counts in thousands and millions, so other units are easy to misread.', fix:'Convert it — 3억 = 300 million, 5 lakh = 500,000, 2 crore = 20 million — and name the currency.', ex:['We raised 3억 won.', 'We raised 300 million won (KRW).'],
     ko:{ name:'큰 숫자', act:'큰 숫자를 영어식으로', what:'3억, 5 lakh처럼 영어권 독자가 바로 이해하기 어려운 단위나, 어떤 통화인지 불분명한 금액이에요.', why:'영어는 thousand·million 단위로 세기 때문에 다른 단위는 잘못 읽히기 쉬워요.', fix:'바꿔 쓰세요: 1만 = 10 thousand, 3억 = 300 million. 통화도 밝히세요(KRW, USD).' } },
   privacy: { what:'An email, phone number, API key, password or card number in the text.', why:'Once it’s posted anyone can copy it, and deleting the post later doesn’t undo that.', fix:'Remove keys and card numbers. Keep a contact only if you mean to publish it.',
@@ -3809,6 +3953,7 @@ function lcActionKo(row){
   let t = k.act;
   if (id === 'privacy' && row.status === 'warn') t = 'API 키·카드번호 지우기';
   if (id === 'markdown' && lcRowHas(row, x => cfMdFindPlaceholders(x).length > 0)) t = '남은 빈칸 채우기';
+  else if (id === 'markdown' && lcFancyOnly(row)) t = '꾸민 글씨를 보통 글씨로 바꾸기';
   return `<span class="lc-top-ko" lang="ko">${t}</span>`;
 }
 function lcExplainHtml(id){
@@ -3841,6 +3986,8 @@ function lcMarkedTerms(row){
 function lcRowExtrasHtml(row){
   const id = row.chk.id;
   let h = lcExplainHtml(id);
+  if (id === 'structural' && row.status !== 'good' && lcRowHas(row, t => /—|―|\s–\s|\s--\s/.test(t)))
+    h += `<a class="lc-linkbtn lc-dash-link" href="/em-dash-remover" target="_blank" rel="noopener" data-lc-send>Fix the em dashes one at a time →</a>`;
   if (['jargon', 'authenticity', 'translation'].includes(id) && row.status !== 'good'){
     const terms = lcMarkedTerms(row).slice(0, 8);
     if (terms.length) h += `<div class="lc-ignore"><span>Fine for your readers? Stop flagging:</span>${terms.map(t => `<button type="button" class="lc-chip" data-lc-ignore="${id}" data-term="${lcEsc(t)}" aria-label="Stop flagging ${lcEsc(t)}">${lcEsc(t)} ✕</button>`).join('')}</div>`;
@@ -4055,7 +4202,7 @@ lcRenderPrefs();
   lcTodayRender(pick, st);
 })();
 </script>
-<script src="/finder.js?v=20261116" defer></script>
+<script src="/finder.js?v=20261118" defer></script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2d9e6201235044e7a6102cf102d0fdfc"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

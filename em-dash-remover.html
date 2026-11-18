@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('lc_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}try{var f=localStorage.getItem('lc_fontscale');if(f&&f!=='100'){document.documentElement.setAttribute('data-fontsize',f);}}catch(e){}})();</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Em Dash Remover: Picks the Right Punctuation — Loosecopy</title>
+<meta name="description" content="Replace each em dash (—) with the punctuation that fits: a period, comma, colon or brackets. See every sentence before you copy. Free, no sign-up.">
+<link rel="canonical" href="https://loosecopy.com/em-dash-remover">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://loosecopy.com/em-dash-remover">
+<meta property="og:title" content="Em Dash Remover: Picks the Right Punctuation — Loosecopy">
+<meta property="og:description" content="Replace each em dash (—) with the punctuation that fits: a period, comma, colon or brackets. See every sentence before you copy. Free, no sign-up.">
+<meta property="og:image" content="https://loosecopy.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Em Dash Remover: Picks the Right Punctuation — Loosecopy">
+<meta name="twitter:description" content="Replace each em dash (—) with the punctuation that fits: a period, comma, colon or brackets. See every sentence before you copy. Free, no sign-up.">
+<meta name="twitter:image" content="https://loosecopy.com/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F7FB; --paper-card:#FFFFFF; --ink:#14161F; --ink-soft:#667085;
+    --redline:#B91C1C; --redline-wash:#FDE8E8; --bluepencil:#1D4ED8; --bluepencil-wash:#E0EAFF; --border:#E3E6EE; --accent:#4F46E5; --accent-hover:#4338CA; --accent-wash:#EEF0FF; --amber:#B45309; --amber-wash:#FEF3C7; --orange-wash:#F3D9C4;
+    --max:820px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  a{color:var(--bluepencil);}
+  :focus-visible{outline:2px solid var(--bluepencil);outline-offset:3px;}
+  h1,h2{font-family:'Sora',sans-serif;font-weight:500;line-height:1.15;margin:0;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  header{padding:26px 0;}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .wordmark{font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:700;}
+  .wordmark em{font-style:normal;color:var(--accent);}
+  .wordmark a{color:inherit;text-decoration:none;}
+  .back{font-size:0.9rem;color:var(--ink-soft);text-decoration:none;}
+  .header-links{display:flex;align-items:center;gap:16px;}
+  .support-link{font-size:0.85rem;color:var(--ink-soft);text-decoration:none;font-weight:600;}
+  .support-link:hover{text-decoration:underline;}
+  .support-text{}
+  @media (max-width:480px){ .support-text{display:none;} .back{display:none;} header .wrap{gap:12px;} }
+
+  main{padding:20px 0 80px;}
+  h1{font-size:clamp(1.6rem,4vw,2.1rem);margin-bottom:8px;}
+  .lede{color:var(--ink-soft);margin:0 0 28px;max-width:64ch;}
+
+  textarea{
+    width:100%; min-height:200px; padding:16px; border:1px solid var(--border);
+    background:var(--paper-card); border-radius:10px; font-family:'Inter',sans-serif;
+    font-size:1rem; color:var(--ink); resize:vertical;
+  }
+  .row{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap;}
+  .muted{color:var(--ink-soft); font-size:0.88rem;}
+
+  .btn-primary{
+    background:var(--accent); color:var(--paper-card); border:none;
+    padding:13px 22px; border-radius:10px; font-family:'Inter',sans-serif;
+    font-weight:600; font-size:1rem; cursor:pointer;
+  }
+  .btn-primary:hover{background:var(--accent-hover);}
+
+  .results{display:none; margin-top:36px;}
+  .verdict{
+    background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
+    padding:16px 18px; margin-bottom:20px; font-size:0.98rem;
+  }
+  .verdict strong{display:block; font-family:'Sora',sans-serif; font-size:1.15rem; font-weight:500; margin-bottom:4px;}
+  .stat-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;}
+  .stat{
+    background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
+    padding:10px 16px; font-size:0.88rem; color:var(--ink-soft); flex:1 1 140px;
+  }
+  .stat b{display:block; font-family:'Sora',sans-serif; font-size:1.3rem; color:var(--ink); font-weight:500;}
+  .highlighted{
+    white-space:pre-wrap; background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
+    padding:16px 18px; font-size:0.96rem; line-height:1.75; margin-bottom:16px;
+  }
+  mark.hc-invisible{background:var(--redline-wash); border-bottom:2px solid var(--redline); font-family:'Space Mono',monospace; font-size:0.72em; padding:0 3px; border-radius:4px;}
+  mark.hc-space, mark.hc-spacing{background:var(--bluepencil-wash); border-bottom:2px solid var(--bluepencil); padding:0 2px;}
+  mark.hc-fullwidth{background:var(--accent-wash); border-bottom:2px solid var(--accent);}
+  .legend{font-size:0.82rem; color:var(--ink-soft); margin:-6px 0 20px;}
+  .legend span{padding:1px 6px; border-radius:10px; margin-right:4px; color:var(--ink);}
+  .legend .hc-l-invisible{background:var(--redline-wash); border-bottom:2px solid var(--redline);}
+  .legend .hc-l-space{background:var(--bluepencil-wash); border-bottom:2px solid var(--bluepencil);}
+  .legend .hc-l-fullwidth{background:var(--accent-wash); border-bottom:2px solid var(--accent);}
+
+  .findings{margin-bottom:20px;}
+  .finding{
+    background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
+    padding:10px 14px; margin-bottom:8px; font-size:0.92rem;
+  }
+  .finding .ftag{
+    display:inline-block; font-family:'Space Mono',monospace; font-size:0.7rem; text-transform:uppercase;
+    padding:2px 7px; border-radius:10px; margin-right:8px; border:1px solid var(--border); color:var(--ink-soft);
+  }
+  .finding .ftag.invisible{border-color:var(--redline); color:var(--redline);}
+  .finding .ftag.space, .finding .ftag.spacing{border-color:var(--bluepencil); color:var(--bluepencil);}
+  .finding .ftag.fullwidth{border-color:var(--accent); color:var(--accent);}
+  .finding .cnt{float:right; font-weight:600; color:var(--ink-soft); margin-left:10px;}
+  .finding .orig{font-family:'Space Mono',monospace; color:var(--ink);}
+  .finding .note{display:block; margin-top:4px; color:var(--ink-soft); font-size:0.88rem;}
+
+  .callout{background:var(--bluepencil-wash); border-radius:10px; padding:16px 18px; font-size:0.92rem;}
+  .callout a{color:var(--bluepencil); font-weight:600;}
+  .disclaimer{font-size:0.82rem; color:var(--ink-soft); margin-top:24px; line-height:1.6;}
+  .source-note{font-size:0.8rem; color:var(--ink-soft); margin-top:8px; line-height:1.6;}
+  .source-note a{color:var(--bluepencil);}
+  .cleaned{margin:4px 0 20px;}
+  .cleaned h2{font-size:1.05rem; margin-bottom:8px;}
+  .cleaned textarea{min-height:120px; background:var(--paper);}
+  .btn-secondary{background:var(--paper-card); color:var(--ink); border:1px solid var(--border); padding:10px 18px; border-radius:10px; font-family:'Inter',sans-serif; font-weight:600; font-size:0.95rem; cursor:pointer;}
+  .btn-secondary:hover{border-color:var(--accent); color:var(--accent);}
+
+  /* Dark mode: manual toggle (data-theme attribute) layers over OS preference. lc_theme in localStorage. */
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0E1016; --paper-card:#171A24; --ink:#ECEDF3; --ink-soft:#9299AC;
+      --redline:#F87171; --redline-wash:#3A2020; --bluepencil:#60A5FA; --bluepencil-wash:#1E293F;
+      --border:#2A2E3C; --accent:#818CF8; --accent-hover:#A5B4FC; --accent-wash:#1E1F38; --amber:#FBBF24; --amber-wash:#3A2E12; --orange-wash:#3B2414; --good:#4ADE80; --good-wash:#16301F;
+    }
+    :root:not([data-theme="light"]) .btn-primary:hover{ background:var(--accent-hover); color:#0E1016; }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0E1016; --paper-card:#171A24; --ink:#ECEDF3; --ink-soft:#9299AC;
+    --redline:#F87171; --redline-wash:#3A2020; --bluepencil:#60A5FA; --bluepencil-wash:#1E293F;
+    --border:#2A2E3C; --accent:#818CF8; --accent-hover:#A5B4FC; --accent-wash:#1E1F38; --amber:#FBBF24; --amber-wash:#3A2E12; --orange-wash:#3B2414; --good:#4ADE80; --good-wash:#16301F;
+  }
+  :root[data-theme="dark"] .btn-primary:hover{ background:var(--accent-hover); color:#0E1016; }
+  .theme-toggle{background:none;border:1px solid var(--border);color:var(--ink-soft);border-radius:10px;width:30px;height:30px;font-size:0.95rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0;}
+  .theme-toggle:hover{border-color:var(--bluepencil);color:var(--bluepencil);}
+  :root[data-fontsize="87.5"]{font-size:87.5%;}
+  :root[data-fontsize="112.5"]{font-size:112.5%;}
+  :root[data-fontsize="125"]{font-size:125%;}
+  .fontsize-btn{font-weight:700;}
+  .theme-toggle:disabled{opacity:0.35;cursor:default;}
+  .lc-all-checks{margin-top:44px; padding-top:24px; border-top:1px solid var(--border);}
+  .lc-all-checks h2{font-size:1.15rem; margin-bottom:4px;}
+  .lc-all-checks > p{margin:0 0 16px;}
+  .lc-ac-groups{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:16px 24px;}
+  .lc-ac-group h3{font-family:'Inter',sans-serif; font-size:0.78rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 6px;}
+  .lc-ac-group ul{list-style:none; margin:0; padding:0;}
+  .lc-ac-group li{font-size:0.92rem; padding:3px 0;}
+  .lc-ac-group a{text-decoration:none;}
+  .lc-ac-group a:hover{text-decoration:underline;}
+  .lc-ac-group [aria-current]{color:var(--ink); font-weight:600;}
+  mark{color:inherit;}
+
+  /* ---- Explainer, examples & FAQ below the tool (SEO round 2026-11) ---- */
+  .lc-more{margin-top:44px;}
+  .lc-more h2{font-size:1.25rem; margin:34px 0 10px;}
+  .lc-more h3{font-size:1rem; margin:20px 0 6px;}
+  .lc-more p, .lc-more li{font-size:0.95rem; line-height:1.65;}
+  .lc-more ul{padding-left:20px; margin:8px 0;}
+  .lc-more li{margin:4px 0;}
+  .lc-more code{font-family:'Space Mono',monospace; font-size:0.86em; background:var(--paper-card); border:1px solid var(--border); border-radius:6px; padding:1px 5px; overflow-wrap:anywhere;}
+  .lc-ex{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0;}
+  .lc-ex > div{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.92rem; overflow-wrap:anywhere;}
+  .lc-ex .lc-ex-h{display:block; font-size:0.74rem; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px;}
+  @media (max-width:560px){ .lc-ex{grid-template-columns:1fr;} }
+
+  /* ---- Single-job tools (2026-11-16): ChatGPT text cleaner, X character counter ---- */
+  .tool-label{display:block; font-weight:600; font-size:0.92rem; margin-bottom:6px;}
+  .btn-primary:disabled{opacity:0.5; cursor:not-allowed;}
+  .cl-status{margin:8px 0 0;}
+  .cl-out{margin-top:20px;}
+  .cl-out[hidden], .xc-why[hidden], .xc-over[hidden], .xc-thread[hidden], .xc-open[hidden]{display:none;}
+  .cl-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:8px;}
+  .cl-head h2{font-size:1.1rem;}
+  #output{min-height:170px; background:var(--paper);}
+  .cl-counts{font-size:0.88rem; color:var(--ink-soft); margin:8px 0 12px;}
+  .cl-counts a{color:var(--bluepencil); font-weight:600;}
+  .cl-details{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:16px;}
+  .cl-details summary{cursor:pointer; font-weight:600; font-size:0.94rem; min-height:28px;}
+  .cl-cats{list-style:none; padding:0; margin:10px 0; display:flex; flex-direction:column; gap:6px; font-size:0.88rem;}
+  .cl-cats label{display:flex; gap:8px; align-items:flex-start; cursor:pointer;}
+  .cl-cats input{margin-top:3px;}
+  .lc-diff{white-space:pre-wrap; word-break:break-word; background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.87rem; line-height:1.7; max-height:300px; overflow:auto;}
+  .lc-diff[hidden]{display:none;}
+  .lc-diff del{background:var(--redline-wash); color:var(--redline); text-decoration:line-through;}
+  .lc-diff ins{background:var(--good-wash, #E3F6E8); color:var(--good, #166534); text-decoration:none;}
+  .lc-diff .lc-code{font-family:'Space Mono',monospace; font-size:0.78em;}
+  .lc-diff .lc-gap{color:var(--ink-soft);}
+  .xc-meter{margin:12px 0 0; padding:12px 16px; background:var(--paper-card); border:1px solid var(--border); border-radius:10px;}
+  .xc-num{font-family:'Sora',sans-serif; font-size:2rem; font-weight:600; line-height:1.1; color:var(--ink);}
+  .xc-of{font-size:1rem; color:var(--ink-soft); font-weight:500;}
+  .xc-bar{height:8px; background:var(--paper); border:1px solid var(--border); border-radius:99px; overflow:hidden; margin:8px 0 6px;}
+  .xc-bar span{display:block; height:100%; width:0; background:var(--accent);}
+  .xc-meter.is-near .xc-bar span{background:var(--amber);}
+  .xc-meter.is-over .xc-bar span{background:var(--redline);}
+  .xc-meter.is-over #xcCount{color:var(--redline);}
+  .xc-left{margin:0; font-size:0.92rem; color:var(--ink);}
+  .xc-why{margin:10px 0 0; padding:10px 14px; background:var(--bluepencil-wash); border-radius:10px; font-size:0.9rem; color:var(--ink);}
+  .xc-over, .xc-thread{margin-top:20px;}
+  .xc-over h2, .xc-thread h2{font-size:1.05rem; margin-bottom:8px;}
+  .xc-preview{white-space:pre-wrap; word-break:break-word; background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; font-size:0.95rem; line-height:1.6;}
+  mark.xc-cut{background:var(--redline-wash); color:var(--ink); text-decoration:line-through; text-decoration-color:var(--redline);}
+  .xc-part{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-top:8px;}
+  .xc-part-text{white-space:pre-wrap; word-break:break-word; font-size:0.94rem;}
+  .xc-part-row{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;}
+  .xc-actions{margin-top:18px;}
+  a.xc-open{text-decoration:none; display:inline-flex; align-items:center;}
+  .xc-else{margin:10px 0 20px;}
+
+  /* ---- Single-job tools (2026-11-18): em dash remover, fancy text converter ---- */
+  .dx-list{display:flex; flex-direction:column; gap:12px; margin:16px 0 4px;}
+  .dx-list[hidden], .ft-sr[hidden], #dxReset[hidden]{display:none;}
+  .dx-item{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:12px 14px;}
+  .dx-n{margin:0 0 6px; font-size:0.78rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-soft);}
+  .dx-before, .dx-after{margin:0; font-size:0.95rem; line-height:1.6; white-space:pre-wrap; word-break:break-word;}
+  mark.dx-dash{background:var(--redline-wash); color:var(--redline); font-weight:700; padding:0 2px; border-radius:3px;}
+  .dx-chips{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0;}
+  .dx-chip{position:relative; display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:6px 12px; border:1px solid var(--border); border-radius:99px; background:var(--paper); font-size:0.9rem; cursor:pointer; color:var(--ink);}
+  .dx-chip input{position:absolute; opacity:0; width:1px; height:1px; margin:0;}
+  .dx-chip.is-on{border-color:var(--accent); background:var(--bluepencil-wash); font-weight:600;}
+  .dx-chip:focus-within{outline:2px solid var(--accent); outline-offset:2px;}
+  .dx-sug{font-size:0.72rem; font-weight:600; color:var(--ink-soft);}
+  .dx-chip.is-on .dx-sug{color:var(--ink);}
+  .dx-after ins{background:var(--good-wash, #E3F6E8); color:var(--good, #166534); text-decoration:none; font-weight:700; padding:0 1px; border-radius:3px;}
+  .dx-arrow{color:var(--ink-soft);}
+  .dx-why{margin:6px 0 0; font-size:0.84rem;}
+  .dx-head-btns{display:flex; gap:8px; flex-wrap:wrap;}
+  .lc-vh{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+  .ft-sr{margin:12px 0; padding:10px 14px; background:var(--bluepencil-wash); border-radius:10px; font-size:0.9rem; color:var(--ink); line-height:1.6; word-break:break-word;}
+</style>
+<!-- Google AdSense (Auto ads) -- reuses the same publisher account as poppopmake.com; confirm ca-pub-4993996708537660 is correct before this goes live -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4993996708537660" crossorigin="anonymous"></script>
+<script type="application/ld+json" data-lc="app">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Em Dash Remover",
+ "url": "https://loosecopy.com/em-dash-remover",
+ "description": "Replace each em dash (—) with the punctuation that fits: a period, comma, colon or brackets. See every sentence before you copy. Free, no sign-up.",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "Any",
+ "browserRequirements": "Requires JavaScript",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Loosecopy",
+  "url": "https://loosecopy.com/"
+ }
+}
+</script>
+<script type="application/ld+json" data-lc="faq">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is using em dashes a sign of AI?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not on its own. The em dash is ordinary punctuation that writers have always used. Chatbots just use it much more often than most people do in posts, so a draft full of them can read as AI-written even when it isn’t."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does ChatGPT use so many em dashes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "OpenAI hasn’t fully explained it. A common explanation is that chatbots learn from edited books and articles, where em dashes are frequent. In November 2025, OpenAI said ChatGPT now follows an instruction not to use them."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What should I use instead of an em dash?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A period when a new thought starts, commas or brackets around an aside, a colon before an explanation or a list, and a comma before a short add-on. For ranges like 9–5, use the shorter en dash."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What’s the difference between an em dash, an en dash and a hyphen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The em dash (—) is the longest and marks a break in a sentence. The en dash (–) is shorter and joins ranges, like 2020–2024. The hyphen (-) is the shortest and joins words, like well-known."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I stop ChatGPT from using em dashes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add a line like “Don’t use em dashes” to ChatGPT’s custom instructions, in Settings under Personalization. OpenAI said in November 2025 that ChatGPT now follows that instruction, but it still uses em dashes if you don’t ask."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="wordmark"><a href="/">Loose<em>copy</em></a></div>
+    <div class="header-links">
+      <button id="fontDec" class="theme-toggle fontsize-btn" type="button" aria-label="Decrease text size" title="Decrease text size">A&minus;</button>
+      <button id="fontInc" class="theme-toggle fontsize-btn" type="button" aria-label="Increase text size" title="Increase text size">A+</button>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">&#9790;</button>
+      <a class="support-link" href="https://ko-fi.com/poppopmake" target="_blank" rel="noopener">&#9749;<span class="support-text"> Support</span></a>
+      <a class="back" href="/">&larr; back to home</a>
+    </div>
+  </div>
+</header>
+
+<script>(function(){
+  var btn = document.getElementById('themeToggle');
+  if(!btn) return;
+  function current(){
+    var attr = document.documentElement.getAttribute('data-theme');
+    if(attr === 'dark') return 'dark';
+    if(attr === 'light') return 'light';
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function paint(){
+    var mode = current();
+    btn.innerHTML = mode === 'dark' ? '&#9728;' : '&#9790;';
+    btn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.setAttribute('title', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  paint();
+  btn.addEventListener('click', function(){
+    var next = current() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('lc_theme', next); }catch(e){}
+    paint();
+  });
+})();</script>
+
+
+<script>(function(){
+  var dec = document.getElementById('fontDec');
+  var inc = document.getElementById('fontInc');
+  if(!dec || !inc) return;
+  var STEPS = ['87.5','100','112.5','125'];
+  function currentStep(){
+    var v = document.documentElement.getAttribute('data-fontsize');
+    var i = STEPS.indexOf(v);
+    return i === -1 ? 1 : i;
+  }
+  function apply(i){
+    i = Math.max(0, Math.min(STEPS.length - 1, i));
+    var step = STEPS[i];
+    if(step === '100'){
+      document.documentElement.removeAttribute('data-fontsize');
+      try{ localStorage.removeItem('lc_fontscale'); }catch(e){}
+    } else {
+      document.documentElement.setAttribute('data-fontsize', step);
+      try{ localStorage.setItem('lc_fontscale', step); }catch(e){}
+    }
+    dec.disabled = (i === 0);
+    inc.disabled = (i === STEPS.length - 1);
+  }
+  apply(currentStep());
+  dec.addEventListener('click', function(){ apply(currentStep() - 1); });
+  inc.addEventListener('click', function(){ apply(currentStep() + 1); });
+})();</script>
+
+
+<main class="wrap">
+  <h1>Em dash remover</h1>
+  <p class="lede">Paste your post and every em dash (—) shows up with the punctuation that fits it: a comma, a period, a colon or brackets. Most removers swap every dash for the same character and leave broken sentences behind. Here you see each sentence before you copy it, and you can change any choice with one tap.</p>
+
+  <label class="tool-label" for="input">Paste your post</label>
+  <textarea id="input" placeholder="Paste here. Each dash gets a suggested fix right away."></textarea>
+  <p class="muted cl-status" id="dxStatus" aria-live="polite">Nothing pasted yet.</p>
+
+  <div class="dx-list" id="dxList" hidden></div>
+
+  <div class="cl-out" id="dxOut" hidden>
+    <div class="cl-head"><h2>Fixed text</h2><div class="dx-head-btns"><button type="button" class="btn-secondary" id="dxReset" hidden>Use all suggestions</button><button type="button" class="btn-primary" id="copyBtn">Copy fixed text</button></div></div>
+    <textarea id="output" readonly aria-label="Fixed text"></textarea>
+    <p class="cl-counts" id="dxCounts"></p>
+    <div class="callout">Want the rest of the post checked too? <a href="/app" class="lc-handoff">Run all 21 checks on the fixed text →</a></div>
+  </div>
+
+  <p class="disclaimer">Rule-based, not AI, so the same text always gets the same suggestions. It finds em dashes (—), spaced en dashes used as em dashes ( – ) and typed double hyphens (--). Ranges like 2020–2024 already use the right dash and are left alone, and so are dividers like ---. Changing punctuation doesn’t remove an <a href="/ai-text-watermarks">AI text watermark</a>, which lives in word choice. Nothing you paste leaves your browser.</p>
+
+  <section class="lc-more" aria-label="About this em dash remover">
+  <h2>Which punctuation replaces an em dash?</h2>
+<p>It depends on what the dash is doing in the sentence:</p>
+<ul>
+<li><b>A new thought starts after it:</b> use a period. The second half becomes its own sentence.</li>
+<li><b>Two dashes wrap an aside:</b> use commas, or brackets if the aside has commas of its own.</li>
+<li><b>An explanation or a list follows:</b> use a colon.</li>
+<li><b>A short add-on or “and”, “but”, “so” follows:</b> use a comma.</li>
+<li><b>It joins a range, like 9—5 or Jan—Mar:</b> use the short en dash (–), or the word “to”.</li>
+<li><b>It starts or ends a line:</b> it’s usually fine to keep, as in a quote’s “— Name” line. You can also make it a bullet or three dots.</li>
+</ul>
+  <h2>Is the em dash a sign of AI?</h2>
+<p>Not by itself. Writers have used em dashes for centuries, and plenty of people love them. But chatbots use them far more often than most people do in a social post, so since 2025 many readers treat a post with a dash in every other sentence as AI-written. One or two are fine. For a fuller picture of what makes a draft read as machine-made, try the <a href="/structural-ai-tell-checker">structural AI tells checker</a>.</p>
+  <h2>Examples</h2>
+<div class="lc-ex"><div><span class="lc-ex-h">Pasted</span>We cut the steps — it saved a week.</div><div><span class="lc-ex-h">Suggested</span>We cut the steps. It saved a week.</div></div><div class="lc-ex"><div><span class="lc-ex-h">Pasted</span>The plan — if it works — saves a week.</div><div><span class="lc-ex-h">Suggested</span>The plan, if it works, saves a week.</div></div><div class="lc-ex"><div><span class="lc-ex-h">Pasted</span>It took one thing — patience.</div><div><span class="lc-ex-h">Suggested</span>It took one thing: patience.</div></div><div class="lc-ex"><div><span class="lc-ex-h">Pasted</span>We tried — and it worked.</div><div><span class="lc-ex-h">Suggested</span>We tried, and it worked.</div></div><div class="lc-ex"><div><span class="lc-ex-h">Pasted</span>Open 9—5 on weekdays.</div><div><span class="lc-ex-h">Suggested</span>Open 9–5 on weekdays.</div></div>
+  <h2>Questions people ask</h2>
+  <h3>Is using em dashes a sign of AI?</h3>
+  <p>Not on its own. The em dash is ordinary punctuation that writers have always used. Chatbots just use it much more often than most people do in posts, so a draft full of them can read as AI-written even when it isn’t.</p>
+  <h3>Why does ChatGPT use so many em dashes?</h3>
+  <p>OpenAI hasn’t fully explained it. A common explanation is that chatbots learn from edited books and articles, where em dashes are frequent. In November 2025, OpenAI said ChatGPT now follows an instruction not to use them.</p>
+  <h3>What should I use instead of an em dash?</h3>
+  <p>A period when a new thought starts, commas or brackets around an aside, a colon before an explanation or a list, and a comma before a short add-on. For ranges like 9–5, use the shorter en dash.</p>
+  <h3>What’s the difference between an em dash, an en dash and a hyphen?</h3>
+  <p>The em dash (—) is the longest and marks a break in a sentence. The en dash (–) is shorter and joins ranges, like 2020–2024. The hyphen (-) is the shortest and joins words, like well-known.</p>
+  <h3>How do I stop ChatGPT from using em dashes?</h3>
+  <p>Add a line like “Don’t use em dashes” to ChatGPT’s custom instructions, in Settings under Personalization. OpenAI said in November 2025 that ChatGPT now follows that instruction, but it still uses em dashes if you don’t ask.</p>
+  </section>
+  <nav class="lc-all-checks" aria-labelledby="lcAllChecksTitle">
+    <h2 id="lcAllChecksTitle">All 21 free checks</h2>
+    <p class="muted">Same rules every time, no AI, nothing leaves your browser. <a href="/app" class="lc-handoff">Or run all of them at once →</a></p>
+    <div class="lc-ac-groups">
+      <div class="lc-ac-group"><h3>Sounds like you</h3><ul>
+        <li><a href="/ai-authenticity-checker">Sounds like AI</a></li>
+        <li><a href="/structural-ai-tell-checker">Structural AI tells</a></li>
+        <li><a href="/sounds-generic">Too generic</a></li>
+        <li><a href="/reads-like-a-translation">Reads stiff or translated</a></li>
+        <li><a href="/jargon-checker">Jargon &amp; acronyms</a></li>
+        <li><a href="/passive-voice-checker">Passive voice</a></li>
+        <li><a href="/rhetorical-question-checker">Rhetorical questions</a></li>
+        <li><a href="/absolute-claims-checker">Overconfident claims</a></li>
+      </ul></div>
+      <div class="lc-ac-group"><h3>Fits the platform</h3><ul>
+        <li><a href="/hook-checker">Opening line</a></li>
+        <li><a href="/hashtag-checker">Hashtags</a></li>
+        <li><a href="/emoji-checker">Emoji</a></li>
+        <li><a href="/link-placement-checker">Link placement</a></li>
+        <li><a href="/wall-of-text-checker">Wall of text</a></li>
+        <li><a href="/readability-score">Readability</a></li>
+        <li><a href="/markdown-cleanup-checker">Leftover formatting</a></li>
+        <li><a href="/hidden-character-checker">Hidden characters</a></li>
+      </ul></div>
+      <div class="lc-ac-group"><h3>Clear &amp; accurate</h3><ul>
+        <li><a href="/unattributed-stat-checker">Unsourced stats</a></li>
+        <li><a href="/number-unit-checker">Big numbers &amp; units</a></li>
+        <li><a href="/date-format-checker">Ambiguous dates</a></li>
+        <li><a href="/time-ambiguity-checker">Ambiguous times</a></li>
+      </ul></div>
+      <div class="lc-ac-group"><h3>Safe to post</h3><ul>
+        <li><a href="/privacy-leak-checker">Privacy leaks</a></li>
+      </ul></div>
+    </div>
+  </nav>
+</main>
+
+<script>
+// ---- engine: copied verbatim from app.html (parity test: verify_1118 parity) ----
+// <lc-dash-core>
+// ---- Em dash core: rules only, no AI ----
+// Finds em dashes (—), spaced en dashes standing in for them ( – ) and typed double hyphens (--), works out what
+// each one is doing (a pause, an aside, a list, a range), and suggests punctuation that keeps the sentence correct.
+// Nothing changes until the writer picks: every option comes with the sentence it would produce.
+var LC_DASH_COORD = { and:1, but:1, or:1, so:1, yet:1, nor:1 };
+// Words that open a new sentence: a pronoun (two words is enough, "it's fine") or a weaker opener (three words, "this saved us").
+var LC_DASH_NEW_STRONG = { i:1, we:1, you:1, he:1, she:1, it:1, they:1, "i'm":1, "we're":1, "you're":1, "it's":1, "that's":1, "there's":1,
+  "they're":1, "he's":1, "she's":1, "i've":1, "we've":1, "you've":1, "they've":1, "i'll":1, "we'll":1, "you'll":1, "it'll":1, "i'd":1,
+  "we'd":1, "you'd":1, "they'd":1, "here's":1, "what's":1 };
+var LC_DASH_NEW_WEAK = { this:1, that:1, these:1, those:1, there:1, here:1, my:1, our:1, your:1, his:1, her:1, their:1, its:1, nobody:1,
+  everyone:1, everybody:1, nothing:1, everything:1, someone:1, people:1, most:1, many:1 };
+// "It took one thing — patience": a short answer to a setup word gets a colon.
+var LC_DASH_SETUP = { thing:1, things:1, one:1, word:1, words:1, answer:1, reason:1, reasons:1, secret:1, result:1, results:1, lesson:1,
+  lessons:1, goal:1, rule:1, rules:1, problem:1, truth:1, key:1, part:1, step:1, idea:1, point:1, choice:1, question:1, difference:1,
+  catch:1, trick:1, fix:1, takeaway:1, verdict:1, winner:1, habit:1, mistake:1, priority:1, ingredient:1, factor:1, way:1, outcome:1 };
+// "Speed, cost, trust — that's what matters": a list, then a word that sums it up.
+var LC_DASH_SUMMARY = { that:1, "that's":1, these:1, those:1, this:1, all:1, each:1, both:1, everything:1, nothing:1, none:1 };
+var LC_DASH_RANGE_WORD = /^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun|monday|tuesday|wednesday|thursday|friday|saturday|sunday|q[1-4]|h[12])$/i;
+var LC_DASH_CLOSE_QUOTE = /^["'”’»)\]]/;
+var LC_DASH_NUM = /^[$€£¥₹₩]?\d[\d,.]*(?:%|[kKmMbB])?$/;
+
+function lcDashWords(s){ return s.match(/[\p{L}\p{N}][\p{L}\p{N}'’]*/gu) || []; }
+function lcDashNum(t){ return parseFloat(t.replace(/[^\d.]/g, '')); }
+function lcDashLine(text, pos){
+  var ls = text.lastIndexOf('\n', pos - 1) + 1, le = text.indexOf('\n', pos);
+  return [ls, le < 0 ? text.length : le];
+}
+// The sentence around a position, never crossing a line break.
+function lcDashSentence(text, pos){
+  var line = lcDashLine(text, pos), st = line[0], en = line[1], m;
+  var re = /[.!?…]+["'”’)\]]*(?=\s|$)/g;
+  re.lastIndex = line[0];
+  while ((m = re.exec(text)) !== null && m.index < line[1]){
+    var end = m.index + m[0].length;
+    if (end <= pos) st = end; else { en = end; break; }
+  }
+  while (st < pos && /\s/.test(text.charAt(st))) st++;
+  return [st, Math.min(en, line[1])];
+}
+function lcDashFind(text){
+  var out = [], urls = [], m, re = /https?:\/\/\S+/g;
+  while ((m = re.exec(text)) !== null) urls.push([m.index, m.index + m[0].length]);
+  re = /—+|―|–|-{2,3}/g;
+  while ((m = re.exec(text)) !== null){
+    var s = m.index, e = s + m[0].length, d = m[0], line = lcDashLine(text, s);
+    if (urls.some(function (u){ return s >= u[0] && s < u[1]; })) continue;
+    if (d === '–' && (!/[ \t]/.test(text.charAt(s - 1)) || !/[ \t]/.test(text.charAt(e)))) continue;   // 2020–2024 is already right
+    if (d.charAt(0) === '-'){
+      if (text.charAt(s - 1) === '-' || text.charAt(e) === '-' || text.charAt(s - 1) === '<' || text.charAt(s - 1) === '!' || text.charAt(e) === '>') continue;
+      if (!text.slice(line[0], s).trim() && !text.slice(e, line[1]).trim()) continue;   // a divider line, not a dash
+    }
+    var a = s, b = e;
+    while (a > line[0] && (text[a - 1] === ' ' || text[a - 1] === '\t')) a--;
+    while (b < line[1] && (text[b] === ' ' || text[b] === '\t')) b++;
+    out.push({ start:a, end:b, dashStart:s, dashEnd:e, dash:d });
+  }
+  return out;
+}
+// Every dash (a pair around an aside counts as one item) with what it's doing, a suggestion and the options that fit.
+function lcDashAnalyze(text){
+  var found = lcDashFind(text), items = [];
+  for (var i = 0; i < found.length; i++){
+    var f = found[i], line = lcDashLine(text, f.dashStart), sent = lcDashSentence(text, f.dashStart);
+    var lead = text.slice(line[0], f.start), rest = text.slice(f.end, line[1]);
+    var it = { spans:[f], kind:'single', suggest:'comma', options:['comma', 'period', 'colon', 'keep'], ctx:[Math.min(sent[0], f.start), Math.max(sent[1], f.end)] };
+    var lw = (lead.match(/(\S+)$/) || ['', ''])[1].replace(/^[("'“‘]+/, ''), rw = (rest.match(/^(\S+)/) || ['', ''])[1].replace(/[.,;:!?)"'”’]+$/, '');
+    // 9—5 and 2020 — 2024 are ranges; "Top 10 — 3 of them are free" isn't (a spaced range has to go up)
+    var closed = f.start === f.dashStart && f.end === f.dashEnd;
+    var numRange = LC_DASH_NUM.test(lw) && LC_DASH_NUM.test(rw) && (closed || lcDashNum(rw) > lcDashNum(lw));
+    if (!lead.trim()){ it.kind = 'lead'; it.suggest = 'keep'; it.options = ['keep', 'bullet']; }
+    else if (!rest.trim() || LC_DASH_CLOSE_QUOTE.test(rest)){ it.kind = 'trail'; it.suggest = 'keep'; it.options = ['keep', 'period', 'ellipsis']; }
+    else if (numRange || (LC_DASH_RANGE_WORD.test(lw.replace(/[.,]+$/, '')) && LC_DASH_RANGE_WORD.test(rw))){
+      it.kind = 'range'; it.suggest = 'endash'; it.options = ['endash', 'to', 'keep'];
+    } else {
+      var g = found[i + 1], pair = false;
+      if (g && g.dashStart < sent[1]){
+        var mid = text.slice(f.end, g.start), tail = text.slice(g.end, lcDashLine(text, g.dashStart)[1]);
+        var midWords = lcDashWords(mid).length;
+        pair = midWords >= 1 && midWords <= 14 && !!tail.trim() && !LC_DASH_CLOSE_QUOTE.test(tail) && lcDashWords(text.slice(g.end, sent[1])).length >= 1;
+      }
+      if (pair){
+        it.spans.push(g); i++;
+        it.kind = 'pair'; it.options = ['commas', 'parens', 'keep'];
+        it.suggest = /,/.test(text.slice(f.end, g.start)) ? 'parens' : 'commas';
+        it.ctx[1] = Math.max(it.ctx[1], g.end);
+      } else {
+        var before = text.slice(sent[0], f.start), after = text.slice(f.end, sent[1]);
+        var aw = lcDashWords(after), bw = lcDashWords(before);
+        var first = (aw[0] || '').toLowerCase().replace(/’/g, "'"), lastB = (bw[bw.length - 1] || '').toLowerCase();
+        var commas = (before.match(/,/g) || []).length, listBefore = commas >= 2 || (commas >= 1 && /\b(?:and|or)\b/i.test(before));
+        if (!aw.length) it.suggest = 'keep';
+        else if (LC_DASH_COORD[first]) it.suggest = 'comma';
+        else if (aw.length >= 3 && /,/.test(after) && /\b(?:and|or)\b/i.test(after)) it.suggest = 'colon';
+        else if (LC_DASH_SUMMARY[first] && listBefore) it.suggest = 'colon';
+        else if ((LC_DASH_NEW_STRONG[first] && aw.length >= 2) || (LC_DASH_NEW_WEAK[first] && aw.length >= 3)) it.suggest = 'period';
+        else if (aw.length <= 4 && LC_DASH_SETUP[lastB]) it.suggest = 'colon';
+        else it.suggest = 'comma';
+      }
+    }
+    items.push(it);
+  }
+  return items;
+}
+// What one dash becomes for a choice (k = 0 or 1: which dash of a pair).
+function lcDashReplacement(text, it, choice, k){
+  var f = it.spans[k], prev = text.slice(0, f.start), next = text.slice(f.end), orig = text.slice(f.start, f.end);
+  switch (choice){
+    case 'comma': return /[,;:.!?…]$/.test(prev) ? ' ' : ', ';
+    case 'colon': return /[,;:.!?…]$/.test(prev) ? ' ' : ': ';
+    case 'period': return it.kind === 'trail' ? (/[.!?…]$/.test(prev) ? '' : '.') : /[.!?…,;:]$/.test(prev) ? ' ' : '. ';
+    case 'commas': return k === 0 ? ', ' : (/^[,;:.!?)]/.test(next) ? '' : ', ');
+    case 'parens': return k === 0 ? ' (' : (/^[,;:.!?]/.test(next) ? ')' : ') ');
+    case 'endash': return '–';
+    case 'to': return ' to ';
+    case 'bullet': return text.slice(f.start, f.dashStart) + '• ';
+    case 'ellipsis': return '…';
+  }
+  return orig;
+}
+// Apply one choice per item (missing = the suggestion). A new sentence after "period" starts with a capital.
+function lcDashApply(text, items, choices){
+  var edits = [];
+  items.forEach(function (it, n){
+    var ch = (choices && choices[n]) || it.suggest;
+    it.spans.forEach(function (f, k){ edits.push({ start:f.start, end:f.end, rep:lcDashReplacement(text, it, ch, k), cap: ch === 'period' && it.kind !== 'trail' }); });
+  });
+  edits.sort(function (a, b){ return a.start - b.start; });
+  var out = '', cursor = 0;
+  edits.forEach(function (e){
+    out += text.slice(cursor, e.start) + e.rep;
+    cursor = e.end;
+    if (e.cap){
+      var q = text.slice(cursor).match(/^["'“‘(]*/)[0], c = text.charAt(cursor + q.length);
+      if (/\p{Ll}/u.test(c)){ out += q + c.toUpperCase(); cursor += q.length + 1; }
+    }
+  });
+  return out + text.slice(cursor);
+}
+// </lc-dash-core>
+function cfEscapeHtml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function lcEsc(s){ return cfEscapeHtml(String(s)).replace(/"/g, '&quot;'); }
+// ---- end engine ----
+
+// Em dash remover: every dash with a suggested fix and the sentence it produces; one tap changes a choice.
+// Rules only (the lc-dash-core above), nothing leaves the browser.
+(function(){
+  var input = document.getElementById('input'), out = document.getElementById('output'), box = document.getElementById('dxOut');
+  var listEl = document.getElementById('dxList'), statusEl = document.getElementById('dxStatus'), countsEl = document.getElementById('dxCounts');
+  var resetBtn = document.getElementById('dxReset'), copyBtn = document.getElementById('copyBtn');
+  var LABELS = { comma:'Comma ,', period:'Period .', colon:'Colon :', keep:'Keep', commas:'Commas , ,', parens:'Brackets ( )', endash:'Short dash –', to:'“to”', bullet:'Bullet •', ellipsis:'Dots …' };
+  var WHY = {
+    period:'What follows can stand as its own sentence.',
+    comma:'A comma keeps the pause without the dash.',
+    colon:'What follows explains or lists what came before.',
+    commas:'The words between the dashes are an aside.',
+    parens:'The aside has its own commas, so brackets read more clearly.',
+    endash:'This is a range, which takes the shorter en dash.',
+    keep:'A dash at the start or end of a line, or before an emoji, is fine to keep.'
+  };
+  var text = '', items = [], choices = [];
+  function plural(n, one, many){ return n + ' ' + (n === 1 ? one : many); }
+  function choiceOf(i){ return choices[i] || items[i].suggest; }
+  // The part of the post to show for one item: its sentence, clipped around the dash on very long lines.
+  function windowOf(it){
+    var a = it.ctx[0], b = it.ctx[1], first = it.spans[0].start, last = it.spans[it.spans.length - 1].end;
+    var w0 = b - a > 240 ? Math.max(a, first - 90) : a, w1 = b - a > 240 ? Math.min(b, last + 90) : b;
+    if (w0 > a){ var sp = text.indexOf(' ', w0); if (sp > -1 && sp < first) w0 = sp + 1; }
+    if (w1 < b){ var sp2 = text.lastIndexOf(' ', w1); if (sp2 > last) w1 = sp2; }
+    return [w0, w1, w0 > a, w1 < b];
+  }
+  function beforeHtml(it, w){
+    var h = '', cursor = w[0];
+    it.spans.forEach(function (f){ h += lcEsc(text.slice(cursor, f.dashStart)) + '<mark class="dx-dash">' + lcEsc(text.slice(f.dashStart, f.dashEnd)) + '</mark>'; cursor = f.dashEnd; });
+    return (w[2] ? '…' : '') + h + lcEsc(text.slice(cursor, w[1])) + (w[3] ? '…' : '');
+  }
+  // Same result as lcDashApply for this one item, with the new punctuation highlighted.
+  function afterHtml(it, ch, w){
+    if (ch === 'keep') return '<span class="muted">No change.</span>';
+    var h = '', cursor = w[0];
+    it.spans.forEach(function (f, k){
+      var rep = lcDashReplacement(text, it, ch, k);
+      h += lcEsc(text.slice(cursor, f.start)) + (rep.trim() ? '<ins>' + lcEsc(rep) + '</ins>' : lcEsc(rep));
+      cursor = f.end;
+      if (ch === 'period' && it.kind !== 'trail'){
+        var q = text.slice(cursor).match(/^["'“‘(]*/)[0], c = text.charAt(cursor + q.length);
+        if (/\p{Ll}/u.test(c)){ h += lcEsc(q) + '<ins>' + lcEsc(c.toUpperCase()) + '</ins>'; cursor += q.length + 1; }
+      }
+    });
+    return (w[2] ? '…' : '') + h + lcEsc(text.slice(cursor, w[1])) + (w[3] ? '…' : '');
+  }
+  function renderItem(it, i){
+    var ch = choiceOf(i), w = windowOf(it), n = items.length;
+    var opts = it.options.map(function (o){
+      var on = o === ch, label = o === 'keep' ? 'Keep ' + it.spans[0].dash : LABELS[o];
+      return '<label class="dx-chip' + (on ? ' is-on' : '') + '"><input type="radio" name="dx' + i + '" value="' + o + '"' + (on ? ' checked' : '') + '> ' + lcEsc(label) +
+        (o === it.suggest ? ' <span class="dx-sug">suggested</span>' : '') + '</label>';
+    }).join('');
+    return '<div class="dx-item" data-i="' + i + '">' +
+      '<p class="dx-n">' + (it.kind === 'pair' ? 'Dashes ' : 'Dash ') + (i + 1) + ' of ' + n + (it.kind === 'pair' ? ' (a pair)' : '') + '</p>' +
+      '<p class="dx-before">' + beforeHtml(it, w) + '</p>' +
+      '<div class="dx-chips" role="radiogroup" aria-label="Fix for ' + (it.kind === 'pair' ? 'dashes ' : 'dash ') + (i + 1) + '">' + opts + '</div>' +
+      '<p class="dx-after"><span class="dx-arrow" aria-hidden="true">→</span> <span class="dx-after-text">' + afterHtml(it, ch, w) + '</span></p>' +
+      '<p class="dx-why muted">' + lcEsc(WHY[it.suggest] || '') + '</p>' +
+    '</div>';
+  }
+  function update(){
+    var fixed = lcDashApply(text, items, items.map(function (it, i){ return choiceOf(i); }));
+    out.value = fixed;
+    var dashes = 0, kept = 0;
+    items.forEach(function (it, i){ dashes += it.spans.length; if (choiceOf(i) === 'keep') kept += it.spans.length; });
+    countsEl.textContent = plural(dashes, 'dash', 'dashes') + ' found · ' + (dashes - kept) + ' changed · ' + kept + ' kept';
+    resetBtn.hidden = !items.some(function (it, i){ return choices[i] && choices[i] !== it.suggest; });
+  }
+  function run(){
+    text = input.value; choices = [];
+    if (!text.trim()){ listEl.hidden = true; box.hidden = true; statusEl.textContent = 'Nothing pasted yet.'; return; }
+    items = lcDashAnalyze(text);
+    if (!items.length){
+      listEl.hidden = true; box.hidden = true; listEl.innerHTML = '';
+      statusEl.textContent = 'No em dashes here, so there’s nothing to fix. Ranges like 2020–2024 already use the right dash.';
+      return;
+    }
+    var dashes = items.reduce(function (n, it){ return n + it.spans.length; }, 0);
+    statusEl.textContent = 'Found ' + plural(dashes, 'dash', 'dashes') + '. Each one has a suggested fix below; tap another option to change it.';
+    listEl.innerHTML = items.map(renderItem).join('');
+    listEl.hidden = false; box.hidden = false;
+    update();
+  }
+  listEl.addEventListener('change', function(e){
+    var r = e.target;
+    if (!r || r.type !== 'radio') return;
+    var el = r.closest('.dx-item'), i = +el.dataset.i, it = items[i], w = windowOf(it);
+    choices[i] = r.value;
+    Array.prototype.forEach.call(el.querySelectorAll('.dx-chip'), function (c){ c.classList.toggle('is-on', c.querySelector('input').checked); });
+    el.querySelector('.dx-after-text').innerHTML = afterHtml(it, r.value, w);
+    update();
+  });
+  resetBtn.addEventListener('click', function(){
+    choices = [];
+    listEl.innerHTML = items.map(renderItem).join('');
+    update();
+  });
+  var timer = null;
+  input.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(run, 150); });
+  input.addEventListener('paste', function(){ setTimeout(run, 0); });
+  copyBtn.addEventListener('click', function(){
+    var done = function(){ copyBtn.textContent = 'Copied ✓'; setTimeout(function(){ copyBtn.textContent = 'Copy fixed text'; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.value).then(done, function(){ out.select(); try { document.execCommand('copy'); done(); } catch (e) {} });
+    else { out.select(); try { document.execCommand('copy'); done(); } catch (e) {} }
+  });
+  // Hand the fixed text to the next tool: this browser only, used once, gone after 10 minutes.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a.lc-handoff');
+    if (!a) return;
+    var t = !box.hidden && out.value.trim() ? out.value : input.value;
+    try { if (t.trim()) localStorage.setItem('lc_handoff', JSON.stringify({ text: t, t: Date.now() })); } catch (err) {}
+  });
+  try {
+    var raw = localStorage.getItem('lc_handoff');
+    if (raw){
+      localStorage.removeItem('lc_handoff');
+      var d = JSON.parse(raw);
+      if (d && typeof d.text === 'string' && d.text.trim() && d.t && Date.now() - d.t < 10 * 60 * 1000 && !input.value.trim()) input.value = d.text;
+    }
+  } catch (e) {}
+  if (input.value.trim()) run();
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2d9e6201235044e7a6102cf102d0fdfc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

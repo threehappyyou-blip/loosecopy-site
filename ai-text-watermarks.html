@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('lc_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}try{var f=localStorage.getItem('lc_fontscale');if(f&&f!=='100'){document.documentElement.setAttribute('data-fontsize',f);}}catch(e){}})();</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Does ChatGPT Watermark Text? Yes, in the EU — Loosecopy</title>
+<meta name="description" content="OpenAI is adding a watermark to ChatGPT text in the EU, Claude marks text worldwide, and Gemini has since 2024. What it means for you, and who can check.">
+<link rel="canonical" href="https://loosecopy.com/ai-text-watermarks">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://loosecopy.com/ai-text-watermarks">
+<meta property="og:title" content="Does ChatGPT Watermark Text? Yes, in the EU — Loosecopy">
+<meta property="og:description" content="OpenAI is adding a watermark to ChatGPT text in the EU, Claude marks text worldwide, and Gemini has since 2024. What it means for you, and who can check.">
+<meta property="og:image" content="https://loosecopy.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Does ChatGPT Watermark Text? Yes, in the EU — Loosecopy">
+<meta name="twitter:description" content="OpenAI is adding a watermark to ChatGPT text in the EU, Claude marks text worldwide, and Gemini has since 2024. What it means for you, and who can check.">
+<meta name="twitter:image" content="https://loosecopy.com/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F7FB; --paper-card:#FFFFFF; --ink:#14161F; --ink-soft:#667085;
+    --redline:#B91C1C; --redline-wash:#FDE8E8; --bluepencil:#1D4ED8; --bluepencil-wash:#E0EAFF; --border:#E3E6EE; --accent:#4F46E5; --accent-hover:#4338CA; --accent-wash:#EEF0FF; --amber:#B45309; --amber-wash:#FEF3C7; --orange-wash:#F3D9C4;
+    --max:820px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  a{color:var(--bluepencil);}
+  :focus-visible{outline:2px solid var(--bluepencil);outline-offset:3px;}
+  h1,h2{font-family:'Sora',sans-serif;font-weight:500;line-height:1.15;margin:0;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  header{padding:26px 0;}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .wordmark{font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:700;}
+  .wordmark em{font-style:normal;color:var(--accent);}
+  .wordmark a{color:inherit;text-decoration:none;}
+  .back{font-size:0.9rem;color:var(--ink-soft);text-decoration:none;}
+  .header-links{display:flex;align-items:center;gap:16px;}
+  .support-link{font-size:0.85rem;color:var(--ink-soft);text-decoration:none;font-weight:600;}
+  .support-link:hover{text-decoration:underline;}
+  .support-text{}
+  @media (max-width:480px){ .support-text{display:none;} .back{display:none;} header .wrap{gap:12px;} }
+
+  main{padding:20px 0 80px;}
+  h1{font-size:clamp(1.6rem,4vw,2.1rem);margin-bottom:8px;}
+  .lede{color:var(--ink-soft);margin:0 0 8px;max-width:62ch;}
+
+  .verified{
+    display:inline-block; font-family:'Space Mono',monospace; font-size:0.82rem;
+    color:var(--ink-soft); background:var(--paper-card); border:1px solid var(--border);
+    border-radius:10px; padding:6px 12px; margin:14px 0 20px;
+  }
+
+  .origin{
+    background:var(--paper-card); border:1px solid var(--border); border-left:3px solid var(--bluepencil);
+    border-radius:10px; padding:16px 20px; margin-bottom:36px; font-size:0.95rem; color:var(--ink);
+  }
+
+  .finding{margin-bottom:28px; background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:20px 22px;}
+  .finding h2{font-size:1.1rem; margin-bottom:10px;}
+  .finding p{margin:0 0 10px; font-size:0.96rem;}
+  .stat-row{display:flex; flex-wrap:wrap; gap:12px; margin:12px 0;}
+  .stat{
+    font-family:'Space Mono',monospace; background:var(--paper-card); border:1px solid var(--border);
+    border-radius:10px; padding:10px 14px; font-size:0.85rem; color:var(--ink); flex:1 1 200px;
+  }
+  .stat b{display:block; font-size:1.3rem; color:var(--redline); font-family:'Sora',sans-serif; font-weight:500;}
+  .takeaway{
+    border-left:3px solid var(--bluepencil); padding:8px 14px; margin:12px 0; font-size:0.92rem;
+    background:var(--paper-card); color:var(--ink);
+  }
+  .source{font-size:0.82rem; color:var(--ink-soft);}
+  .source a{color:var(--bluepencil);}
+
+  .so-what{
+    margin-top:8px; padding:20px 22px; background:var(--bluepencil-wash); border-radius:10px;
+  }
+  .so-what h2{font-size:1.15rem; margin-bottom:10px;}
+  .so-what ul{margin:10px 0 0; padding-left:20px;}
+  .so-what li{margin-bottom:8px; font-size:0.96rem;}
+
+  .legal-note{
+    margin-top:24px; padding:16px 20px; border-left:3px solid var(--redline); background:var(--redline-wash);
+    font-size:0.88rem; color:var(--ink); border-radius:10px;
+  }
+
+  .also{font-size:0.88rem; color:var(--ink-soft); margin-top:32px;}
+  .also a{color:var(--bluepencil);}
+
+  @media (max-width:520px){ .stat-row{flex-direction:column;} }
+
+  /* Dark mode: manual toggle (data-theme attribute) layers over OS preference. lc_theme in localStorage. */
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0E1016; --paper-card:#171A24; --ink:#ECEDF3; --ink-soft:#9299AC;
+      --redline:#F87171; --redline-wash:#3A2020; --bluepencil:#60A5FA; --bluepencil-wash:#1E293F;
+      --border:#2A2E3C; --accent:#818CF8; --accent-hover:#A5B4FC; --accent-wash:#1E1F38; --amber:#FBBF24; --amber-wash:#3A2E12; --orange-wash:#3B2414; --good:#4ADE80; --good-wash:#16301F;
+    }
+    :root:not([data-theme="light"]) .btn-primary:hover{ background:var(--accent-hover); color:#0E1016; }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0E1016; --paper-card:#171A24; --ink:#ECEDF3; --ink-soft:#9299AC;
+    --redline:#F87171; --redline-wash:#3A2020; --bluepencil:#60A5FA; --bluepencil-wash:#1E293F;
+    --border:#2A2E3C; --accent:#818CF8; --accent-hover:#A5B4FC; --accent-wash:#1E1F38; --amber:#FBBF24; --amber-wash:#3A2E12; --orange-wash:#3B2414; --good:#4ADE80; --good-wash:#16301F;
+  }
+  :root[data-theme="dark"] .btn-primary:hover{ background:var(--accent-hover); color:#0E1016; }
+  .theme-toggle{background:none;border:1px solid var(--border);color:var(--ink-soft);border-radius:10px;width:30px;height:30px;font-size:0.95rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0;}
+  .theme-toggle:hover{border-color:var(--bluepencil);color:var(--bluepencil);}
+  :root[data-fontsize="87.5"]{font-size:87.5%;}
+  :root[data-fontsize="112.5"]{font-size:112.5%;}
+  :root[data-fontsize="125"]{font-size:125%;}
+  .fontsize-btn{font-weight:700;}
+  .theme-toggle:disabled{opacity:0.35;cursor:default;}
+  mark{color:inherit;}
+
+  /* ---- Guide pages (SEO round 2026-11) ---- */
+  .lc-more{margin-top:28px;}
+  .lc-more h2{font-size:1.25rem; margin:34px 0 10px;}
+  .lc-more h3{font-size:1rem; margin:20px 0 6px;}
+  .lc-more p, .lc-more li{font-size:0.97rem; line-height:1.7;}
+  .lc-more ul, .lc-more ol{padding-left:22px; margin:8px 0;}
+  .lc-more li{margin:6px 0;}
+  .lc-more code{font-family:'Space Mono',monospace; font-size:0.86em; background:var(--paper-card); border:1px solid var(--border); border-radius:6px; padding:1px 5px; overflow-wrap:anywhere;}
+  .keyfacts{background:var(--paper-card); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:14px 18px 10px; margin:20px 0 8px;}
+  .keyfacts h2{font-size:1rem; margin:0 0 6px;}
+  .keyfacts ul{margin:0; padding-left:18px;}
+  .keyfacts li{font-size:0.94rem; margin:5px 0;}
+  .lc-sources{font-size:0.88rem;}
+  .lc-sources li{font-size:0.88rem;}
+  .lc-cta{background:var(--accent-wash); border-radius:10px; padding:14px 18px; margin:26px 0;}
+  .lc-all-checks{margin-top:44px; padding-top:24px; border-top:1px solid var(--border);}
+  .lc-all-checks h2{font-size:1.15rem; margin-bottom:4px;}
+  .lc-all-checks > p{margin:0 0 16px;}
+  .lc-ac-groups{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:16px 24px;}
+  .lc-ac-group h3{font-family:'Inter',sans-serif; font-size:0.78rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 6px;}
+  .lc-ac-group ul{list-style:none; margin:0; padding:0;}
+  .lc-ac-group li{font-size:0.92rem; padding:3px 0;}
+  .lc-ac-group a{text-decoration:none;}
+  .lc-ac-group a:hover{text-decoration:underline;}
+
+  /* ---- AI text watermarks guide (2026-11-18) ---- */
+  .wm-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin:12px 0 16px;}
+  .wm-card{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:12px 16px 14px;}
+  .wm-card h3{font-size:1.02rem; margin:0 0 4px;}
+  .wm-card dl{margin:0;}
+  .wm-card dt{font-size:0.74rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-soft); margin-top:10px;}
+  .wm-card dd{margin:2px 0 0; font-size:0.92rem; line-height:1.5;}
+</style>
+<!-- Google AdSense (Auto ads) -- reuses the same publisher account as poppopmake.com; confirm ca-pub-4993996708537660 is correct before this goes live -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4993996708537660" crossorigin="anonymous"></script>
+<script type="application/ld+json" data-lc="guide">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Does ChatGPT watermark text? AI text watermarks, explained",
+ "description": "OpenAI is adding a watermark to ChatGPT text in the EU, Claude marks text worldwide, and Gemini has since 2024. What it means for you, and who can check.",
+ "datePublished": "2026-11-18",
+ "dateModified": "2026-11-18",
+ "inLanguage": "en",
+ "mainEntityOfPage": "https://loosecopy.com/ai-text-watermarks",
+ "author": {
+  "@type": "Organization",
+  "name": "Loosecopy",
+  "url": "https://loosecopy.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Loosecopy",
+  "url": "https://loosecopy.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://loosecopy.com/apple-touch-icon.png"
+  }
+ },
+ "image": "https://loosecopy.com/og-image.png"
+}
+</script>
+<script type="application/ld+json" data-lc="guide">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does ChatGPT watermark text outside the EU?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not by default. OpenAI’s watermark is on for ChatGPT and Codex in the EU. Elsewhere it’s off unless a business using OpenAI’s API switches it on, so an app built on the API could mark its text even outside the EU."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can the ChatGPT watermark be removed?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "OpenAI says heavy rewriting or translation can make it undetectable, while light edits and copying and pasting usually don’t. Deleting hidden characters does nothing, because the watermark is in the word choice. If you rewrite a draft thoroughly in your own words, the result is your writing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can Turnitin or GPTZero see the ChatGPT watermark?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They’re a different kind of tool. Turnitin and GPTZero are AI detectors that guess from writing style. Checking for a watermark needs the company’s own checker and secret key, and OpenAI and Anthropic only give access to organizations they approve."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the hidden space character (U+202F) the ChatGPT watermark?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Those narrow no-break spaces, found in some ChatGPT answers since 2025, aren’t the watermark OpenAI announced in 2026, which lives in word choice. They can still break hashtags, so they’re worth removing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does an AI watermark contain my name or account?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No, according to the companies. OpenAI says its watermark can’t identify the user, and Anthropic says Claude’s carries no information about the user, their organization or their chats."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="wordmark"><a href="/">Loose<em>copy</em></a></div>
+    <div class="header-links">
+      <button id="fontDec" class="theme-toggle fontsize-btn" type="button" aria-label="Decrease text size" title="Decrease text size">A&minus;</button>
+      <button id="fontInc" class="theme-toggle fontsize-btn" type="button" aria-label="Increase text size" title="Increase text size">A+</button>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">&#9790;</button>
+      <a class="support-link" href="https://ko-fi.com/poppopmake" target="_blank" rel="noopener">&#9749;<span class="support-text"> Support</span></a>
+      <a class="back" href="/">&larr; back to home</a>
+    </div>
+  </div>
+</header>
+
+<script>(function(){
+  var btn = document.getElementById('themeToggle');
+  if(!btn) return;
+  function current(){
+    var attr = document.documentElement.getAttribute('data-theme');
+    if(attr === 'dark') return 'dark';
+    if(attr === 'light') return 'light';
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function paint(){
+    var mode = current();
+    btn.innerHTML = mode === 'dark' ? '&#9728;' : '&#9790;';
+    btn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.setAttribute('title', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  paint();
+  btn.addEventListener('click', function(){
+    var next = current() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('lc_theme', next); }catch(e){}
+    paint();
+  });
+})();</script>
+
+
+<script>(function(){
+  var dec = document.getElementById('fontDec');
+  var inc = document.getElementById('fontInc');
+  if(!dec || !inc) return;
+  var STEPS = ['87.5','100','112.5','125'];
+  function currentStep(){
+    var v = document.documentElement.getAttribute('data-fontsize');
+    var i = STEPS.indexOf(v);
+    return i === -1 ? 1 : i;
+  }
+  function apply(i){
+    i = Math.max(0, Math.min(STEPS.length - 1, i));
+    var step = STEPS[i];
+    if(step === '100'){
+      document.documentElement.removeAttribute('data-fontsize');
+      try{ localStorage.removeItem('lc_fontscale'); }catch(e){}
+    } else {
+      document.documentElement.setAttribute('data-fontsize', step);
+      try{ localStorage.setItem('lc_fontscale', step); }catch(e){}
+    }
+    dec.disabled = (i === 0);
+    inc.disabled = (i === STEPS.length - 1);
+  }
+  apply(currentStep());
+  dec.addEventListener('click', function(){ apply(currentStep() - 1); });
+  inc.addEventListener('click', function(){ apply(currentStep() + 1); });
+})();</script>
+
+
+<main class="wrap">
+  <h1>Does ChatGPT watermark text? AI text watermarks, explained</h1>
+  <p class="lede">Yes, in the EU. OpenAI announced it in October 2026 and is rolling it out there on every plan. Claude marks its text worldwide, and Gemini has done it since 2024. Here’s how these watermarks work, what they can and can’t show, who can check for them, and what it means if you write with AI help.</p>
+  <div class="verified">Last verified: 18 November 2026</div>
+  <div class="keyfacts"><h2>Key facts</h2><ul>
+<li>OpenAI announced on 5 October 2026 that it would watermark eligible ChatGPT and Codex text in the EU, on every plan, over the following weeks. Elsewhere it’s off by default, though businesses using OpenAI’s API can switch it on.</li>
+<li>Anthropic watermarks Claude’s text worldwide, in the Claude apps, Claude Code and the API: models released from August 2026 first, older models from November 2026.</li>
+<li>Google has watermarked text from its Gemini chatbot with SynthID Text since 2024.</li>
+<li>All three hide the watermark in the choice of words, not in hidden characters, so deleting odd spaces like U+202F doesn’t touch it.</li>
+<li>None offers a public text checker. Only the companies, and organizations they approve, can check, and a result can’t prove who wrote something.</li>
+</ul></div>
+<article class="lc-more">
+<h2>Which AI tools watermark text right now</h2>
+<div class="wm-grid">
+<div class="wm-card"><h3>ChatGPT (OpenAI)</h3><dl>
+<dt>Watermarks text?</dt><dd>Yes, in the EU. OpenAI calls it textGrain.</dd>
+<dt>Where</dt><dd>ChatGPT and Codex in the EU, on all plans. Off by default elsewhere, but API customers anywhere can turn it on for some models.</dd>
+<dt>Since</dt><dd>Announced 5 October 2026, rolling out over the following weeks.</dd>
+<dt>Who can check</dt><dd>Approved researchers and expert organizations, for now.</dd>
+</dl></div>
+<div class="wm-card"><h3>Claude (Anthropic)</h3><dl>
+<dt>Watermarks text?</dt><dd>Yes, worldwide, and users can’t switch it off.</dd>
+<dt>Where</dt><dd>The Claude apps, Claude Code and the API, including Claude used through cloud partners.</dd>
+<dt>Since</dt><dd>Models released from August 2026; older models added in November 2026.</dd>
+<dt>Who can check</dt><dd>A private preview for regulators, researchers, media, fact-checkers, educational organizations and some companies.</dd>
+</dl></div>
+<div class="wm-card"><h3>Gemini (Google)</h3><dl>
+<dt>Watermarks text?</dt><dd>Yes, with SynthID Text.</dd>
+<dt>Where</dt><dd>The Gemini chatbot.</dd>
+<dt>Since</dt><dd>2024.</dd>
+<dt>Who can check</dt><dd>Google. Its public SynthID Detector, open to everyone since 7 October 2026, checks images, video and audio, not text.</dd>
+</dl></div>
+</div>
+<p>This covers three of the most-used assistants. Other tools have their own policies, and a tool built on OpenAI’s API can carry OpenAI’s watermark if the business behind it switched it on.</p>
+
+<h2>How a text watermark works</h2>
+<p>When a chatbot writes, it picks each next word from several that would fit. A watermark tilts those picks using a secret key, in a pattern no reader can notice. A detector holding the same key can test a passage for that pattern.</p>
+<p>Nothing is added to the text: no hidden characters, no labels, no metadata. Anthropic’s explainer says so plainly, and OpenAI’s report describes the same approach. That’s why copying and pasting keeps the watermark, and why deleting invisible characters does nothing to it. Claude’s watermark is a version of SynthID Text, the method Google DeepMind published in 2024.</p>
+
+<h2>What weakens or removes it</h2>
+<ul>
+<li><b>Short text.</b> All three companies say detection gets unreliable on short passages. In OpenAI’s own test, its detector found the watermark in about 95% of 400-token passages (roughly 300 English words) and about 80% of 200-token ones (roughly 150 words).</li>
+<li><b>Heavy editing.</b> Light edits usually leave it in place. Rewriting removes it: in OpenAI’s test, swapping 10% of the words for synonyms dropped detection from about 92% to 66%, and swapping a quarter of them dropped it to 17%.</li>
+<li><b>Translation.</b> Translating watermarked text into another language can erase the signal, OpenAI says. But a translation the AI writes for you is AI text too, so it can carry its own watermark.</li>
+<li><b>Exact answers.</b> Where only one wording fits, such as code or a precise fact, there are few choices to tilt. Anthropic says it doesn’t watermark output where a different word would break code or make it wrong.</li>
+</ul>
+
+<h2>If you write in your own language and use AI to translate</h2>
+<p>Most guides skip this, and it matters if English isn’t your first language. If you write a post in Korean, Hindi or Spanish and ask ChatGPT or Claude to turn it into English, every English word was picked by the model. The English version can carry a watermark even though the ideas are yours. Anthropic says a translation produced by Claude carries its watermark. ChatGPT’s translations count as ChatGPT text too, so in the EU they can carry OpenAI’s watermark.</p>
+<p>What that doesn’t mean: the watermark doesn’t say you didn’t write the original, and it doesn’t identify you. OpenAI and Anthropic both say their watermarks carry no information about the user. A match only suggests a model was involved at some point.</p>
+<p>If you write in English and only ask AI to fix a few words, the signal may be too faint to register, according to Anthropic. And if someone asks how you wrote a post, “I wrote it in my language and used AI to translate it” is a clear, honest answer. Not sure whether a platform expects you to say so? <a href="/disclosure-decision-tool">Check in two questions</a>.</p>
+
+<h2>What about short social posts?</h2>
+<p>A full 280-character post on X is roughly 70 tokens, well below the length where these watermarks work well, and the companies themselves say short passages are often undetectable. A long LinkedIn post of 300 words or more is a different story: that’s about the length where OpenAI’s test found the watermark most of the time.</p>
+
+<h2>Hidden characters are not the watermark</h2>
+<p>In 2025, people found narrow no-break spaces (U+202F) in some ChatGPT answers and called them a watermark (<a href="/chatgpt-hidden-characters">the full story</a>). They aren’t the watermark OpenAI announced, which lives in the choice of words. They’re still worth removing, because they can split hashtags and show up as odd gaps, and the <a href="/hidden-character-checker">hidden character remover</a> does that. It won’t remove a watermark, and no tool that only edits characters can.</p>
+<p>Be wary of sites that claim to detect “the ChatGPT watermark”: only approved organizations have OpenAI’s detector. Tools sold as watermark removers either strip characters, which doesn’t touch it, or rewrite your text, which means the words are no longer yours.</p>
+
+<h2>Who can check for a watermark, and what a result proves</h2>
+<ul>
+<li><b>OpenAI:</b> text checks are open only to approved organizations, such as AI research and academic institutions, for now.</li>
+<li><b>Anthropic:</b> a private preview for organizations the EU law names, like regulators, researchers, media, fact-checkers and educational organizations, plus some companies with their own legal duties.</li>
+<li><b>Google:</b> no public text checker. The SynthID Detector anyone can use checks images, video and audio.</li>
+</ul>
+<p>A match means a model was likely involved at some point. Anthropic says its watermark can’t tell “Claude wrote this” from “Claude heavily edited this”. No match proves nothing either: OpenAI says the absence of a watermark “does not prove human authorship”.</p>
+<p>A watermark check is also different from an AI detector. Detectors guess from writing style, and they often flag people writing in a second language (<a href="/ai-detectors-explained">here’s the research</a>). A watermark check looks for one company’s keyed pattern, so plain or simple writing on its own shouldn’t trigger it, though no test is perfect: OpenAI tuned its detector to a 1% false-positive rate.</p>
+
+<h2>What this means for you</h2>
+<ul>
+<li><b>The rules haven’t changed, the evidence has.</b> A watermark doesn’t change what your platform, client or school allows. Check <a href="/ai-disclosure-policies">their AI rules</a>, and say you used AI where they ask.</li>
+<li><b>Make the final version yours.</b> Your examples, your numbers, your voice. That’s better writing anyway, and it’s what readers respond to (<a href="/make-it-sound-like-you">how to do it</a>).</li>
+<li><b>Don’t pay for watermark removers or detectors.</b> The detectors can’t see the real watermark, and the removers either do nothing or rewrite you.</li>
+<li><b>Keep your notes and drafts.</b> If anyone questions a post, they show how it came together (<a href="/got-flagged-as-ai">what to do if you’re flagged</a>).</li>
+<li><b>Where you live changes whether ChatGPT marks your text.</b> It doesn’t change whether you should be honest about AI help.</li>
+</ul>
+<div class="lc-cta">Before you post: <a href="/app">run all 21 free checks</a> to make an AI-assisted draft sound like you, or clean a pasted ChatGPT answer with the <a href="/chatgpt-text-cleaner">ChatGPT text cleaner →</a></div>
+
+<h2>Sources</h2>
+<ul class="lc-sources">
+<li><a href="https://openai.com/index/eu-text-provenance/" target="_blank" rel="noopener">OpenAI: Our approach to EU text provenance rules</a> (5 October 2026)</li>
+<li><a href="https://x.com/OpenAI/status/2107164653147340988" target="_blank" rel="noopener">OpenAI on X: watermark limits and detector access</a> (5 October 2026)</li>
+<li><a href="https://developers.openai.com/api/docs/guides/content-provenance" target="_blank" rel="noopener">OpenAI API docs: content provenance and text verification access</a></li>
+<li><a href="https://www.actuia.com/en/news/openai-will-watermark-chatgpt-in-the-eu-but-leaves-the-api-opt-in/" target="_blank" rel="noopener">ActuIA: OpenAI will watermark ChatGPT in the EU but leaves the API opt-in</a> (October 2026, with OpenAI’s test figures)</li>
+<li><a href="https://digitaltrends.com/computing/openai-is-adding-invisible-watermarks-to-chatgpt-and-codex-for-users-in-the-eu/" target="_blank" rel="noopener">Digital Trends: OpenAI is adding invisible watermarks to ChatGPT and Codex for users in the EU</a> (5 October 2026)</li>
+<li><a href="https://www.anthropic.com/news/claude-text-watermark" target="_blank" rel="noopener">Anthropic: How Claude’s text watermarking works</a> (14 August 2026, updated 1 September 2026)</li>
+<li><a href="https://www.notebookcheck.net/Claude-now-watermarks-text-from-older-models-with-no-opt-out.1444769.0.html" target="_blank" rel="noopener">Notebookcheck: Claude now watermarks text from older models, with no opt-out</a> (November 2026)</li>
+<li><a href="https://spectrum.ieee.org/watermark-2669419608" target="_blank" rel="noopener">IEEE Spectrum: Google is now watermarking its AI-generated text</a> (23 October 2024)</li>
+<li><a href="https://www.axios.com/2024/10/24/google-deepmind-ai-text-watermarking-tool" target="_blank" rel="noopener">Axios: Google DeepMind open-sources its AI text watermarking tool</a> (24 October 2024)</li>
+<li><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/synth-id-ai-content/" target="_blank" rel="noopener">Google: Google expands SynthID Detector for AI content</a> (7 October 2026)</li>
+</ul>
+
+<h2>Questions people ask</h2>
+<h3>Does ChatGPT watermark text outside the EU?</h3>
+<p>Not by default. OpenAI’s watermark is on for ChatGPT and Codex in the EU. Elsewhere it’s off unless a business using OpenAI’s API switches it on, so an app built on the API could mark its text even outside the EU.</p>
+<h3>Can the ChatGPT watermark be removed?</h3>
+<p>OpenAI says heavy rewriting or translation can make it undetectable, while light edits and copying and pasting usually don’t. Deleting hidden characters does nothing, because the watermark is in the word choice. If you rewrite a draft thoroughly in your own words, the result is your writing.</p>
+<h3>Can Turnitin or GPTZero see the ChatGPT watermark?</h3>
+<p>They’re a different kind of tool. Turnitin and GPTZero are AI detectors that guess from writing style. Checking for a watermark needs the company’s own checker and secret key, and OpenAI and Anthropic only give access to organizations they approve.</p>
+<h3>Is the hidden space character (U+202F) the ChatGPT watermark?</h3>
+<p>No. Those narrow no-break spaces, found in some ChatGPT answers since 2025, aren’t the watermark OpenAI announced in 2026, which lives in word choice. They can still break hashtags, so they’re worth removing.</p>
+<h3>Does an AI watermark contain my name or account?</h3>
+<p>No, according to the companies. OpenAI says its watermark can’t identify the user, and Anthropic says Claude’s carries no information about the user, their organization or their chats.</p>
+</article>
+  <nav class="lc-all-checks" aria-labelledby="lcAllChecksTitle">
+    <h2 id="lcAllChecksTitle">All 21 free checks</h2>
+    <p class="muted">Same rules every time, no AI, nothing leaves your browser. <a href="/app">Or run all of them at once →</a></p>
+    <div class="lc-ac-groups">
+      <div class="lc-ac-group"><h3>Sounds like you</h3><ul>
+        <li><a href="/ai-authenticity-checker">Sounds like AI</a></li>
+        <li><a href="/structural-ai-tell-checker">Structural AI tells</a></li>
+        <li><a href="/sounds-generic">Too generic</a></li>
+        <li><a href="/reads-like-a-translation">Reads stiff or translated</a></li>
+        <li><a href="/jargon-checker">Jargon &amp; acronyms</a></li>
+        <li><a href="/passive-voice-checker">Passive voice</a></li>
+        <li><a href="/rhetorical-question-checker">Rhetorical questions</a></li>
+        <li><a href="/absolute-claims-checker">Overconfident claims</a></li>
+      </ul></div>
+      <div class="lc-ac-group"><h3>Fits the platform</h3><ul>
+        <li><a href="/hook-checker">Opening line</a></li>
+        <li><a href="/hashtag-checker">Hashtags</a></li>
+        <li><a href="/emoji-checker">Emoji</a></li>
+        <li><a href="/link-placement-checker">Link placement</a></li>
+        <li><a href="/wall-of-text-checker">Wall of text</a></li>
+        <li><a href="/readability-score">Readability</a></li>
+        <li><a href="/markdown-cleanup-checker">Leftover formatting</a></li>
+        <li><a href="/hidden-character-checker">Hidden characters</a></li>
+      </ul></div>
+      <div class="lc-ac-group"><h3>Clear &amp; accurate</h3><ul>
+        <li><a href="/unattributed-stat-checker">Unsourced stats</a></li>
+        <li><a href="/number-unit-checker">Big numbers &amp; units</a></li>
+        <li><a href="/date-format-checker">Ambiguous dates</a></li>
+        <li><a href="/time-ambiguity-checker">Ambiguous times</a></li>
+      </ul></div>
+      <div class="lc-ac-group"><h3>Safe to post</h3><ul>
+        <li><a href="/privacy-leak-checker">Privacy leaks</a></li>
+      </ul></div>
+    </div>
+  </nav>
+</main>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2d9e6201235044e7a6102cf102d0fdfc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

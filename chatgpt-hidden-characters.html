@@ -5,17 +5,17 @@
 <script>(function(){try{var t=localStorage.getItem('lc_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}try{var f=localStorage.getItem('lc_fontscale');if(f&&f!=='100'){document.documentElement.setAttribute('data-fontsize',f);}}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ChatGPT Hidden Characters: Watermark or Not? — Loosecopy</title>
-<meta name="description" content="Some ChatGPT answers contain narrow no-break spaces (U+202F). What they are, why there&#x27;s no evidence they&#x27;re a watermark, and when to remove them.">
+<title>ChatGPT Hidden Characters Aren’t the Watermark — Loosecopy</title>
+<meta name="description" content="Some ChatGPT answers contain narrow no-break spaces (U+202F). They aren’t OpenAI’s watermark, which is in word choice. What they are, when to remove them.">
 <link rel="canonical" href="https://loosecopy.com/chatgpt-hidden-characters">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://loosecopy.com/chatgpt-hidden-characters">
-<meta property="og:title" content="ChatGPT Hidden Characters: Watermark or Not? — Loosecopy">
-<meta property="og:description" content="Some ChatGPT answers contain narrow no-break spaces (U+202F). What they are, why there&#x27;s no evidence they&#x27;re a watermark, and when to remove them.">
+<meta property="og:title" content="ChatGPT Hidden Characters Aren’t the Watermark — Loosecopy">
+<meta property="og:description" content="Some ChatGPT answers contain narrow no-break spaces (U+202F). They aren’t OpenAI’s watermark, which is in word choice. What they are, when to remove them.">
 <meta property="og:image" content="https://loosecopy.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ChatGPT Hidden Characters: Watermark or Not? — Loosecopy">
-<meta name="twitter:description" content="Some ChatGPT answers contain narrow no-break spaces (U+202F). What they are, why there&#x27;s no evidence they&#x27;re a watermark, and when to remove them.">
+<meta name="twitter:title" content="ChatGPT Hidden Characters Aren’t the Watermark — Loosecopy">
+<meta name="twitter:description" content="Some ChatGPT answers contain narrow no-break spaces (U+202F). They aren’t OpenAI’s watermark, which is in word choice. What they are, when to remove them.">
 <meta name="twitter:image" content="https://loosecopy.com/og-image.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -150,10 +150,10 @@
 {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Hidden characters in ChatGPT text: a watermark, or something else?",
- "description": "Some ChatGPT answers contain narrow no-break spaces (U+202F). What they are, why there's no evidence they're a watermark, and when to remove them.",
+ "headline": "Hidden characters in ChatGPT text aren’t the watermark",
+ "description": "Some ChatGPT answers contain narrow no-break spaces (U+202F). They aren’t OpenAI’s watermark, which is in word choice. What they are, when to remove them.",
  "datePublished": "2026-11-03",
- "dateModified": "2026-11-03",
+ "dateModified": "2026-11-18",
  "inLanguage": "en",
  "mainEntityOfPage": "https://loosecopy.com/chatgpt-hidden-characters",
  "author": {
@@ -191,7 +191,7 @@
    "name": "Is the narrow no-break space a ChatGPT watermark?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "There's no evidence that it is. OpenAI hasn't said so, the character has normal typographic uses, and find-and-replace removes it, which would make it a weak watermark."
+    "text": "No. The watermark OpenAI announced for ChatGPT text in the EU in October 2026 lives in the choice of words, not in characters. The narrow no-break space has normal typographic uses, and find-and-replace removes it."
    }
   },
   {
@@ -215,7 +215,7 @@
    "name": "Will removing them help my text pass an AI detector?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Detectors mostly judge wording, and they misjudge human writing often enough that their scores shouldn't be trusted either way. Clean the characters to fix formatting, not to hide anything."
+    "text": "No. Detectors mostly judge wording, and they misjudge human writing often enough that their scores shouldn't be trusted either way. Removing the characters won't remove an AI watermark either, because those live in word choice. Clean the characters to fix formatting, not to hide anything."
    }
   }
  ]
@@ -292,12 +292,12 @@
 
 
 <main class="wrap">
-  <h1>Hidden characters in ChatGPT text: a watermark, or something else?</h1>
-  <p class="lede">If text pasted from ChatGPT shows odd gaps, or you've read that AI tools hide watermark characters in their answers, here's what's actually going on, what the evidence shows, and when cleaning the text is worth doing.</p>
-  <div class="verified">Last verified: November 2026</div>
+  <h1>Hidden characters in ChatGPT text aren’t the watermark</h1>
+  <p class="lede">If text pasted from ChatGPT shows odd gaps, or you've read that AI tools hide watermark characters in their answers, here's what those characters are, how they differ from the real watermark OpenAI announced in 2026, and when cleaning the text is worth doing.</p>
+  <div class="verified">Last verified: 18 November 2026</div>
   <div class="keyfacts"><h2>Key facts</h2><ul>
 <li>Some OpenAI models have put narrow no-break spaces (U+202F) where a normal space belongs: o3 and o4-mini in April 2025, and GPT-5 in October 2025.</li>
-<li>OpenAI hasn't said these characters are a watermark, and there's no public evidence that they are.</li>
+<li>OpenAI is adding a watermark to ChatGPT text in the EU (announced in October 2026), but it's in the choice of words, not in hidden characters. These spaces aren't that watermark.</li>
 <li>The same characters have ordinary uses, so finding one says nothing reliable about who wrote a text.</li>
 <li>In a social post they can split hashtags and @mentions, break links, and show up as squashed gaps.</li>
 <li>If you also type in Chinese, Japanese or Korean, full-width punctuation like ， and ！ is a more common hidden problem in English posts.</li>
@@ -311,13 +311,14 @@
 <li><b>Full-width punctuation</b> from Chinese, Japanese and Korean keyboards, such as <code>，</code> <code>。</code> <code>！</code> and <code>？</code>. You can see these, but next to English letters they look oversized and oddly spaced, and they're easy to miss when you proofread your own writing.</li>
 </ul>
 
-<h2>Is ChatGPT watermarking its text?</h2>
-<p>There's no evidence that it is. Here's what has actually been reported:</p>
+<h2>Is this the ChatGPT watermark?</h2>
+<p>No. OpenAI is adding a watermark to ChatGPT text in the EU, but not like this. Here's what has actually been reported:</p>
 <ul>
 <li><b>April 2025:</b> Researchers at Rumi, a startup working on academic integrity, noticed narrow no-break spaces in long answers from OpenAI's then-new o3 and o4-mini models. Older models such as GPT-4o didn't show the pattern, and OpenAI didn't confirm or deny any watermarking program (<a href="https://www.windows7forums.com/threads/unveiling-hidden-unicode-characters-in-openais-chatgpt-models-the-invisible-watermark-debate.361510" target="_blank" rel="noopener">summary</a>).</li>
 <li><b>October 2025:</b> Users on OpenAI's developer forum reported that GPT-5 had started putting U+202F in place of ordinary spaces in headings, table headers and sometimes regular sentences, where some macOS apps drew it as a very narrow gap. No OpenAI staff member replied in the thread (<a href="https://community.openai.com/t/gpt-5-non-reasoning-outputs-u-202f-narrow-no-break-space-instead-of-normal-spaces-breaks-text-rendering-on-macos-apps/1362321" target="_blank" rel="noopener">forum thread</a>).</li>
+<li><b>5 October 2026:</b> OpenAI announced textGrain, a watermark for ChatGPT and Codex text in the EU. It works by tilting which words the model picks and adds no hidden characters, so these spaces aren't part of it (<a href="/ai-text-watermarks">how AI text watermarks work</a>).</li>
 </ul>
-<p>One forum user guessed the character slipped in through training data, and others have suggested the models picked it up from professionally typeset text. Neither explanation is official. What is clear is that a watermark anyone can delete with find-and-replace wouldn't be much of a watermark.</p>
+<p>One forum user guessed the character slipped in through training data, and others have suggested the models picked it up from professionally typeset text. Neither explanation is official. And a watermark anyone could delete with find-and-replace wouldn't be much of a watermark, which is why the real ones live in word choice instead.</p>
 
 <h2>Can a hidden character prove a text was written by AI?</h2>
 <p>No. These characters show up in plenty of text written by people:</p>
@@ -356,6 +357,7 @@
 
 <h2>Sources</h2>
 <ul class="lc-sources">
+<li><a href="https://openai.com/index/eu-text-provenance/" target="_blank" rel="noopener">OpenAI: Our approach to EU text provenance rules</a> (5 October 2026, the textGrain announcement)</li>
 <li><a href="https://community.openai.com/t/gpt-5-non-reasoning-outputs-u-202f-narrow-no-break-space-instead-of-normal-spaces-breaks-text-rendering-on-macos-apps/1362321" target="_blank" rel="noopener">OpenAI Developer Community: GPT-5 outputs U+202F instead of normal spaces</a> (thread started October 13, 2025)</li>
 <li><a href="https://www.windows7forums.com/threads/unveiling-hidden-unicode-characters-in-openais-chatgpt-models-the-invisible-watermark-debate.361510" target="_blank" rel="noopener">Windows Forum: summary of Rumi's findings on o3 and o4-mini</a> (April 2025)</li>
 <li><a href="https://hackernoon.com/find-and-remove-invisible-unicode-without-breaking-emoji" target="_blank" rel="noopener">HackerNoon: Find and remove invisible Unicode without breaking emoji</a> (technical guide)</li>
@@ -366,13 +368,13 @@
 <h3>Does ChatGPT put invisible characters in its answers?</h3>
 <p>Sometimes. Since 2025, users have found narrow no-break spaces (U+202F) in answers from some OpenAI models. It doesn't happen in every answer, and word processors and websites insert similar characters too.</p>
 <h3>Is the narrow no-break space a ChatGPT watermark?</h3>
-<p>There's no evidence that it is. OpenAI hasn't said so, the character has normal typographic uses, and find-and-replace removes it, which would make it a weak watermark.</p>
+<p>No. The watermark OpenAI announced for ChatGPT text in the EU in October 2026 lives in the choice of words, not in characters. The narrow no-break space has normal typographic uses, and find-and-replace removes it.</p>
 <h3>Can teachers or AI detectors see hidden characters?</h3>
 <p>Anyone can see them with a tool like ours or an editor that shows invisible characters. Finding one doesn't prove AI use, though, because people's own keyboards and apps produce the same characters.</p>
 <h3>How do I remove hidden characters from ChatGPT text?</h3>
 <p>Paste the text into the <a href="/hidden-character-checker">hidden character remover</a> and copy the cleaned version. It swaps look-alike spaces for normal ones and removes zero-width characters, while keeping emoji intact.</p>
 <h3>Will removing them help my text pass an AI detector?</h3>
-<p>No. Detectors mostly judge wording, and they misjudge human writing often enough that their scores shouldn't be trusted either way. Clean the characters to fix formatting, not to hide anything.</p>
+<p>No. Detectors mostly judge wording, and they misjudge human writing often enough that their scores shouldn't be trusted either way. Removing the characters won't remove an AI watermark either, because those live in word choice. Clean the characters to fix formatting, not to hide anything.</p>
 </article>
   <nav class="lc-all-checks" aria-labelledby="lcAllChecksTitle">
     <h2 id="lcAllChecksTitle">All 21 free checks</h2>
