@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('lc_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}try{var f=localStorage.getItem('lc_fontscale');if(f&&f!=='100'){document.documentElement.setAttribute('data-fontsize',f);}}catch(e){}})();</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camel Case Hashtags: Make Hashtags Accessible — Loosecopy</title>
+<meta name="description" content="Paste your post and every run-together hashtag gets capitals: #socialmediatips becomes #SocialMediaTips, so screen readers can read it. Free.">
+<link rel="canonical" href="https://loosecopy.com/camel-case-hashtags">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://loosecopy.com/camel-case-hashtags">
+<meta property="og:title" content="Camel Case Hashtags: Make Hashtags Accessible — Loosecopy">
+<meta property="og:description" content="Paste your post and every run-together hashtag gets capitals: #socialmediatips becomes #SocialMediaTips, so screen readers can read it. Free.">
+<meta property="og:image" content="https://loosecopy.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Camel Case Hashtags: Make Hashtags Accessible — Loosecopy">
+<meta name="twitter:description" content="Paste your post and every run-together hashtag gets capitals: #socialmediatips becomes #SocialMediaTips, so screen readers can read it. Free.">
+<meta name="twitter:image" content="https://loosecopy.com/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F7FB; --paper-card:#FFFFFF; --ink:#14161F; --ink-soft:#667085;
+    --redline:#B91C1C; --redline-wash:#FDE8E8; --bluepencil:#1D4ED8; --bluepencil-wash:#E0EAFF; --border:#E3E6EE; --accent:#4F46E5; --accent-hover:#4338CA; --accent-wash:#EEF0FF; --amber:#B45309; --amber-wash:#FEF3C7; --orange-wash:#F3D9C4;
+    --max:820px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  a{color:var(--bluepencil);}
+  :focus-visible{outline:2px solid var(--bluepencil);outline-offset:3px;}
+  h1,h2{font-family:'Sora',sans-serif;font-weight:500;line-height:1.15;margin:0;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  header{padding:26px 0;}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .wordmark{font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:700;}
+  .wordmark em{font-style:normal;color:var(--accent);}
+  .wordmark a{color:inherit;text-decoration:none;}
+  .back{font-size:0.9rem;color:var(--ink-soft);text-decoration:none;}
+  .header-links{display:flex;align-items:center;gap:16px;}
+  .support-link{font-size:0.85rem;color:var(--ink-soft);text-decoration:none;font-weight:600;}
+  .support-link:hover{text-decoration:underline;}
+  .support-text{}
+  @media (max-width:480px){ .support-text{display:none;} .back{display:none;} header .wrap{gap:12px;} }
+
+  main{padding:20px 0 80px;}
+  h1{font-size:clamp(1.6rem,4vw,2.1rem);margin-bottom:8px;}
+  .lede{color:var(--ink-soft);margin:0 0 28px;max-width:64ch;}
+
+  textarea{
+    width:100%; min-height:200px; padding:16px; border:1px solid var(--border);
+    background:var(--paper-card); border-radius:10px; font-family:'Inter',sans-serif;
+    font-size:1rem; color:var(--ink); resize:vertical;
+  }
+  .row{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap;}
+  .muted{color:var(--ink-soft); font-size:0.88rem;}
+
+  .btn-primary{
+    background:var(--accent); color:var(--paper-card); border:none;
+    padding:13px 22px; border-radius:10px; font-family:'Inter',sans-serif;
+    font-weight:600; font-size:1rem; cursor:pointer;
+  }
+  .btn-primary:hover{background:var(--accent-hover);}
+
+  .results{display:none; margin-top:36px;}
+  .verdict{
+    background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
+    padding:16px 18px; margin-bottom:20px; font-size:0.98rem;
+  }
+  .verdict strong{display:block; font-family:'Sora',sans-serif; font-size:1.15rem; font-weight:500; margin-bottom:4px;}
+  .stat-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;}
+  .stat{
+    background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
+    padding:10px 16px; font-size:0.88rem; color:var(--ink-soft); flex:1 1 140px;
+  }
+  .stat b{display:block; font-family:'Sora',sans-serif; font-size:1.3rem; color:var(--ink); font-weight:500;}
+  .highlighted{
+    white-space:pre-wrap; background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
+    padding:16px 18px; font-size:0.96rem; line-height:1.75; margin-bottom:16px;
+  }
+  mark.hc-invisible{background:var(--redline-wash); border-bottom:2px solid var(--redline); font-family:'Space Mono',monospace; font-size:0.72em; padding:0 3px; border-radius:4px;}
+  mark.hc-space, mark.hc-spacing{background:var(--bluepencil-wash); border-bottom:2px solid var(--bluepencil); padding:0 2px;}
+  mark.hc-fullwidth{background:var(--accent-wash); border-bottom:2px solid var(--accent);}
+  .legend{font-size:0.82rem; color:var(--ink-soft); margin:-6px 0 20px;}
+  .legend span{padding:1px 6px; border-radius:10px; margin-right:4px; color:var(--ink);}
+  .legend .hc-l-invisible{background:var(--redline-wash); border-bottom:2px solid var(--redline);}
+  .legend .hc-l-space{background:var(--bluepencil-wash); border-bottom:2px solid var(--bluepencil);}
+  .legend .hc-l-fullwidth{background:var(--accent-wash); border-bottom:2px solid var(--accent);}
+
+  .findings{margin-bottom:20px;}
+  .finding{
+    background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
+    padding:10px 14px; margin-bottom:8px; font-size:0.92rem;
+  }
+  .finding .ftag{
+    display:inline-block; font-family:'Space Mono',monospace; font-size:0.7rem; text-transform:uppercase;
+    padding:2px 7px; border-radius:10px; margin-right:8px; border:1px solid var(--border); color:var(--ink-soft);
+  }
+  .finding .ftag.invisible{border-color:var(--redline); color:var(--redline);}
+  .finding .ftag.space, .finding .ftag.spacing{border-color:var(--bluepencil); color:var(--bluepencil);}
+  .finding .ftag.fullwidth{border-color:var(--accent); color:var(--accent);}
+  .finding .cnt{float:right; font-weight:600; color:var(--ink-soft); margin-left:10px;}
+  .finding .orig{font-family:'Space Mono',monospace; color:var(--ink);}
+  .finding .note{display:block; margin-top:4px; color:var(--ink-soft); font-size:0.88rem;}
+
+  .callout{background:var(--bluepencil-wash); border-radius:10px; padding:16px 18px; font-size:0.92rem;}
+  .callout a{color:var(--bluepencil); font-weight:600;}
+  .disclaimer{font-size:0.82rem; color:var(--ink-soft); margin-top:24px; line-height:1.6;}
+  .source-note{font-size:0.8rem; color:var(--ink-soft); margin-top:8px; line-height:1.6;}
+  .source-note a{color:var(--bluepencil);}
+  .cleaned{margin:4px 0 20px;}
+  .cleaned h2{font-size:1.05rem; margin-bottom:8px;}
+  .cleaned textarea{min-height:120px; background:var(--paper);}
+  .btn-secondary{background:var(--paper-card); color:var(--ink); border:1px solid var(--border); padding:10px 18px; border-radius:10px; font-family:'Inter',sans-serif; font-weight:600; font-size:0.95rem; cursor:pointer;}
+  .btn-secondary:hover{border-color:var(--accent); color:var(--accent);}
+
+  /* Dark mode: manual toggle (data-theme attribute) layers over OS preference. lc_theme in localStorage. */
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0E1016; --paper-card:#171A24; --ink:#ECEDF3; --ink-soft:#9299AC;
+      --redline:#F87171; --redline-wash:#3A2020; --bluepencil:#60A5FA; --bluepencil-wash:#1E293F;
+      --border:#2A2E3C; --accent:#818CF8; --accent-hover:#A5B4FC; --accent-wash:#1E1F38; --amber:#FBBF24; --amber-wash:#3A2E12; --orange-wash:#3B2414; --good:#4ADE80; --good-wash:#16301F;
+    }
+    :root:not([data-theme="light"]) .btn-primary:hover{ background:var(--accent-hover); color:#0E1016; }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0E1016; --paper-card:#171A24; --ink:#ECEDF3; --ink-soft:#9299AC;
+    --redline:#F87171; --redline-wash:#3A2020; --bluepencil:#60A5FA; --bluepencil-wash:#1E293F;
+    --border:#2A2E3C; --accent:#818CF8; --accent-hover:#A5B4FC; --accent-wash:#1E1F38; --amber:#FBBF24; --amber-wash:#3A2E12; --orange-wash:#3B2414; --good:#4ADE80; --good-wash:#16301F;
+  }
+  :root[data-theme="dark"] .btn-primary:hover{ background:var(--accent-hover); color:#0E1016; }
+  .theme-toggle{background:none;border:1px solid var(--border);color:var(--ink-soft);border-radius:10px;width:30px;height:30px;font-size:0.95rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0;}
+  .theme-toggle:hover{border-color:var(--bluepencil);color:var(--bluepencil);}
+  :root[data-fontsize="87.5"]{font-size:87.5%;}
+  :root[data-fontsize="112.5"]{font-size:112.5%;}
+  :root[data-fontsize="125"]{font-size:125%;}
+  .fontsize-btn{font-weight:700;}
+  .theme-toggle:disabled{opacity:0.35;cursor:default;}
+  .lc-all-checks{margin-top:44px; padding-top:24px; border-top:1px solid var(--border);}
+  .lc-all-checks h2{font-size:1.15rem; margin-bottom:4px;}
+  .lc-all-checks > p{margin:0 0 16px;}
+  .lc-ac-groups{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:16px 24px;}
+  .lc-ac-group h3{font-family:'Inter',sans-serif; font-size:0.78rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 6px;}
+  .lc-ac-group ul{list-style:none; margin:0; padding:0;}
+  .lc-ac-group li{font-size:0.92rem; padding:3px 0;}
+  .lc-ac-group a{text-decoration:none;}
+  .lc-ac-group a:hover{text-decoration:underline;}
+  .lc-ac-group [aria-current]{color:var(--ink); font-weight:600;}
+  mark{color:inherit;}
+
+  /* ---- Explainer, examples & FAQ below the tool (SEO round 2026-11) ---- */
+  .lc-more{margin-top:44px;}
+  .lc-more h2{font-size:1.25rem; margin:34px 0 10px;}
+  .lc-more h3{font-size:1rem; margin:20px 0 6px;}
+  .lc-more p, .lc-more li{font-size:0.95rem; line-height:1.65;}
+  .lc-more ul{padding-left:20px; margin:8px 0;}
+  .lc-more li{margin:4px 0;}
+  .lc-more code{font-family:'Space Mono',monospace; font-size:0.86em; background:var(--paper-card); border:1px solid var(--border); border-radius:6px; padding:1px 5px; overflow-wrap:anywhere;}
+  .lc-ex{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0;}
+  .lc-ex > div{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.92rem; overflow-wrap:anywhere;}
+  .lc-ex .lc-ex-h{display:block; font-size:0.74rem; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px;}
+  @media (max-width:560px){ .lc-ex{grid-template-columns:1fr;} }
+
+  /* ---- Single-job tools (2026-11-16): ChatGPT text cleaner, X character counter ---- */
+  .tool-label{display:block; font-weight:600; font-size:0.92rem; margin-bottom:6px;}
+  .btn-primary:disabled{opacity:0.5; cursor:not-allowed;}
+  .cl-status{margin:8px 0 0;}
+  .cl-out{margin-top:20px;}
+  .cl-out[hidden], .xc-why[hidden], .xc-over[hidden], .xc-thread[hidden], .xc-open[hidden]{display:none;}
+  .cl-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:8px;}
+  .cl-head h2{font-size:1.1rem;}
+  #output{min-height:170px; background:var(--paper);}
+  .cl-counts{font-size:0.88rem; color:var(--ink-soft); margin:8px 0 12px;}
+  .cl-counts a{color:var(--bluepencil); font-weight:600;}
+  .cl-details{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:16px;}
+  .cl-details summary{cursor:pointer; font-weight:600; font-size:0.94rem; min-height:28px;}
+  .cl-cats{list-style:none; padding:0; margin:10px 0; display:flex; flex-direction:column; gap:6px; font-size:0.88rem;}
+  .cl-cats label{display:flex; gap:8px; align-items:flex-start; cursor:pointer;}
+  .cl-cats input{margin-top:3px;}
+  .lc-diff{white-space:pre-wrap; word-break:break-word; background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.87rem; line-height:1.7; max-height:300px; overflow:auto;}
+  .lc-diff[hidden]{display:none;}
+  .lc-diff del{background:var(--redline-wash); color:var(--redline); text-decoration:line-through;}
+  .lc-diff ins{background:var(--good-wash, #E3F6E8); color:var(--good, #166534); text-decoration:none;}
+  .lc-diff .lc-code{font-family:'Space Mono',monospace; font-size:0.78em;}
+  .lc-diff .lc-gap{color:var(--ink-soft);}
+  .xc-meter{margin:12px 0 0; padding:12px 16px; background:var(--paper-card); border:1px solid var(--border); border-radius:10px;}
+  .xc-num{font-family:'Sora',sans-serif; font-size:2rem; font-weight:600; line-height:1.1; color:var(--ink);}
+  .xc-of{font-size:1rem; color:var(--ink-soft); font-weight:500;}
+  .xc-bar{height:8px; background:var(--paper); border:1px solid var(--border); border-radius:99px; overflow:hidden; margin:8px 0 6px;}
+  .xc-bar span{display:block; height:100%; width:0; background:var(--accent);}
+  .xc-meter.is-near .xc-bar span{background:var(--amber);}
+  .xc-meter.is-over .xc-bar span{background:var(--redline);}
+  .xc-meter.is-over #xcCount{color:var(--redline);}
+  .xc-left{margin:0; font-size:0.92rem; color:var(--ink);}
+  .xc-why{margin:10px 0 0; padding:10px 14px; background:var(--bluepencil-wash); border-radius:10px; font-size:0.9rem; color:var(--ink);}
+  .xc-over, .xc-thread{margin-top:20px;}
+  .xc-over h2, .xc-thread h2{font-size:1.05rem; margin-bottom:8px;}
+  .xc-preview{white-space:pre-wrap; word-break:break-word; background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; font-size:0.95rem; line-height:1.6;}
+  mark.xc-cut{background:var(--redline-wash); color:var(--ink); text-decoration:line-through; text-decoration-color:var(--redline);}
+  .xc-part{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-top:8px;}
+  .xc-part-text{white-space:pre-wrap; word-break:break-word; font-size:0.94rem;}
+  .xc-part-row{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;}
+  .xc-actions{margin-top:18px;}
+  a.xc-open{text-decoration:none; display:inline-flex; align-items:center;}
+  .xc-else{margin:10px 0 20px;}
+
+  /* ---- Single-job tools (2026-11-18): em dash remover, fancy text converter ---- */
+  .dx-list{display:flex; flex-direction:column; gap:12px; margin:16px 0 4px;}
+  .dx-list[hidden], .ft-sr[hidden], #dxReset[hidden]{display:none;}
+  .dx-item{background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:12px 14px;}
+  .dx-n{margin:0 0 6px; font-size:0.78rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-soft);}
+  .dx-before, .dx-after{margin:0; font-size:0.95rem; line-height:1.6; white-space:pre-wrap; word-break:break-word;}
+  mark.dx-dash{background:var(--redline-wash); color:var(--redline); font-weight:700; padding:0 2px; border-radius:3px;}
+  .dx-chips{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0;}
+  .dx-chip{position:relative; display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:6px 12px; border:1px solid var(--border); border-radius:99px; background:var(--paper); font-size:0.9rem; cursor:pointer; color:var(--ink);}
+  .dx-chip input{position:absolute; opacity:0; width:1px; height:1px; margin:0;}
+  .dx-chip.is-on{border-color:var(--accent); background:var(--bluepencil-wash); font-weight:600;}
+  .dx-chip:focus-within{outline:2px solid var(--accent); outline-offset:2px;}
+  .dx-sug{font-size:0.72rem; font-weight:600; color:var(--ink-soft);}
+  .dx-chip.is-on .dx-sug{color:var(--ink);}
+  .dx-after ins{background:var(--good-wash, #E3F6E8); color:var(--good, #166534); text-decoration:none; font-weight:700; padding:0 1px; border-radius:3px;}
+  .dx-arrow{color:var(--ink-soft);}
+  .dx-why{margin:6px 0 0; font-size:0.84rem;}
+  .dx-head-btns{display:flex; gap:8px; flex-wrap:wrap;}
+  .lc-vh{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+  .ft-sr{margin:12px 0; padding:10px 14px; background:var(--bluepencil-wash); border-radius:10px; font-size:0.9rem; color:var(--ink); line-height:1.6; word-break:break-word;}
+
+  /* ---- Accessibility tools (2026-11-19): camel case hashtags, screen reader preview ---- */
+  .ht-row{margin:0 0 4px; font-size:0.98rem; word-break:break-word;}
+  .ht-item .dx-chip{max-width:100%; overflow-wrap:anywhere; word-break:break-word;}
+  .ht-from{color:var(--ink-soft);}
+  .ht-to{color:var(--ink);}
+  .ht-flag{display:inline-block; margin-left:6px; padding:1px 8px; border-radius:99px; background:var(--amber-wash); color:var(--ink); font-size:0.74rem; font-weight:700;}
+  .ht-make{margin:28px 0 8px; padding:14px 16px; background:var(--paper-card); border:1px solid var(--border); border-radius:12px;}
+  .ht-make h2{font-size:1.05rem; margin:0 0 10px;}
+  .ht-make input{width:100%; font-size:16px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--paper); color:var(--ink);}
+  .ht-made-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; flex-wrap:wrap;}
+  #htMade{font-family:'Sora',sans-serif; font-size:1.2rem; font-weight:600; color:var(--ink); word-break:break-all;}
+  #htMade.muted{color:var(--ink-soft); font-weight:500;}
+  .sr-stats{margin:0 0 14px; font-size:0.98rem;}
+  .sr-text{white-space:pre-wrap; word-break:break-word; background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; font-size:0.98rem; line-height:1.9;}
+  mark.sr-name{background:var(--bluepencil-wash); color:var(--ink); border-radius:4px; padding:1px 5px; font-weight:600;}
+  .sr-glyph{margin-right:4px; font-weight:400;}
+  .sr-skip{color:var(--ink-soft); text-decoration:line-through; text-decoration-color:var(--redline);}
+  mark.sr-tag{background:var(--amber-wash); color:var(--ink); border-radius:4px; padding:1px 5px; font-weight:600;}
+  .sr-legend{margin:8px 0 0; font-size:0.82rem; display:flex; gap:12px; flex-wrap:wrap;}
+  .sr-k{display:inline-flex; align-items:center; gap:5px;}
+  .sr-k::before{content:''; display:inline-block; width:12px; height:12px; border-radius:3px;}
+  .sr-k-name::before{background:var(--bluepencil-wash); border:1px solid var(--bluepencil);}
+  .sr-k-skip::before{background:transparent; border:1px solid var(--redline);}
+  .sr-k-tag::before{background:var(--amber-wash); border:1px solid var(--amber);}
+  .sr-voice{font-size:0.84rem; margin:6px 0 0;}
+  .sr-h{font-size:1.05rem; margin:22px 0 8px;}
+  .sr-fixes{display:flex; flex-direction:column; gap:10px;}
+  .sr-fix{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:var(--paper-card); border:1px solid var(--border); border-radius:10px; padding:10px 14px;}
+  .sr-fix p{margin:0; flex:1 1 260px; font-size:0.93rem; line-height:1.55; word-break:break-word;}
+  .sr-fix a{color:var(--bluepencil); font-weight:600;}
+  .sr-fix-all{border-color:var(--accent);}
+  .sr-ok{margin:0; padding:10px 14px; background:var(--good-wash, #E3F6E8); border-radius:10px; color:var(--ink);}
+  .sr-copy-row{margin-top:14px;}
+  #srStop[hidden], #srListen[hidden], #srUndo[hidden], .dx-list[hidden]{display:none;}
+  .btn-secondary:disabled{opacity:0.55; cursor:not-allowed;}
+</style>
+<!-- Google AdSense (Auto ads) -- reuses the same publisher account as poppopmake.com; confirm ca-pub-4993996708537660 is correct before this goes live -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4993996708537660" crossorigin="anonymous"></script>
+<script type="application/ld+json" data-lc="app">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Camel Case Hashtag Converter",
+ "url": "https://loosecopy.com/camel-case-hashtags",
+ "description": "Paste your post and every run-together hashtag gets capitals: #socialmediatips becomes #SocialMediaTips, so screen readers can read it. Free.",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "Any",
+ "browserRequirements": "Requires JavaScript",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Loosecopy",
+  "url": "https://loosecopy.com/"
+ }
+}
+</script>
+<script type="application/ld+json" data-lc="faq">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is a camel case hashtag?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A hashtag with a capital at the start of each word, like #SocialMediaTips instead of #socialmediatips. Strictly, camel case starts with a small letter (#socialMediaTips) and Pascal case with a capital, but both make the words readable."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do capital letters change a hashtag?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Platforms treat #socialmediatips and #SocialMediaTips as the same hashtag, so posts with either spelling show up together. The capitals only change how people and screen readers read it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do screen readers need capitals in hashtags?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A screen reader can’t tell where the words in #socialmediatips start, so it reads one long, garbled word. With capitals it can find the words and read “Social Media Tips”."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the converter know where the words are?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It splits each hashtag using a list of common English words plus names, brands and social-media terms, and picks the split with the fewest, most common words. When two readings are close, like #artistsoninstagram, it shows both so you can pick. When it doesn’t know a word, it leaves the hashtag as it was."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where should hashtags go in a post?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At the end, for screen reader users. The # is read aloud, so hashtags in the middle of sentences interrupt them. Keep to a few, and give each one capitals."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="wordmark"><a href="/">Loose<em>copy</em></a></div>
+    <div class="header-links">
+      <button id="fontDec" class="theme-toggle fontsize-btn" type="button" aria-label="Decrease text size" title="Decrease text size">A&minus;</button>
+      <button id="fontInc" class="theme-toggle fontsize-btn" type="button" aria-label="Increase text size" title="Increase text size">A+</button>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">&#9790;</button>
+      <a class="support-link" href="https://ko-fi.com/poppopmake" target="_blank" rel="noopener">&#9749;<span class="support-text"> Support</span></a>
+      <a class="back" href="/">&larr; back to home</a>
+    </div>
+  </div>
+</header>
+
+<script>(function(){
+  var btn = document.getElementById('themeToggle');
+  if(!btn) return;
+  function current(){
+    var attr = document.documentElement.getAttribute('data-theme');
+    if(attr === 'dark') return 'dark';
+    if(attr === 'light') return 'light';
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function paint(){
+    var mode = current();
+    btn.innerHTML = mode === 'dark' ? '&#9728;' : '&#9790;';
+    btn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.setAttribute('title', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  paint();
+  btn.addEventListener('click', function(){
+    var next = current() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('lc_theme', next); }catch(e){}
+    paint();
+  });
+})();</script>
+
+
+<script>(function(){
+  var dec = document.getElementById('fontDec');
+  var inc = document.getElementById('fontInc');
+  if(!dec || !inc) return;
+  var STEPS = ['87.5','100','112.5','125'];
+  function currentStep(){
+    var v = document.documentElement.getAttribute('data-fontsize');
+    var i = STEPS.indexOf(v);
+    return i === -1 ? 1 : i;
+  }
+  function apply(i){
+    i = Math.max(0, Math.min(STEPS.length - 1, i));
+    var step = STEPS[i];
+    if(step === '100'){
+      document.documentElement.removeAttribute('data-fontsize');
+      try{ localStorage.removeItem('lc_fontscale'); }catch(e){}
+    } else {
+      document.documentElement.setAttribute('data-fontsize', step);
+      try{ localStorage.setItem('lc_fontscale', step); }catch(e){}
+    }
+    dec.disabled = (i === 0);
+    inc.disabled = (i === STEPS.length - 1);
+  }
+  apply(currentStep());
+  dec.addEventListener('click', function(){ apply(currentStep() - 1); });
+  inc.addEventListener('click', function(){ apply(currentStep() + 1); });
+})();</script>
+
+
+<main class="wrap">
+  <h1>Camel case hashtag converter</h1>
+  <p class="lede">Paste your post and every run-together hashtag gets its capitals: #socialmediatips becomes #SocialMediaTips. Screen readers can then read the words, everyone else reads it faster, and it’s still the same hashtag, because platforms ignore capitals.</p>
+
+  <label class="tool-label" for="input">Paste your post or your hashtags</label>
+  <textarea id="input" placeholder="Paste here. Capitals go in the moment you paste."></textarea>
+  <p class="muted cl-status" id="htStatus" aria-live="polite">Nothing pasted yet.</p>
+
+  <div class="dx-list" id="htList" hidden></div>
+
+  <div class="cl-out" id="htOut" hidden>
+    <div class="cl-head"><h2>Your post with capitals</h2><button type="button" class="btn-primary" id="copyBtn">Copy post</button></div>
+    <textarea id="output" readonly aria-label="Your post with capitals"></textarea>
+    <p class="cl-counts" id="htCounts"></p>
+    <div class="callout">Want to hear the difference? <a href="/screen-reader-preview" class="lc-handoff">See what a screen reader says for this post →</a></div>
+    <div class="callout">Want the rest of the post checked too? <a href="/app" class="lc-handoff">Run all 21 checks on it →</a></div>
+  </div>
+
+  <section class="ht-make" aria-labelledby="htMakeH">
+    <h2 id="htMakeH">Make a hashtag from words</h2>
+    <label class="tool-label" for="htWords">Type the words</label>
+    <input type="text" id="htWords" autocomplete="off" placeholder="social media tips">
+    <div class="ht-made-row"><output id="htMade" for="htWords" aria-live="polite">#SocialMediaTips</output><button type="button" class="btn-secondary" id="htMadeCopy">Copy</button></div>
+  </section>
+
+  <p class="disclaimer">Rule-based, not AI, so the same post always gets the same capitals. It splits each hashtag with a list of common English words (SCOWL, by Kevin Atkinson) plus names, brands and social-media terms, and writes brands and acronyms the usual way (LinkedIn, AI, SEO). When two readings fit, or it meets a word it doesn’t know, it asks instead of guessing. Hashtags that already have capitals, underscores or letters from other alphabets stay as you wrote them. Nothing you paste leaves your browser.</p>
+
+  <section class="lc-more" aria-label="About camel case hashtags">
+  <h2>Why hashtags need capitals</h2>
+<p>A screen reader can’t tell where the words in #socialmediatips start, so it reads one long, garbled word. Capitals show it where each word begins, and it reads “Social Media Tips” (<a href="https://guides.cuny.edu/accessibility/hashtags" target="_blank" rel="noopener">CUNY’s accessibility guide</a> explains it, and <a href="https://adrianroselli.com/2018/01/improving-your-tweet-accessibility.html" target="_blank" rel="noopener">Adrian Roselli</a> has recordings).</p>
+<p>Capitals help everyone else too. People read #WorkLifeBalance at a glance, and they also stop hashtags being read the wrong way: #superbowl can be read as “Superb Owl”, and a 2012 album launch became famous for #susanalbumparty (<a href="https://accessible-social.com/hashtags" target="_blank" rel="noopener">Accessible Social</a> has both).</p>
+  <h2>Do capitals change the hashtag?</h2>
+<p>No. Platforms treat #socialmediatips and #SocialMediaTips as the same hashtag, so your post still shows up for people who follow or search either spelling (<a href="https://searchengineland.com/guide/what-are-hashtags" target="_blank" rel="noopener">Search Engine Land</a>). Only the way it reads changes.</p>
+  <h2>Three more habits that help</h2>
+<ul>
+<li><b>Put hashtags at the end.</b> Screen readers read the # aloud, so hashtags in the middle of a sentence interrupt it.</li>
+<li><b>Keep to a few.</b> Each one is read out in full. Three to five is plenty for most posts.</li>
+<li><b>Skip fancy letters in hashtags.</b> A hashtag in fancy letters<span aria-hidden="true"> like #𝗕𝗼𝗹𝗱</span> is a different hashtag, and screen readers often skip it. The <a href="/fancy-text-to-normal">fancy text converter</a> turns it back.</li>
+</ul>
+  <h2>Examples</h2>
+<div class="lc-ex"><div><span class="lc-ex-h">Pasted</span>#socialmediatips</div><div><span class="lc-ex-h">With capitals</span>#SocialMediaTips</div></div><div class="lc-ex"><div><span class="lc-ex-h">Pasted</span>#linkedintips #aitools</div><div><span class="lc-ex-h">With capitals</span>#LinkedInTips #AITools</div></div><div class="lc-ex"><div><span class="lc-ex-h">Pasted</span>#2026goals #100daysofcode</div><div><span class="lc-ex-h">With capitals</span>#2026Goals #100DaysOfCode</div></div><div class="lc-ex"><div><span class="lc-ex-h">Pasted</span>#therapistfinder</div><div><span class="lc-ex-h">With capitals</span>#TherapistFinder</div></div>
+  <h2>Questions people ask</h2>
+  <h3>What is a camel case hashtag?</h3>
+  <p>A hashtag with a capital at the start of each word, like #SocialMediaTips instead of #socialmediatips. Strictly, camel case starts with a small letter (#socialMediaTips) and Pascal case with a capital, but both make the words readable.</p>
+  <h3>Do capital letters change a hashtag?</h3>
+  <p>No. Platforms treat #socialmediatips and #SocialMediaTips as the same hashtag, so posts with either spelling show up together. The capitals only change how people and screen readers read it.</p>
+  <h3>Why do screen readers need capitals in hashtags?</h3>
+  <p>A screen reader can’t tell where the words in #socialmediatips start, so it reads one long, garbled word. With capitals it can find the words and read “Social Media Tips”.</p>
+  <h3>How does the converter know where the words are?</h3>
+  <p>It splits each hashtag using a list of common English words plus names, brands and social-media terms, and picks the split with the fewest, most common words. When two readings are close, like #artistsoninstagram, it shows both so you can pick. When it doesn’t know a word, it leaves the hashtag as it was.</p>
+  <h3>Where should hashtags go in a post?</h3>
+  <p>At the end, for screen reader users. The # is read aloud, so hashtags in the middle of sentences interrupt them. Keep to a few, and give each one capitals.</p>
+  </section>
+  <nav class="lc-all-checks" aria-labelledby="lcAllChecksTitle">
+    <h2 id="lcAllChecksTitle">All 21 free checks</h2>
+    <p class="muted">Same rules every time, no AI, nothing leaves your browser. <a href="/app" class="lc-handoff">Or run all of them at once →</a></p>
+    <div class="lc-ac-groups">
+      <div class="lc-ac-group"><h3>Sounds like you</h3><ul>
+        <li><a href="/ai-authenticity-checker">Sounds like AI</a></li>
+        <li><a href="/structural-ai-tell-checker">Structural AI tells</a></li>
+        <li><a href="/sounds-generic">Too generic</a></li>
+        <li><a href="/reads-like-a-translation">Reads stiff or translated</a></li>
+        <li><a href="/jargon-checker">Jargon &amp; acronyms</a></li>
+        <li><a href="/passive-voice-checker">Passive voice</a></li>
+        <li><a href="/rhetorical-question-checker">Rhetorical questions</a></li>
+        <li><a href="/absolute-claims-checker">Overconfident claims</a></li>
+      </ul></div>
+      <div class="lc-ac-group"><h3>Fits the platform</h3><ul>
+        <li><a href="/hook-checker">Opening line</a></li>
+        <li><a href="/hashtag-checker">Hashtags</a></li>
+        <li><a href="/emoji-checker">Emoji</a></li>
+        <li><a href="/link-placement-checker">Link placement</a></li>
+        <li><a href="/wall-of-text-checker">Wall of text</a></li>
+        <li><a href="/readability-score">Readability</a></li>
+        <li><a href="/markdown-cleanup-checker">Leftover formatting</a></li>
+        <li><a href="/hidden-character-checker">Hidden characters</a></li>
+      </ul></div>
+      <div class="lc-ac-group"><h3>Clear &amp; accurate</h3><ul>
+        <li><a href="/unattributed-stat-checker">Unsourced stats</a></li>
+        <li><a href="/number-unit-checker">Big numbers &amp; units</a></li>
+        <li><a href="/date-format-checker">Ambiguous dates</a></li>
+        <li><a href="/time-ambiguity-checker">Ambiguous times</a></li>
+      </ul></div>
+      <div class="lc-ac-group"><h3>Safe to post</h3><ul>
+        <li><a href="/privacy-leak-checker">Privacy leaks</a></li>
+      </ul></div>
+    </div>
+  </nav>
+</main>
+
+<script src="/hashtag-words.js?v=20261119"></script>
+<script>
+// ---- engine: copied verbatim from app.html (parity test: verify_1119 parity) ----
+// <lc-hashtag-core>
+// ---- Hashtag capitals core: rules only, no AI ----
+// #socialmediatips → #SocialMediaTips. A screen reader can't tell where the words in a run-together hashtag start,
+// so it reads one long word; capitals fix that, and platforms treat both spellings as the same hashtag.
+// Splitting uses common English words (SCOWL) plus names, brands and social-media terms from /hashtag-words.js
+// (LC_WORD_DATA). When a split is only a guess, the page asks instead of changing it. Nothing leaves the browser.
+// Kept identical in camel-case-hashtags.html, screen-reader-preview.html and app.html — edit all three together.
+var LC_HT_LEVEL_COST = [0, 0.8, 1.9, 2.7];          // SCOWL sizes 10, 20, 35, 40: rarer words cost more
+var LC_HT_TERM_COST = 0.9, LC_HT_PER_WORD = 3, LC_HT_DIGITS_COST = 0.5;
+// A split that uses one of these is embarrassing if wrong (#therapistfinder, #penisland): it costs more and gets a second look.
+var LC_HT_AWKWARD = { anal:1, arse:1, ass:1, bum:1, butt:1, cock:1, cum:1, dick:1, fart:1, nazi:1, nob:1, penis:1, piss:1, poo:1, porn:1,
+  rape:1, rapist:1, sex:1, sexy:1, shit:1, slut:1, tit:1, tits:1, turd:1, whore:1 };
+
+// Two-letter words a hashtag really uses ("#womenintech", "#opentowork"); other two-letter pieces only come from the term list (AI, UX).
+var LC_HT_TWO = { am:1, an:1, as:1, at:1, be:1, by:1, do:1, go:1, he:1, hi:1, if:1, in:1, is:1, it:1, me:1, my:1, no:1, of:1, oh:1, ok:1,
+  on:1, or:1, so:1, to:1, up:1, us:1, we:1 };
+
+// Little words that join the others ("#artistsoninstagram" is artists + on + instagram, not artist + son): a small discount.
+var LC_HT_JOIN = { a:1, an:1, and:1, at:1, by:1, for:1, from:1, i:1, in:1, is:1, it:1, me:1, my:1, of:1, on:1, or:1, our:1, the:1, to:1,
+  us:1, we:1, with:1, you:1, your:1 };
+
+function lcHtReady(){ return typeof LC_WORD_DATA !== 'undefined'; }
+// Does the text have a hashtag with small letters, i.e. one that might need capitals? Then the word list is worth loading.
+function lcHtNeed(text){ return /(^|[^\p{L}\p{N}_&\/#@])#[A-Za-z0-9]*[a-z][A-Za-z0-9]*/u.test(text || ''); }
+// Load /hashtag-words.js once, on demand (pages that always need it include it with a script tag instead).
+function lcHtLoad(done){
+  if (lcHtReady()){ if (done) done(); return; }
+  if (typeof document === 'undefined') return;
+  if (lcHtLoad.q){ if (done) lcHtLoad.q.push(done); return; }
+  lcHtLoad.q = done ? [done] : [];
+  var el = document.createElement('script');
+  el.src = '/hashtag-words.js?v=20261119'; el.async = true;
+  el.onload = function(){ var q = lcHtLoad.q || []; lcHtLoad.q = null; q.forEach(function (f){ try { f(); } catch (e) {} }); };
+  el.onerror = function(){ lcHtLoad.q = null; el.remove(); };
+  document.head.appendChild(el);
+}
+function lcHtWords(){
+  if (lcHtWords.m) return lcHtWords.m;
+  if (!lcHtReady()) return null;
+  var m = new Map(), cased = {};
+  LC_WORD_DATA.levels.forEach(function (s, i){ s.split(' ').forEach(function (w){ if (w && !m.has(w)) m.set(w, LC_HT_LEVEL_COST[i]); }); });
+  LC_WORD_DATA.terms.split(' ').forEach(function (w){ if (w && !(m.get(w) <= LC_HT_TERM_COST)) m.set(w, LC_HT_TERM_COST); });
+  LC_WORD_DATA.cased.split(' ').forEach(function (p){ var i = p.indexOf(':'); if (i > 0) cased[p.slice(0, i)] = p.slice(i + 1); });
+  lcHtWords.cased = cased;
+  return (lcHtWords.m = m);
+}
+// What one piece of a hashtag costs as a word, or null if it can't be one.
+function lcHtPieceCost(w, m){
+  if (/^\d+$/.test(w)) return LC_HT_DIGITS_COST;
+  var c = m.get(w);
+  if (c === undefined) return null;
+  if (w.length === 1 && w !== 'a' && w !== 'i') return null;
+  if (w.length === 2 && !LC_HT_TWO[w] && c !== LC_HT_TERM_COST) return null;            // "em", "ox": not a word in a hashtag
+  return c + (LC_HT_AWKWARD[w] ? 2.5 : 0) - (LC_HT_JOIN[w] ? 1 : 0);
+}
+// The cheapest ways to cut a lower-case hashtag into words (up to 4), cheapest first: [{ toks, cost, unknown }].
+function lcHtSplit(s){
+  var m = lcHtWords(), K = 4, n = s.length, best = [[{ cost:0, toks:[], unknown:0 }]];
+  for (var j = 1; j <= n; j++){
+    var cands = [];
+    for (var i = Math.max(0, j - 24); i < j; i++){
+      if (!best[i] || !best[i].length) continue;
+      var w = s.slice(i, j), c, unk = 0;
+      if (/\d/.test(w)){
+        // a number is one piece (2026, 100), unless a known term carries it (b2b, web3, covid19)
+        if (/^\d+$/.test(w)){ if (/\d/.test(s.charAt(i - 1)) || /\d/.test(s.charAt(j))) continue; c = LC_HT_DIGITS_COST; }
+        else { c = m.get(w); if (c === undefined) continue; }
+      } else {
+        c = lcHtPieceCost(w, m);
+        if (c === null){ c = 5 + 1.5 * w.length; unk = 1; }   // not a word we know: allowed, but expensive
+      }
+      for (var k = 0; k < best[i].length; k++){
+        var p = best[i][k];
+        cands.push({ cost: p.cost + LC_HT_PER_WORD + c, toks: p.toks.concat([w]), unknown: p.unknown + unk });
+      }
+    }
+    cands.sort(function (a, b){ return a.cost - b.cost; });
+    best[j] = cands.slice(0, K);
+  }
+  return best[n] || [];
+}
+function lcHtFormat(toks){
+  var cased = lcHtWords.cased || {};
+  return toks.map(function (t){ return cased[t] || (/^\d/.test(t) ? t : t.charAt(0).toUpperCase() + t.slice(1)); }).join('');
+}
+// What to do with one hashtag body ("socialmediatips"): { change, fix, options, sure, guess, misread, why }.
+// change: there's a better spelling; sure: safe to apply without asking; options: spellings to offer (fix first).
+function lcHtSuggest(body){
+  var m = lcHtWords(), keep = { change:false, fix:body, options:[], sure:true };
+  if (!m) return null;
+  if (!/^[A-Za-z0-9]+$/.test(body)){ keep.why = 'other'; return keep; }            // underscores, accents, other scripts
+  if (/[A-Z]/.test(body.slice(1))){ keep.why = 'cased'; return keep; }              // capitals inside already: the writer chose them
+  var s = body.toLowerCase();
+  if (!/[a-z]/.test(s)){ keep.why = 'number'; return keep; }
+  var cased = lcHtWords.cased, paths = lcHtSplit(s);
+  if (!paths.length){ keep.why = 'unknown'; return keep; }
+  var top = paths[0], guess = lcHtFormat(top.toks);
+  if (top.toks.length === 1){
+    // one word stays as it is, except brands and acronyms that have their own capitals (#linkedin → #LinkedIn, #seo → #SEO)
+    if (cased[s] && cased[s] !== body) return { change:true, fix:cased[s], options:[cased[s]], sure:true, guess:cased[s] };
+    keep.why = 'one-word'; return keep;
+  }
+  var awkward = top.toks.some(function (w){ return LC_HT_AWKWARD[w]; });
+  // a real second reading (#superbowl: Super Bowl or Superb Owl), not the same words cut finer (Throwback / Throw Back)
+  var cuts = function (p){ var at = 0, set = {}; p.toks.forEach(function (t){ at += t.length; set[at] = 1; }); return set; };
+  var topCuts = cuts(top);
+  var close = paths.slice(1).filter(function (p){
+    if (p.unknown || p.cost - top.cost >= 1.5) return false;
+    var pc = cuts(p), finer = Object.keys(topCuts).every(function (k){ return pc[k]; });
+    return !finer && p.toks.every(function (w){ var c = lcHtPieceCost(w, m); return c !== null && (c <= LC_HT_LEVEL_COST[1] || c === LC_HT_TERM_COST); });
+  });
+  var misread = paths.slice(1).filter(function (p){ return !awkward && p.cost - top.cost < 6 && p.toks.some(function (w){ return LC_HT_AWKWARD[w]; }); })[0];
+  var rareShort = top.toks.some(function (w){ return w.length <= 4 && !/^\d+$/.test(w) && m.get(w) >= LC_HT_LEVEL_COST[2] && m.get(w) !== LC_HT_TERM_COST; });
+  var options = [guess];
+  close.forEach(function (p){ var f = lcHtFormat(p.toks); if (options.indexOf(f) === -1 && options.length < 3) options.push(f); });
+  var res = { change:true, fix:guess, options:options, guess:guess, misread: misread ? lcHtFormat(misread.toks) : null,
+    sure: !top.unknown && options.length === 1 && !awkward && !rareShort };
+  if (top.unknown){ res.change = false; res.fix = body; res.why = 'unknown'; }     // a word we don't know: offer the guess, change nothing
+  else if (!res.sure) res.why = awkward ? 'awkward' : options.length > 1 ? 'ambiguous' : 'rare';
+  return res;
+}
+// Every hashtag in a post: { index, text:'#socialmediatips', body, sug }. Skips C#, #1, &#39; and hashtags inside links.
+function lcHtFind(text){
+  var out = [], urls = [], m, re = /https?:\/\/\S+/g;
+  if (!text) return out;
+  while ((m = re.exec(text)) !== null) urls.push([m.index, m.index + m[0].length]);
+  re = /#([\p{L}\p{N}_]+)/gu;
+  while ((m = re.exec(text)) !== null){
+    var at = m.index;
+    if (at > 0 && /[\p{L}\p{N}_&#\/@]/u.test(text.charAt(at - 1))) continue;
+    if (urls.some(function (u){ return at >= u[0] && at < u[1]; })) continue;
+    if (!/[A-Za-z]/.test(m[1])) continue;
+    out.push({ index:at, text:m[0], body:m[1] });
+  }
+  return out;
+}
+function lcHtScan(text){
+  if (!lcHtReady()) return [];
+  return lcHtFind(text).map(function (h){ h.sug = lcHtSuggest(h.body); return h; });
+}
+// Apply capitals. choices: { index: spelling or null to keep }; without a choice a hashtag gets its fix when
+// opts.sureOnly is off (the page shows the unsure ones) or when it's sure (the one-tap fix on /app).
+function lcHtFix(text, opts){
+  opts = opts || {};
+  var hits = lcHtScan(text), out = '', cursor = 0, count = 0;
+  hits.forEach(function (h){
+    var s = h.sug, pick = opts.choices && Object.prototype.hasOwnProperty.call(opts.choices, h.index) ? opts.choices[h.index] : undefined;
+    var to = pick !== undefined ? (pick === null ? h.body : pick) : (s.change && (s.sure || !opts.sureOnly) ? s.fix : h.body);
+    if (to === h.body) return;
+    out += text.slice(cursor, h.index) + '#' + to; cursor = h.index + h.text.length; count++;
+  });
+  return { text: out + text.slice(cursor), count: count };
+}
+// </lc-hashtag-core>
+function cfEscapeHtml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function lcEsc(s){ return cfEscapeHtml(String(s)).replace(/"/g, '&quot;'); }
+// ---- end engine ----
+
+// Camel case hashtag converter: paste, and every run-together hashtag gets capitals. Sure ones change on their own;
+// when two readings fit or a word is unknown, the hashtag gets one-tap choices. Rules only (lc-hashtag-core), in the browser.
+(function(){
+  var input = document.getElementById('input'), out = document.getElementById('output'), box = document.getElementById('htOut');
+  var listEl = document.getElementById('htList'), statusEl = document.getElementById('htStatus'), countsEl = document.getElementById('htCounts');
+  var copyBtn = document.getElementById('copyBtn'), wordsEl = document.getElementById('htWords'), madeEl = document.getElementById('htMade');
+  var madeCopy = document.getElementById('htMadeCopy');
+  var text = '', hits = [], choices = {};
+  var NOTE = {
+    ambiguous: 'Two readings fit. Pick the one you mean.',
+    awkward: 'Check this one: the split uses a word you may not want in a hashtag.',
+    rare: 'Check this one: the split uses an unusual word.',
+  };
+  function plural(n, one, many){ return n + ' ' + (n === 1 ? one : many); }
+  // Hashtags worth showing: the ones that change. A hashtag with a word we don't know stays as it is (a guess would be noise).
+  function shown(h){ return h.sug && h.sug.change; }
+  function current(h){
+    if (Object.prototype.hasOwnProperty.call(choices, h.index)) return choices[h.index] === null ? h.body : choices[h.index];
+    return h.sug.change ? h.sug.fix : h.body;
+  }
+  function optionsOf(h){
+    var o = h.sug.options.slice();
+    if (o.indexOf(h.body) === -1) o.push(h.body);
+    return o;
+  }
+  function renderItem(h, n){
+    var cur = current(h), name = 'ht' + n;
+    var chips = optionsOf(h).map(function (o){
+      var on = o === cur, keep = o === h.body;
+      return '<label class="dx-chip' + (on ? ' is-on' : '') + '"><input type="radio" name="' + name + '" value="' + lcEsc(o) + '"' + (on ? ' checked' : '') + '> ' +
+        (keep ? 'Keep #' + lcEsc(o) : '#' + lcEsc(o)) + (!keep && o === h.sug.fix && h.sug.change && !h.sug.sure ? ' <span class="dx-sug">best guess</span>' : '') + '</label>';
+    }).join('');
+    var note = h.sug.sure ? '' : (NOTE[h.sug.why] || '');
+    var mis = h.sug.misread ? 'Without capitals, this one can also be read as #' + lcEsc(h.sug.misread) + '.' : '';
+    return '<div class="dx-item ht-item' + (h.sug.sure ? '' : ' ht-check') + '" data-i="' + h.index + '">' +
+      '<p class="ht-row"><span class="ht-from">' + lcEsc(h.text) + '</span> <span class="dx-arrow" aria-hidden="true">→</span> <b class="ht-to">#' + lcEsc(cur) + '</b>' +
+      (h.sug.sure ? '' : ' <span class="ht-flag">needs a look</span>') + '</p>' +
+      '<div class="dx-chips" role="radiogroup" aria-label="Spelling for ' + lcEsc(h.text) + '">' + chips + '</div>' +
+      (note ? '<p class="dx-why muted">' + note + '</p>' : '') + (mis ? '<p class="dx-why muted">' + mis + '</p>' : '') +
+    '</div>';
+  }
+  function update(){
+    var picks = {};
+    hits.forEach(function (h){ if (Object.prototype.hasOwnProperty.call(choices, h.index)) picks[h.index] = choices[h.index]; });
+    var res = lcHtFix(text, { choices: picks });
+    out.value = res.text;
+    countsEl.textContent = res.count ? plural(res.count, 'hashtag', 'hashtags') + ' with new capitals. Same hashtags, easier to read.' : 'No changes yet.';
+  }
+  function run(){
+    text = input.value; choices = {};
+    if (!text.trim()){ listEl.hidden = true; box.hidden = true; statusEl.textContent = 'Nothing pasted yet.'; return; }
+    if (!lcHtReady()){ statusEl.textContent = 'Still loading the word list. One moment.'; lcHtLoad(run); return; }
+    hits = lcHtScan(text);
+    var show = hits.filter(shown);
+    var unknown = hits.filter(function (h){ return h.sug && h.sug.why === 'unknown'; }).length;
+    var fine = hits.length - show.length - unknown, look = show.filter(function (h){ return !h.sug.sure; }).length;
+    if (!hits.length){
+      listEl.hidden = true; box.hidden = true; listEl.innerHTML = '';
+      statusEl.textContent = 'No hashtags found. Hashtags start with #. To make one from words, use the box below.';
+      return;
+    }
+    if (!show.length){
+      listEl.hidden = true; box.hidden = true; listEl.innerHTML = '';
+      statusEl.textContent = unknown ? plural(hits.length, 'hashtag', 'hashtags') + ' found. ' + (unknown === hits.length ? (unknown === 1 ? 'It has a word' : 'They have words') + ' we don’t know, so we left ' + (unknown === 1 ? 'it' : 'them') + ' as written.' : unknown + ' ' + (unknown === 1 ? 'has a word' : 'have words') + ' we don’t know (left as written), and the rest already read well.')
+        : plural(hits.length, 'hashtag', 'hashtags') + ' found, and ' + (hits.length === 1 ? 'it already reads' : 'they already read') + ' well. Nothing to change.';
+      return;
+    }
+    var sure = show.length - look, parts = [];
+    if (sure) parts.push(sure + (sure === 1 ? ' gets' : ' get') + ' capitals');
+    if (look) parts.push(look + (look === 1 ? ' needs' : ' need') + ' a look');
+    if (unknown) parts.push(unknown + (unknown === 1 ? ' has a word' : ' have words') + ' we don’t know (left as written)');
+    if (fine) parts.push(fine + ' already ' + (fine === 1 ? 'reads' : 'read') + ' well');
+    statusEl.textContent = 'Found ' + plural(hits.length, 'hashtag', 'hashtags') + ': ' + parts.join(', ') + '.';
+    listEl.innerHTML = show.map(renderItem).join('');
+    listEl.hidden = false; box.hidden = false;
+    update();
+  }
+  listEl.addEventListener('change', function(e){
+    var r = e.target;
+    if (!r || r.type !== 'radio') return;
+    var el = r.closest('.ht-item'), i = +el.dataset.i, h = hits.filter(function (x){ return x.index === i; })[0];
+    choices[i] = r.value === h.body ? null : r.value;
+    Array.prototype.forEach.call(el.querySelectorAll('.dx-chip'), function (c){ c.classList.toggle('is-on', c.querySelector('input').checked); });
+    el.querySelector('.ht-to').textContent = '#' + current(h);
+    update();
+  });
+  // Words → hashtag: "social media tips" → #SocialMediaTips (a single run-together word gets split first).
+  function make(){
+    var v = wordsEl.value.trim().replace(/^#+/, '');
+    if (!v){ madeEl.textContent = '#SocialMediaTips'; madeEl.classList.add('muted'); return; }
+    madeEl.classList.remove('muted');
+    var parts = v.split(/[^\p{L}\p{N}]+/u).filter(Boolean), cased = lcHtReady() ? (lcHtWords(), lcHtWords.cased) : {};
+    if (parts.length === 1 && lcHtReady() && /^[a-z0-9]+$/i.test(parts[0])){
+      var s = lcHtSuggest(parts[0].toLowerCase());
+      madeEl.textContent = '#' + (s.change ? s.fix : parts[0].charAt(0).toUpperCase() + parts[0].slice(1));
+      return;
+    }
+    madeEl.textContent = '#' + parts.map(function (p){ var l = p.toLowerCase(); return cased[l] || p.charAt(0).toUpperCase() + p.slice(1); }).join('');
+  }
+  wordsEl.addEventListener('input', function(){ if (!lcHtReady()) lcHtLoad(make); make(); });
+  function copy(btn, value, label){
+    var done = function(){ btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent = label; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(done, function(){});
+  }
+  copyBtn.addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText) copy(copyBtn, out.value, 'Copy post');
+    else { out.select(); try { document.execCommand('copy'); copyBtn.textContent = 'Copied ✓'; } catch (e) {} }
+  });
+  madeCopy.addEventListener('click', function(){ if (!madeEl.classList.contains('muted')) copy(madeCopy, madeEl.textContent, 'Copy'); });
+  var timer = null;
+  input.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(run, 120); });
+  input.addEventListener('paste', function(){ setTimeout(run, 0); });
+  // Hand the post with capitals (not the raw paste) to the next tool: this browser only, used once, gone after 10 minutes.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a.lc-handoff');
+    if (!a) return;
+    var t = !box.hidden && out.value.trim() ? out.value : input.value;
+    try { if (t.trim()) localStorage.setItem('lc_handoff', JSON.stringify({ text: t, t: Date.now() })); } catch (err) {}
+  });
+  try {
+    var raw = localStorage.getItem('lc_handoff');
+    if (raw){
+      localStorage.removeItem('lc_handoff');
+      var d = JSON.parse(raw);
+      if (d && typeof d.text === 'string' && d.text.trim() && d.t && Date.now() - d.t < 10 * 60 * 1000 && !input.value.trim()) input.value = d.text;
+    }
+  } catch (e) {}
+  madeEl.classList.add('muted');
+  if (input.value.trim()) run();
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2d9e6201235044e7a6102cf102d0fdfc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

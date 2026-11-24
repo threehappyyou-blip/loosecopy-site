@@ -1621,11 +1621,14 @@ function cfCheckHashtags(text){
   else if (n <= 5) { status='good'; headline='In the commonly recommended range.'; detail='3–5 is the range most often cited for LinkedIn discovery.'; }
   else if (n <= 8) { status='notice'; headline='More than typically recommended.'; detail='Starting to look like keyword-stuffing.'; }
   else { status='warn'; headline='Well past typical recommendations.'; detail='This many tends to read as spam.'; }
-  if ((dupWords.size || longWords.size) && status === 'good') status = 'notice';
+  const caps = lcHtReady() ? lcHtScan(text).filter(h => h.sug.change) : [];
+  if ((dupWords.size || longWords.size || caps.length) && status === 'good') status = 'notice';
+  if (caps.length) detail += ` ${caps.length === 1 ? 'One hashtag needs' : caps.length + ' hashtags need'} capitals so screen readers can read the words.`;
 
   const findings = [];
   dupWords.forEach(w => findings.push(`<div class="cf-row cf-row-warn">#${cfEscapeHtml(w)} repeated ${counts[w]}× — doesn't add reach the second time.</div>`));
-  longWords.forEach(w => { if (!dupWords.has(w)) findings.push(`<div class="cf-row">#${cfEscapeHtml(w)} — long and glued together; try #CamelCase instead.</div>`); });
+  if (lcHtReady()) caps.forEach(h => findings.push(`<div class="cf-row">${cfEscapeHtml(h.text)} → #${cfEscapeHtml(h.sug.fix)}${h.sug.sure ? ' — same hashtag, and screen readers can read the words.' : ' — check this one: ' + (h.sug.why === 'ambiguous' ? 'it can be read more than one way.' : 'the split is a guess.')}</div>`));
+  else longWords.forEach(w => { if (!dupWords.has(w)) findings.push(`<div class="cf-row">#${cfEscapeHtml(w)} — long and glued together; try #CamelCase instead.</div>`); });
 
   return { status, headline, detail, count: n, markedHtml: null, extraHtml: findings.length ? findings.join('') : null };
 }
@@ -2349,6 +2352,161 @@ function lcFancyFix(text){
   return { text: out + text.slice(cursor), count: hits.length };
 }
 // </lc-fancy-core>
+
+// <lc-hashtag-core>
+// ---- Hashtag capitals core: rules only, no AI ----
+// #socialmediatips → #SocialMediaTips. A screen reader can't tell where the words in a run-together hashtag start,
+// so it reads one long word; capitals fix that, and platforms treat both spellings as the same hashtag.
+// Splitting uses common English words (SCOWL) plus names, brands and social-media terms from /hashtag-words.js
+// (LC_WORD_DATA). When a split is only a guess, the page asks instead of changing it. Nothing leaves the browser.
+// Kept identical in camel-case-hashtags.html, screen-reader-preview.html and app.html — edit all three together.
+var LC_HT_LEVEL_COST = [0, 0.8, 1.9, 2.7];          // SCOWL sizes 10, 20, 35, 40: rarer words cost more
+var LC_HT_TERM_COST = 0.9, LC_HT_PER_WORD = 3, LC_HT_DIGITS_COST = 0.5;
+// A split that uses one of these is embarrassing if wrong (#therapistfinder, #penisland): it costs more and gets a second look.
+var LC_HT_AWKWARD = { anal:1, arse:1, ass:1, bum:1, butt:1, cock:1, cum:1, dick:1, fart:1, nazi:1, nob:1, penis:1, piss:1, poo:1, porn:1,
+  rape:1, rapist:1, sex:1, sexy:1, shit:1, slut:1, tit:1, tits:1, turd:1, whore:1 };
+
+// Two-letter words a hashtag really uses ("#womenintech", "#opentowork"); other two-letter pieces only come from the term list (AI, UX).
+var LC_HT_TWO = { am:1, an:1, as:1, at:1, be:1, by:1, do:1, go:1, he:1, hi:1, if:1, in:1, is:1, it:1, me:1, my:1, no:1, of:1, oh:1, ok:1,
+  on:1, or:1, so:1, to:1, up:1, us:1, we:1 };
+
+// Little words that join the others ("#artistsoninstagram" is artists + on + instagram, not artist + son): a small discount.
+var LC_HT_JOIN = { a:1, an:1, and:1, at:1, by:1, for:1, from:1, i:1, in:1, is:1, it:1, me:1, my:1, of:1, on:1, or:1, our:1, the:1, to:1,
+  us:1, we:1, with:1, you:1, your:1 };
+
+function lcHtReady(){ return typeof LC_WORD_DATA !== 'undefined'; }
+// Does the text have a hashtag with small letters, i.e. one that might need capitals? Then the word list is worth loading.
+function lcHtNeed(text){ return /(^|[^\p{L}\p{N}_&\/#@])#[A-Za-z0-9]*[a-z][A-Za-z0-9]*/u.test(text || ''); }
+// Load /hashtag-words.js once, on demand (pages that always need it include it with a script tag instead).
+function lcHtLoad(done){
+  if (lcHtReady()){ if (done) done(); return; }
+  if (typeof document === 'undefined') return;
+  if (lcHtLoad.q){ if (done) lcHtLoad.q.push(done); return; }
+  lcHtLoad.q = done ? [done] : [];
+  var el = document.createElement('script');
+  el.src = '/hashtag-words.js?v=20261119'; el.async = true;
+  el.onload = function(){ var q = lcHtLoad.q || []; lcHtLoad.q = null; q.forEach(function (f){ try { f(); } catch (e) {} }); };
+  el.onerror = function(){ lcHtLoad.q = null; el.remove(); };
+  document.head.appendChild(el);
+}
+function lcHtWords(){
+  if (lcHtWords.m) return lcHtWords.m;
+  if (!lcHtReady()) return null;
+  var m = new Map(), cased = {};
+  LC_WORD_DATA.levels.forEach(function (s, i){ s.split(' ').forEach(function (w){ if (w && !m.has(w)) m.set(w, LC_HT_LEVEL_COST[i]); }); });
+  LC_WORD_DATA.terms.split(' ').forEach(function (w){ if (w && !(m.get(w) <= LC_HT_TERM_COST)) m.set(w, LC_HT_TERM_COST); });
+  LC_WORD_DATA.cased.split(' ').forEach(function (p){ var i = p.indexOf(':'); if (i > 0) cased[p.slice(0, i)] = p.slice(i + 1); });
+  lcHtWords.cased = cased;
+  return (lcHtWords.m = m);
+}
+// What one piece of a hashtag costs as a word, or null if it can't be one.
+function lcHtPieceCost(w, m){
+  if (/^\d+$/.test(w)) return LC_HT_DIGITS_COST;
+  var c = m.get(w);
+  if (c === undefined) return null;
+  if (w.length === 1 && w !== 'a' && w !== 'i') return null;
+  if (w.length === 2 && !LC_HT_TWO[w] && c !== LC_HT_TERM_COST) return null;            // "em", "ox": not a word in a hashtag
+  return c + (LC_HT_AWKWARD[w] ? 2.5 : 0) - (LC_HT_JOIN[w] ? 1 : 0);
+}
+// The cheapest ways to cut a lower-case hashtag into words (up to 4), cheapest first: [{ toks, cost, unknown }].
+function lcHtSplit(s){
+  var m = lcHtWords(), K = 4, n = s.length, best = [[{ cost:0, toks:[], unknown:0 }]];
+  for (var j = 1; j <= n; j++){
+    var cands = [];
+    for (var i = Math.max(0, j - 24); i < j; i++){
+      if (!best[i] || !best[i].length) continue;
+      var w = s.slice(i, j), c, unk = 0;
+      if (/\d/.test(w)){
+        // a number is one piece (2026, 100), unless a known term carries it (b2b, web3, covid19)
+        if (/^\d+$/.test(w)){ if (/\d/.test(s.charAt(i - 1)) || /\d/.test(s.charAt(j))) continue; c = LC_HT_DIGITS_COST; }
+        else { c = m.get(w); if (c === undefined) continue; }
+      } else {
+        c = lcHtPieceCost(w, m);
+        if (c === null){ c = 5 + 1.5 * w.length; unk = 1; }   // not a word we know: allowed, but expensive
+      }
+      for (var k = 0; k < best[i].length; k++){
+        var p = best[i][k];
+        cands.push({ cost: p.cost + LC_HT_PER_WORD + c, toks: p.toks.concat([w]), unknown: p.unknown + unk });
+      }
+    }
+    cands.sort(function (a, b){ return a.cost - b.cost; });
+    best[j] = cands.slice(0, K);
+  }
+  return best[n] || [];
+}
+function lcHtFormat(toks){
+  var cased = lcHtWords.cased || {};
+  return toks.map(function (t){ return cased[t] || (/^\d/.test(t) ? t : t.charAt(0).toUpperCase() + t.slice(1)); }).join('');
+}
+// What to do with one hashtag body ("socialmediatips"): { change, fix, options, sure, guess, misread, why }.
+// change: there's a better spelling; sure: safe to apply without asking; options: spellings to offer (fix first).
+function lcHtSuggest(body){
+  var m = lcHtWords(), keep = { change:false, fix:body, options:[], sure:true };
+  if (!m) return null;
+  if (!/^[A-Za-z0-9]+$/.test(body)){ keep.why = 'other'; return keep; }            // underscores, accents, other scripts
+  if (/[A-Z]/.test(body.slice(1))){ keep.why = 'cased'; return keep; }              // capitals inside already: the writer chose them
+  var s = body.toLowerCase();
+  if (!/[a-z]/.test(s)){ keep.why = 'number'; return keep; }
+  var cased = lcHtWords.cased, paths = lcHtSplit(s);
+  if (!paths.length){ keep.why = 'unknown'; return keep; }
+  var top = paths[0], guess = lcHtFormat(top.toks);
+  if (top.toks.length === 1){
+    // one word stays as it is, except brands and acronyms that have their own capitals (#linkedin → #LinkedIn, #seo → #SEO)
+    if (cased[s] && cased[s] !== body) return { change:true, fix:cased[s], options:[cased[s]], sure:true, guess:cased[s] };
+    keep.why = 'one-word'; return keep;
+  }
+  var awkward = top.toks.some(function (w){ return LC_HT_AWKWARD[w]; });
+  // a real second reading (#superbowl: Super Bowl or Superb Owl), not the same words cut finer (Throwback / Throw Back)
+  var cuts = function (p){ var at = 0, set = {}; p.toks.forEach(function (t){ at += t.length; set[at] = 1; }); return set; };
+  var topCuts = cuts(top);
+  var close = paths.slice(1).filter(function (p){
+    if (p.unknown || p.cost - top.cost >= 1.5) return false;
+    var pc = cuts(p), finer = Object.keys(topCuts).every(function (k){ return pc[k]; });
+    return !finer && p.toks.every(function (w){ var c = lcHtPieceCost(w, m); return c !== null && (c <= LC_HT_LEVEL_COST[1] || c === LC_HT_TERM_COST); });
+  });
+  var misread = paths.slice(1).filter(function (p){ return !awkward && p.cost - top.cost < 6 && p.toks.some(function (w){ return LC_HT_AWKWARD[w]; }); })[0];
+  var rareShort = top.toks.some(function (w){ return w.length <= 4 && !/^\d+$/.test(w) && m.get(w) >= LC_HT_LEVEL_COST[2] && m.get(w) !== LC_HT_TERM_COST; });
+  var options = [guess];
+  close.forEach(function (p){ var f = lcHtFormat(p.toks); if (options.indexOf(f) === -1 && options.length < 3) options.push(f); });
+  var res = { change:true, fix:guess, options:options, guess:guess, misread: misread ? lcHtFormat(misread.toks) : null,
+    sure: !top.unknown && options.length === 1 && !awkward && !rareShort };
+  if (top.unknown){ res.change = false; res.fix = body; res.why = 'unknown'; }     // a word we don't know: offer the guess, change nothing
+  else if (!res.sure) res.why = awkward ? 'awkward' : options.length > 1 ? 'ambiguous' : 'rare';
+  return res;
+}
+// Every hashtag in a post: { index, text:'#socialmediatips', body, sug }. Skips C#, #1, &#39; and hashtags inside links.
+function lcHtFind(text){
+  var out = [], urls = [], m, re = /https?:\/\/\S+/g;
+  if (!text) return out;
+  while ((m = re.exec(text)) !== null) urls.push([m.index, m.index + m[0].length]);
+  re = /#([\p{L}\p{N}_]+)/gu;
+  while ((m = re.exec(text)) !== null){
+    var at = m.index;
+    if (at > 0 && /[\p{L}\p{N}_&#\/@]/u.test(text.charAt(at - 1))) continue;
+    if (urls.some(function (u){ return at >= u[0] && at < u[1]; })) continue;
+    if (!/[A-Za-z]/.test(m[1])) continue;
+    out.push({ index:at, text:m[0], body:m[1] });
+  }
+  return out;
+}
+function lcHtScan(text){
+  if (!lcHtReady()) return [];
+  return lcHtFind(text).map(function (h){ h.sug = lcHtSuggest(h.body); return h; });
+}
+// Apply capitals. choices: { index: spelling or null to keep }; without a choice a hashtag gets its fix when
+// opts.sureOnly is off (the page shows the unsure ones) or when it's sure (the one-tap fix on /app).
+function lcHtFix(text, opts){
+  opts = opts || {};
+  var hits = lcHtScan(text), out = '', cursor = 0, count = 0;
+  hits.forEach(function (h){
+    var s = h.sug, pick = opts.choices && Object.prototype.hasOwnProperty.call(opts.choices, h.index) ? opts.choices[h.index] : undefined;
+    var to = pick !== undefined ? (pick === null ? h.body : pick) : (s.change && (s.sure || !opts.sureOnly) ? s.fix : h.body);
+    if (to === h.body) return;
+    out += text.slice(cursor, h.index) + '#' + to; cursor = h.index + h.text.length; count++;
+  });
+  return { text: out + text.slice(cursor), count: count };
+}
+// </lc-hashtag-core>
 function cfHiddenCode(s){ return Array.from(s).map(ch => 'U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')).join(' '); }
 function cfHiddenMarkHtml(text, hits){
   let html = '', cursor = 0;
@@ -2557,6 +2715,7 @@ function cfRenderResults(rows, multiPlatform, targetEl, opts){
 
 function runAllChecks(){
   const tweetTexts = [...tweetContainer.querySelectorAll('textarea')].map(ta => ta.value).filter(t => t.trim());
+  if (!lcHtReady() && lcHtNeed(tweetTexts.join('\n') + '\n' + linkedinText.value)) lcHtLoad(lcRerunVisible);
   const platforms = [];
   if (tweetTexts.length) platforms.push({ label:'Twitter / X thread', short:'Twitter', text: tweetTexts.join('\n\n') });
   if (linkedinText.value.trim()) platforms.push({ label:'LinkedIn post', short:'LinkedIn', text: linkedinText.value });
@@ -2631,6 +2790,7 @@ function runInputCheck(force){
     instantResultsEl.style.display = 'block';
     return;
   }
+  if (!lcHtReady() && lcHtNeed(text)) lcHtLoad(lcRerunVisible);
   let rows = cfBuildRows([{ label:'Your draft', short:'Draft', text }]);
   const opts = { source:'input', shortText: cfWordCount(text) < 8, fixTargets:[input], onFixed: () => runInputCheck(force === true) };
   if (guard && guard.kind === 'cjk'){
@@ -2646,6 +2806,8 @@ function runInputCheck(force){
 }
 
 instantCheckBtn.addEventListener('click', runInputCheck);
+// Fetch the hashtag word list while the person is still typing, so it's there when they press Check.
+input.addEventListener('input', () => { if (!lcHtReady() && lcHtNeed(input.value)) lcHtLoad(); });
 
 // ---- 다른 도구로 글 넘기기: data-lc-send 링크를 누르면 지금 입력창의 글을 넘긴다 (이 브라우저 안에서만, 한 번 쓰고 삭제, 10분 지나면 무시) ----
 document.addEventListener('click', e => {
@@ -3049,6 +3211,7 @@ function lcActionFor(row){
 function lcHasSafeFix(row){
   const t = row.perPlatform.map(pp => pp.text || '').join('\n');
   if (row.chk.id === 'hidden') return lcHiddenScan(t).length > 0;
+  if (row.chk.id === 'hashtags') return lcHtReady() && lcHtFix(t, { sureOnly: true }).count > 0;
   if (row.chk.id === 'markdown') return !cfMdFindPlaceholders(t).length && (lcFixMarkdown(t).count + lcFixBullets(t).count + lcFancyFix(t).count) > 0;
   return false;
 }
@@ -3172,11 +3335,12 @@ function lcFixSpaces(text){
   t = t.replace(/(\S) {2,}(?=\S)/g, (m, a) => { n++; return a + ' '; });
   return { text: t, count: n };
 }
-const LC_FIX_ORDER = ['chatter', 'markdown', 'fancy', 'bullets', 'hidden', 'fullwidth', 'spacing', 'spaces'];
+const LC_FIX_ORDER = ['chatter', 'markdown', 'fancy', 'hashcase', 'bullets', 'hidden', 'fullwidth', 'spacing', 'spaces'];
 const LC_FIX_LABELS = {
   chatter:'Leftover chatbot line (“Sure! Here’s a post:”, “Let me know if you’d like changes”)',
   markdown:'Formatting symbols that won’t show up (**, #, `, [text](link))',
   fancy:'Fancy letters made from symbols (𝗯𝗼𝗹𝗱 → bold)',
+  hashcase:'Capitals in run-together hashtags (#sidehustle → #SideHustle)',
   bullets:'Dash bullets → •',
   hidden:'Invisible or look-alike characters',
   fullwidth:'Full-width punctuation in English text (，→ ,)',
@@ -3188,6 +3352,7 @@ function lcApplyFix(id, text){
     case 'chatter': return lcRemoveChatter(text);
     case 'markdown': return lcFixMarkdown(text);
     case 'fancy': return lcFancyFix(text);
+    case 'hashcase': return lcHtFix(text, { sureOnly: true });
     case 'bullets': return lcFixBullets(text);
     case 'hidden': return lcHiddenFix(text, new Set(['invisible', 'space']));
     case 'fullwidth': return lcHiddenFix(text, new Set(['fullwidth']));
@@ -3906,8 +4071,8 @@ const LC_EXPLAIN = {
     ko:{ name:'글 덩어리', act:'긴 문단 나누기', what:'줄바꿈 없이 긴 문단이에요.', why:'휴대폰에서 큰 글 덩어리는 읽기 부담스러워서 그냥 넘기게 돼요.', fix:'한 문단을 1~3문장으로 짧게 나누세요.' } },
   emoji: { what:'A lot of emoji, or emoji used in place of words.', why:'A few help; many make a post look spammy, and screen readers read each one aloud.', fix:'Keep the one to three that add meaning, and don’t swap a word for an emoji.',
     ko:{ name:'이모지', act:'이모지 줄이기', what:'이모지가 많거나 단어 대신 쓰였어요.', why:'몇 개는 도움이 되지만 많으면 스팸처럼 보이고, 화면 낭독기는 하나하나 소리 내어 읽어요.', fix:'의미를 더하는 1~3개만 남기고, 단어를 이모지로 바꾸지 마세요.' } },
-  hashtags: { what:'Too many hashtags, or tags that are hard to read.', why:'A long string of tags looks like spam, and #alllowercasewords are hard to read.', fix:'Use a few relevant tags and capitalize each word.', ex:['#remotework #productivity #startup #growth #success', '#RemoteWork #Productivity'],
-    ko:{ name:'해시태그', act:'해시태그 정리', what:'해시태그가 너무 많거나 읽기 어려워요.', why:'태그가 길게 이어지면 스팸처럼 보이고, 소문자로 붙여 쓴 태그는 읽기 힘들어요.', fix:'관련 있는 몇 개만 쓰고, 단어마다 첫 글자를 대문자로 쓰세요(#RemoteWork).' } },
+  hashtags: { what:'Too many hashtags, or tags that are hard to read.', why:'A long string of tags looks like spam, and #alllowercasewords are hard to read.', fix:'Use a few relevant tags and capitalize each word (the one-tap fix adds the capitals).', ex:['#remotework #productivity #startup #growth #success', '#RemoteWork #Productivity'],
+    ko:{ name:'해시태그', act:'해시태그 정리', what:'해시태그가 너무 많거나 읽기 어려워요.', why:'태그가 길게 이어지면 스팸처럼 보이고, 소문자로 붙여 쓴 태그는 읽기 힘들어요.', fix:'관련 있는 몇 개만 쓰고, 단어마다 첫 글자를 대문자로 쓰세요(#RemoteWork). 원탭 수정이 대문자를 넣어 줘요.' } },
   linkplacement: { what:'Your post has a link in the body.', why:'LinkedIn tends to show posts with outside links to fewer people, especially from company pages.', fix:'Optional: put the link in the first comment and say so in the post.',
     ko:{ name:'링크 위치', act:'링크를 첫 댓글로(선택)', what:'본문에 링크가 있어요.', why:'링크드인은 외부 링크가 있는 글을 덜 보여주는 경향이 있어요(특히 회사 페이지).', fix:'선택 사항이에요. 링크는 첫 댓글에 넣고, 본문에 “링크는 댓글에”라고 적으세요.' } },
   markdown: { what:'Markdown symbols like ** or ###, fancy letters like 𝗯𝗼𝗹𝗱 made from math symbols, or a leftover placeholder like [Your Name].', why:'LinkedIn and X don’t turn ** into bold, so readers just see the stars. Fancy letters look bold, but screen readers may skip them and search may not find them.', fix:'Remove the symbols and turn fancy letters back into normal ones (the one-tap fix does both), then fill in any placeholder.', ex:['**Big news**: we launched.', 'Big news: we launched.'],
@@ -3988,6 +4153,10 @@ function lcRowExtrasHtml(row){
   let h = lcExplainHtml(id);
   if (id === 'structural' && row.status !== 'good' && lcRowHas(row, t => /—|―|\s–\s|\s--\s/.test(t)))
     h += `<a class="lc-linkbtn lc-dash-link" href="/em-dash-remover" target="_blank" rel="noopener" data-lc-send>Fix the em dashes one at a time →</a>`;
+  if (id === 'hashtags' && lcHtReady() && lcRowHas(row, t => lcHtScan(t).some(x => x.sug.change && !x.sug.sure)))
+    h += `<a class="lc-linkbtn lc-dash-link" href="/camel-case-hashtags" target="_blank" rel="noopener" data-lc-send>Pick the unsure hashtags one by one →</a>`;
+  if (id === 'emoji' && row.status !== 'good')
+    h += `<a class="lc-linkbtn lc-dash-link" href="/screen-reader-preview" target="_blank" rel="noopener" data-lc-send>Hear what a screen reader says for this post →</a>`;
   if (['jargon', 'authenticity', 'translation'].includes(id) && row.status !== 'good'){
     const terms = lcMarkedTerms(row).slice(0, 8);
     if (terms.length) h += `<div class="lc-ignore"><span>Fine for your readers? Stop flagging:</span>${terms.map(t => `<button type="button" class="lc-chip" data-lc-ignore="${id}" data-term="${lcEsc(t)}" aria-label="Stop flagging ${lcEsc(t)}">${lcEsc(t)} ✕</button>`).join('')}</div>`;
@@ -4202,7 +4371,7 @@ lcRenderPrefs();
   lcTodayRender(pick, st);
 })();
 </script>
-<script src="/finder.js?v=20261118" defer></script>
+<script src="/finder.js?v=20261119" defer></script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2d9e6201235044e7a6102cf102d0fdfc"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

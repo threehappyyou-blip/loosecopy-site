@@ -383,7 +383,8 @@
 <li><b>Code and strike-through marks:</b> <code>`word`</code> and <code>~~word~~</code> become word</li>
 <li><b>Links:</b> <code>[guide](https://example.com)</code> becomes guide (https://example.com)</li>
 <li><b>Dash bullets:</b> <code>- point</code> becomes • point</li>
-<li><b>Fancy letters:</b> 𝗯𝗼𝗹𝗱 or 𝘪𝘵𝘢𝘭𝘪𝘤 letters from font generators become normal letters</li>
+<li><b>Fancy letters:</b> <span aria-hidden="true">𝗯𝗼𝗹𝗱 or 𝘪𝘵𝘢𝘭𝘪𝘤 </span>bold or italic letters from font generators become normal letters</li>
+<li><b>Hashtag capitals:</b> #sidehustle becomes #SideHustle, so screen readers can read the words (<a href="/camel-case-hashtags">more on hashtag capitals</a>)</li>
 <li><b>Chatbot lines:</b> a first line like “Sure! Here’s a LinkedIn post:” or a last line like “Let me know if you’d like any changes.”</li>
 <li><b>Invisible and look-alike characters:</b> zero-width spaces disappear, and narrow no-break spaces (U+202F) become normal spaces</li>
 <li><b>Full-width punctuation in English text:</b> <code>，</code> becomes a normal comma, but only in English text, never next to Chinese, Japanese or Korean</li>
@@ -444,7 +445,7 @@
 </main>
 
 <script>
-// ---- engine: copied verbatim from app.html (parity test: verify_1118 parity) ----
+// ---- engine: copied verbatim from app.html (parity test: verify_1119 parity) ----
 // <lc-hidden-core>
 // ---- Hidden-character checker core: rules only, no AI ----
 // Finds invisible characters, spaces that only look like spaces, full-width punctuation left
@@ -712,6 +713,160 @@ function lcFancyFix(text){
   return { text: out + text.slice(cursor), count: hits.length };
 }
 // </lc-fancy-core>
+// <lc-hashtag-core>
+// ---- Hashtag capitals core: rules only, no AI ----
+// #socialmediatips → #SocialMediaTips. A screen reader can't tell where the words in a run-together hashtag start,
+// so it reads one long word; capitals fix that, and platforms treat both spellings as the same hashtag.
+// Splitting uses common English words (SCOWL) plus names, brands and social-media terms from /hashtag-words.js
+// (LC_WORD_DATA). When a split is only a guess, the page asks instead of changing it. Nothing leaves the browser.
+// Kept identical in camel-case-hashtags.html, screen-reader-preview.html and app.html — edit all three together.
+var LC_HT_LEVEL_COST = [0, 0.8, 1.9, 2.7];          // SCOWL sizes 10, 20, 35, 40: rarer words cost more
+var LC_HT_TERM_COST = 0.9, LC_HT_PER_WORD = 3, LC_HT_DIGITS_COST = 0.5;
+// A split that uses one of these is embarrassing if wrong (#therapistfinder, #penisland): it costs more and gets a second look.
+var LC_HT_AWKWARD = { anal:1, arse:1, ass:1, bum:1, butt:1, cock:1, cum:1, dick:1, fart:1, nazi:1, nob:1, penis:1, piss:1, poo:1, porn:1,
+  rape:1, rapist:1, sex:1, sexy:1, shit:1, slut:1, tit:1, tits:1, turd:1, whore:1 };
+
+// Two-letter words a hashtag really uses ("#womenintech", "#opentowork"); other two-letter pieces only come from the term list (AI, UX).
+var LC_HT_TWO = { am:1, an:1, as:1, at:1, be:1, by:1, do:1, go:1, he:1, hi:1, if:1, in:1, is:1, it:1, me:1, my:1, no:1, of:1, oh:1, ok:1,
+  on:1, or:1, so:1, to:1, up:1, us:1, we:1 };
+
+// Little words that join the others ("#artistsoninstagram" is artists + on + instagram, not artist + son): a small discount.
+var LC_HT_JOIN = { a:1, an:1, and:1, at:1, by:1, for:1, from:1, i:1, in:1, is:1, it:1, me:1, my:1, of:1, on:1, or:1, our:1, the:1, to:1,
+  us:1, we:1, with:1, you:1, your:1 };
+
+function lcHtReady(){ return typeof LC_WORD_DATA !== 'undefined'; }
+// Does the text have a hashtag with small letters, i.e. one that might need capitals? Then the word list is worth loading.
+function lcHtNeed(text){ return /(^|[^\p{L}\p{N}_&\/#@])#[A-Za-z0-9]*[a-z][A-Za-z0-9]*/u.test(text || ''); }
+// Load /hashtag-words.js once, on demand (pages that always need it include it with a script tag instead).
+function lcHtLoad(done){
+  if (lcHtReady()){ if (done) done(); return; }
+  if (typeof document === 'undefined') return;
+  if (lcHtLoad.q){ if (done) lcHtLoad.q.push(done); return; }
+  lcHtLoad.q = done ? [done] : [];
+  var el = document.createElement('script');
+  el.src = '/hashtag-words.js?v=20261119'; el.async = true;
+  el.onload = function(){ var q = lcHtLoad.q || []; lcHtLoad.q = null; q.forEach(function (f){ try { f(); } catch (e) {} }); };
+  el.onerror = function(){ lcHtLoad.q = null; el.remove(); };
+  document.head.appendChild(el);
+}
+function lcHtWords(){
+  if (lcHtWords.m) return lcHtWords.m;
+  if (!lcHtReady()) return null;
+  var m = new Map(), cased = {};
+  LC_WORD_DATA.levels.forEach(function (s, i){ s.split(' ').forEach(function (w){ if (w && !m.has(w)) m.set(w, LC_HT_LEVEL_COST[i]); }); });
+  LC_WORD_DATA.terms.split(' ').forEach(function (w){ if (w && !(m.get(w) <= LC_HT_TERM_COST)) m.set(w, LC_HT_TERM_COST); });
+  LC_WORD_DATA.cased.split(' ').forEach(function (p){ var i = p.indexOf(':'); if (i > 0) cased[p.slice(0, i)] = p.slice(i + 1); });
+  lcHtWords.cased = cased;
+  return (lcHtWords.m = m);
+}
+// What one piece of a hashtag costs as a word, or null if it can't be one.
+function lcHtPieceCost(w, m){
+  if (/^\d+$/.test(w)) return LC_HT_DIGITS_COST;
+  var c = m.get(w);
+  if (c === undefined) return null;
+  if (w.length === 1 && w !== 'a' && w !== 'i') return null;
+  if (w.length === 2 && !LC_HT_TWO[w] && c !== LC_HT_TERM_COST) return null;            // "em", "ox": not a word in a hashtag
+  return c + (LC_HT_AWKWARD[w] ? 2.5 : 0) - (LC_HT_JOIN[w] ? 1 : 0);
+}
+// The cheapest ways to cut a lower-case hashtag into words (up to 4), cheapest first: [{ toks, cost, unknown }].
+function lcHtSplit(s){
+  var m = lcHtWords(), K = 4, n = s.length, best = [[{ cost:0, toks:[], unknown:0 }]];
+  for (var j = 1; j <= n; j++){
+    var cands = [];
+    for (var i = Math.max(0, j - 24); i < j; i++){
+      if (!best[i] || !best[i].length) continue;
+      var w = s.slice(i, j), c, unk = 0;
+      if (/\d/.test(w)){
+        // a number is one piece (2026, 100), unless a known term carries it (b2b, web3, covid19)
+        if (/^\d+$/.test(w)){ if (/\d/.test(s.charAt(i - 1)) || /\d/.test(s.charAt(j))) continue; c = LC_HT_DIGITS_COST; }
+        else { c = m.get(w); if (c === undefined) continue; }
+      } else {
+        c = lcHtPieceCost(w, m);
+        if (c === null){ c = 5 + 1.5 * w.length; unk = 1; }   // not a word we know: allowed, but expensive
+      }
+      for (var k = 0; k < best[i].length; k++){
+        var p = best[i][k];
+        cands.push({ cost: p.cost + LC_HT_PER_WORD + c, toks: p.toks.concat([w]), unknown: p.unknown + unk });
+      }
+    }
+    cands.sort(function (a, b){ return a.cost - b.cost; });
+    best[j] = cands.slice(0, K);
+  }
+  return best[n] || [];
+}
+function lcHtFormat(toks){
+  var cased = lcHtWords.cased || {};
+  return toks.map(function (t){ return cased[t] || (/^\d/.test(t) ? t : t.charAt(0).toUpperCase() + t.slice(1)); }).join('');
+}
+// What to do with one hashtag body ("socialmediatips"): { change, fix, options, sure, guess, misread, why }.
+// change: there's a better spelling; sure: safe to apply without asking; options: spellings to offer (fix first).
+function lcHtSuggest(body){
+  var m = lcHtWords(), keep = { change:false, fix:body, options:[], sure:true };
+  if (!m) return null;
+  if (!/^[A-Za-z0-9]+$/.test(body)){ keep.why = 'other'; return keep; }            // underscores, accents, other scripts
+  if (/[A-Z]/.test(body.slice(1))){ keep.why = 'cased'; return keep; }              // capitals inside already: the writer chose them
+  var s = body.toLowerCase();
+  if (!/[a-z]/.test(s)){ keep.why = 'number'; return keep; }
+  var cased = lcHtWords.cased, paths = lcHtSplit(s);
+  if (!paths.length){ keep.why = 'unknown'; return keep; }
+  var top = paths[0], guess = lcHtFormat(top.toks);
+  if (top.toks.length === 1){
+    // one word stays as it is, except brands and acronyms that have their own capitals (#linkedin → #LinkedIn, #seo → #SEO)
+    if (cased[s] && cased[s] !== body) return { change:true, fix:cased[s], options:[cased[s]], sure:true, guess:cased[s] };
+    keep.why = 'one-word'; return keep;
+  }
+  var awkward = top.toks.some(function (w){ return LC_HT_AWKWARD[w]; });
+  // a real second reading (#superbowl: Super Bowl or Superb Owl), not the same words cut finer (Throwback / Throw Back)
+  var cuts = function (p){ var at = 0, set = {}; p.toks.forEach(function (t){ at += t.length; set[at] = 1; }); return set; };
+  var topCuts = cuts(top);
+  var close = paths.slice(1).filter(function (p){
+    if (p.unknown || p.cost - top.cost >= 1.5) return false;
+    var pc = cuts(p), finer = Object.keys(topCuts).every(function (k){ return pc[k]; });
+    return !finer && p.toks.every(function (w){ var c = lcHtPieceCost(w, m); return c !== null && (c <= LC_HT_LEVEL_COST[1] || c === LC_HT_TERM_COST); });
+  });
+  var misread = paths.slice(1).filter(function (p){ return !awkward && p.cost - top.cost < 6 && p.toks.some(function (w){ return LC_HT_AWKWARD[w]; }); })[0];
+  var rareShort = top.toks.some(function (w){ return w.length <= 4 && !/^\d+$/.test(w) && m.get(w) >= LC_HT_LEVEL_COST[2] && m.get(w) !== LC_HT_TERM_COST; });
+  var options = [guess];
+  close.forEach(function (p){ var f = lcHtFormat(p.toks); if (options.indexOf(f) === -1 && options.length < 3) options.push(f); });
+  var res = { change:true, fix:guess, options:options, guess:guess, misread: misread ? lcHtFormat(misread.toks) : null,
+    sure: !top.unknown && options.length === 1 && !awkward && !rareShort };
+  if (top.unknown){ res.change = false; res.fix = body; res.why = 'unknown'; }     // a word we don't know: offer the guess, change nothing
+  else if (!res.sure) res.why = awkward ? 'awkward' : options.length > 1 ? 'ambiguous' : 'rare';
+  return res;
+}
+// Every hashtag in a post: { index, text:'#socialmediatips', body, sug }. Skips C#, #1, &#39; and hashtags inside links.
+function lcHtFind(text){
+  var out = [], urls = [], m, re = /https?:\/\/\S+/g;
+  if (!text) return out;
+  while ((m = re.exec(text)) !== null) urls.push([m.index, m.index + m[0].length]);
+  re = /#([\p{L}\p{N}_]+)/gu;
+  while ((m = re.exec(text)) !== null){
+    var at = m.index;
+    if (at > 0 && /[\p{L}\p{N}_&#\/@]/u.test(text.charAt(at - 1))) continue;
+    if (urls.some(function (u){ return at >= u[0] && at < u[1]; })) continue;
+    if (!/[A-Za-z]/.test(m[1])) continue;
+    out.push({ index:at, text:m[0], body:m[1] });
+  }
+  return out;
+}
+function lcHtScan(text){
+  if (!lcHtReady()) return [];
+  return lcHtFind(text).map(function (h){ h.sug = lcHtSuggest(h.body); return h; });
+}
+// Apply capitals. choices: { index: spelling or null to keep }; without a choice a hashtag gets its fix when
+// opts.sureOnly is off (the page shows the unsure ones) or when it's sure (the one-tap fix on /app).
+function lcHtFix(text, opts){
+  opts = opts || {};
+  var hits = lcHtScan(text), out = '', cursor = 0, count = 0;
+  hits.forEach(function (h){
+    var s = h.sug, pick = opts.choices && Object.prototype.hasOwnProperty.call(opts.choices, h.index) ? opts.choices[h.index] : undefined;
+    var to = pick !== undefined ? (pick === null ? h.body : pick) : (s.change && (s.sure || !opts.sureOnly) ? s.fix : h.body);
+    if (to === h.body) return;
+    out += text.slice(cursor, h.index) + '#' + to; cursor = h.index + h.text.length; count++;
+  });
+  return { text: out + text.slice(cursor), count: count };
+}
+// </lc-hashtag-core>
 function cfEscapeHtml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function lcEsc(s){ return cfEscapeHtml(String(s)).replace(/"/g, '&quot;'); }
 const LC_CHAT_INTRO_RES = [
@@ -790,11 +945,12 @@ function lcFixSpaces(text){
   t = t.replace(/(\S) {2,}(?=\S)/g, (m, a) => { n++; return a + ' '; });
   return { text: t, count: n };
 }
-const LC_FIX_ORDER = ['chatter', 'markdown', 'fancy', 'bullets', 'hidden', 'fullwidth', 'spacing', 'spaces'];
+const LC_FIX_ORDER = ['chatter', 'markdown', 'fancy', 'hashcase', 'bullets', 'hidden', 'fullwidth', 'spacing', 'spaces'];
 const LC_FIX_LABELS = {
   chatter:'Leftover chatbot line (“Sure! Here’s a post:”, “Let me know if you’d like changes”)',
   markdown:'Formatting symbols that won’t show up (**, #, `, [text](link))',
   fancy:'Fancy letters made from symbols (𝗯𝗼𝗹𝗱 → bold)',
+  hashcase:'Capitals in run-together hashtags (#sidehustle → #SideHustle)',
   bullets:'Dash bullets → •',
   hidden:'Invisible or look-alike characters',
   fullwidth:'Full-width punctuation in English text (，→ ,)',
@@ -806,6 +962,7 @@ function lcApplyFix(id, text){
     case 'chatter': return lcRemoveChatter(text);
     case 'markdown': return lcFixMarkdown(text);
     case 'fancy': return lcFancyFix(text);
+    case 'hashcase': return lcHtFix(text, { sureOnly: true });
     case 'bullets': return lcFixBullets(text);
     case 'hidden': return lcHiddenFix(text, new Set(['invisible', 'space']));
     case 'fullwidth': return lcHiddenFix(text, new Set(['fullwidth']));
@@ -922,7 +1079,7 @@ function lcXLength(text){
   var statusEl = document.getElementById('clStatus'), countsEl = document.getElementById('clCounts'), catsEl = document.getElementById('clCats');
   var diffEl = document.getElementById('clDiff'), copyBtn = document.getElementById('copyBtn');
   var off = new Set();   // kinds of change switched off for this visit
-  var NAMES = { chatter:['chatbot line', 'chatbot lines'], markdown:['formatting mark', 'formatting marks'], fancy:['word in fancy letters', 'words in fancy letters'], bullets:['dash bullet', 'dash bullets'],
+  var NAMES = { chatter:['chatbot line', 'chatbot lines'], markdown:['formatting mark', 'formatting marks'], fancy:['word in fancy letters', 'words in fancy letters'], hashcase:['hashtag given capitals', 'hashtags given capitals'], bullets:['dash bullet', 'dash bullets'],
     hidden:['hidden character', 'hidden characters'], fullwidth:['full-width punctuation mark', 'full-width punctuation marks'],
     spacing:['space before punctuation', 'spaces before punctuation'], spaces:['extra space', 'extra spaces'] };
   function name(f){ return f.count + ' ' + NAMES[f.id][f.count === 1 ? 0 : 1]; }
@@ -930,6 +1087,7 @@ function lcXLength(text){
   function run(){
     var text = input.value;
     if (!text.trim()){ box.hidden = true; statusEl.textContent = 'Nothing pasted yet.'; return; }
+    if (!lcHtReady() && lcHtNeed(text)) lcHtLoad(run);   // hashtag capitals need the word list: fetch it, then clean again
     var found = lcSafeFixScan(text);
     var on = found.filter(function (f){ return !off.has(f.id); });
     var res = lcSafeFixApply(text, on.map(function (f){ return f.id; }));
