@@ -61,7 +61,7 @@ Loosecopy is a small, independently-run tool. It has no user accounts: pasted te
 
 - [Does ChatGPT watermark text?](https://loosecopy.com/ai-text-watermarks): Sourced and dated (verified 18 November 2026): OpenAI is rolling out a watermark for ChatGPT and Codex text in the EU, announced 5 October 2026 (API opt-in elsewhere); Anthropic watermarks Claude text worldwide; Google has watermarked Gemini chatbot text with SynthID Text since 2024. How word-choice watermarks work, what weakens them (short text, heavy rewriting, translation), who can check, and what a result proves.
 - [Hidden characters in ChatGPT text](https://loosecopy.com/chatgpt-hidden-characters): What the narrow no-break spaces (U+202F) found in some ChatGPT answers are, why they are not OpenAI's watermark (which lives in word choice), and when to remove them.
-- [LinkedIn links: post or first comment?](https://loosecopy.com/linkedin-link-in-comments): What large studies found about reach for LinkedIn posts with links, the personal-profile vs company-page difference, and the reach-vs-clicks trade-off of the first-comment workaround.
+- [LinkedIn links: post or first comment?](https://loosecopy.com/linkedin-link-in-comments): What large studies found about reach for LinkedIn posts with links, where they disagree (first-comment links, company pages), and how to decide between reach and clicks.
 
 - [Why AI Detectors Get It Wrong](https://loosecopy.com/ai-detectors-explained): Sourced research on AI-text-detector unreliability.
 - [AI Disclosure Rules by Platform](https://loosecopy.com/ai-disclosure-policies): What X, LinkedIn, Meta, and Google actually require, with sources.
