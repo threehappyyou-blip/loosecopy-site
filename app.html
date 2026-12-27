@@ -1514,13 +1514,14 @@ function cfCheckJargon(text){
 }
 
 // ---- 9. Is a raw link sitting in your post? (link-placement-checker.html) ----
-const CF_LINK_URL_RE = /\bhttps?:\/\/[^\s<>"')\]]+|\bwww\.[^\s<>"')\]]+|\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.){1,}(?:com|net|org|io|co|dev|app|ai|me|info|biz|us|uk|ca)\b(?:\/[^\s<>"')\]]*)?/gi;
+const CF_LINK_URL_RE = /\bhttps?:\/\/[^\s<>"')\]]+|\bwww\.[^\s<>"')\]]+|\b(?:lnkd\.in|youtu\.be|bit\.ly|buff\.ly|ow\.ly|cutt\.ly|rebrand\.ly|t\.ly|goo\.gl|is\.gd|rb\.gy|amzn\.to)(?![\w-]|\.\w)(?:\/[^\s<>"')\]]*)?|\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.){1,}(?:com|net|org|io|co|dev|app|ai|me|info|biz|us|uk|ca)\b(?:\/[^\s<>"')\]]*)?/gi;
 function cfLinkFind(text){
   const hits = [];
   let m;
   const re = new RegExp(CF_LINK_URL_RE.source, CF_LINK_URL_RE.flags);
   while ((m = re.exec(text)) !== null){
     if (text[m.index - 1] === '@') continue;
+    if (/^(?:lnkd\.in|youtu\.be|bit\.ly|buff\.ly|ow\.ly|cutt\.ly|rebrand\.ly|t\.ly|goo\.gl|is\.gd|rb\.gy|amzn\.to)/i.test(m[0]) && /\w[.-]$/.test(text.slice(Math.max(0, m.index - 2), m.index))) continue; // sub.bit.ly, my-bit.ly
     const trimmed = m[0].replace(/[.,;:!?'")\]]+$/, '');
     if (!trimmed) continue;
     hits.push({ text: trimmed, index: m.index });
@@ -3606,7 +3607,7 @@ async function lcCopyFor(p, box, btn){
   if (p.openUrl) html += ` <a href="${lcEsc(p.openUrl(clean.text))}" target="_blank" rel="noopener">${p.openLabel} &rarr;</a>`;
   if (p.id === 'linkedin'){
     const sp = lcSplitLinks(clean.text);
-    if (sp) html += `<span class="muted">This post has ${sp.count === 1 ? 'a link' : sp.count + ' links'}. LinkedIn tends to show posts with links to fewer people (mostly company pages), so you can put ${sp.count === 1 ? 'it' : 'them'} in the first comment instead:</span><span class="lc-link-steps"><button type="button" class="lc-show" data-step="post">1 · Copy post without the link</button><button type="button" class="lc-show" data-step="comment">2 · Copy the link for your comment</button></span>`;
+    if (sp) html += `<span class="muted">This post has ${sp.count === 1 ? 'a link' : sp.count + ' links'}. LinkedIn tends to show posts with links to fewer people, so you can put ${sp.count === 1 ? 'it' : 'them'} in the first comment instead:</span><span class="lc-link-steps"><button type="button" class="lc-show" data-step="post">1 · Copy post without the link</button><button type="button" class="lc-show" data-step="comment">2 · Copy the link for your comment</button></span>`;
   }
   note.innerHTML = html;
   note.hidden = false;
@@ -3644,7 +3645,7 @@ function lcUpdateLiLinks(){
   box.dataset.key = key;
   if (!sp){ box.hidden = true; box.innerHTML = ''; return; }
   box.hidden = false;
-  box.innerHTML = `<div>This post has ${sp.count === 1 ? 'a link' : sp.count + ' links'}. LinkedIn tends to show posts with links to fewer people (mostly company pages). Optional: put ${sp.count === 1 ? 'it' : 'them'} in the first comment.</div><div class="lc-link-steps"><button type="button" class="voice-copy-btn" data-step="post">1 · Copy post without the link</button><button type="button" class="voice-copy-btn" data-step="comment">2 · Copy the link for your comment</button></div>`;
+  box.innerHTML = `<div>This post has ${sp.count === 1 ? 'a link' : sp.count + ' links'}. LinkedIn tends to show posts with links to fewer people. Optional: put ${sp.count === 1 ? 'it' : 'them'} in the first comment.</div><div class="lc-link-steps"><button type="button" class="voice-copy-btn" data-step="post">1 · Copy post without the link</button><button type="button" class="voice-copy-btn" data-step="comment">2 · Copy the link for your comment</button></div>`;
   box.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', async () => {
     if (!reviewCheck.checked){ nudgeReviewGate(b); return; }
     const cur = lcSplitLinks(lcCleanForPlatform(linkedinText.value).text);
@@ -4073,7 +4074,7 @@ const LC_EXPLAIN = {
     ko:{ name:'이모지', act:'이모지 줄이기', what:'이모지가 많거나 단어 대신 쓰였어요.', why:'몇 개는 도움이 되지만 많으면 스팸처럼 보이고, 화면 낭독기는 하나하나 소리 내어 읽어요.', fix:'의미를 더하는 1~3개만 남기고, 단어를 이모지로 바꾸지 마세요.' } },
   hashtags: { what:'Too many hashtags, or tags that are hard to read.', why:'A long string of tags looks like spam, and #alllowercasewords are hard to read.', fix:'Use a few relevant tags and capitalize each word (the one-tap fix adds the capitals).', ex:['#remotework #productivity #startup #growth #success', '#RemoteWork #Productivity'],
     ko:{ name:'해시태그', act:'해시태그 정리', what:'해시태그가 너무 많거나 읽기 어려워요.', why:'태그가 길게 이어지면 스팸처럼 보이고, 소문자로 붙여 쓴 태그는 읽기 힘들어요.', fix:'관련 있는 몇 개만 쓰고, 단어마다 첫 글자를 대문자로 쓰세요(#RemoteWork). 원탭 수정이 대문자를 넣어 줘요.' } },
-  linkplacement: { what:'Your post has a link in the body.', why:'LinkedIn tends to show posts with outside links to fewer people, especially from company pages.', fix:'Optional: put the link in the first comment and say so in the post.',
+  linkplacement: { what:'Your post has a link in the body.', why:'LinkedIn tends to show posts with outside links to fewer people.', fix:'Optional: put the link in the first comment and say so in the post.',
     ko:{ name:'링크 위치', act:'링크를 첫 댓글로(선택)', what:'본문에 링크가 있어요.', why:'링크드인은 외부 링크가 있는 글을 덜 보여주는 경향이 있어요(특히 회사 페이지).', fix:'선택 사항이에요. 링크는 첫 댓글에 넣고, 본문에 “링크는 댓글에”라고 적으세요.' } },
   markdown: { what:'Markdown symbols like ** or ###, fancy letters like 𝗯𝗼𝗹𝗱 made from math symbols, or a leftover placeholder like [Your Name].', why:'LinkedIn and X don’t turn ** into bold, so readers just see the stars. Fancy letters look bold, but screen readers may skip them and search may not find them.', fix:'Remove the symbols and turn fancy letters back into normal ones (the one-tap fix does both), then fill in any placeholder.', ex:['**Big news**: we launched.', 'Big news: we launched.'],
     ko:{ name:'서식 기호', act:'서식 기호 지우기', what:'** 나 ### 같은 마크다운 기호, 수학 기호로 만든 𝗯𝗼𝗹𝗱 같은 꾸민 글씨, 또는 [Your Name] 같은 빈칸이 남아 있어요.', why:'링크드인과 X는 **를 굵은 글씨로 바꾸지 않아서 별표가 그대로 보여요. 꾸민 글씨는 굵어 보여도 화면 낭독기가 건너뛰거나 기호 이름을 읽고, 검색에도 잘 안 잡혀요.', fix:'기호를 지우고 꾸민 글씨는 보통 글씨로 바꾸세요(원탭 수정으로 둘 다 가능). 빈칸은 채우세요.' } },

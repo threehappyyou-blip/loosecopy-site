@@ -6,16 +6,16 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LinkedIn Link Checker: Post or First Comment? — Loosecopy</title>
-<meta name="description" content="Check your draft for raw links before you post. LinkedIn tends to show posts with outbound links to fewer people; the usual fix is the first comment.">
+<meta name="description" content="Paste your LinkedIn post to find every link before you post, then decide: keep it, drop the preview card, or move it to the first comment.">
 <link rel="canonical" href="https://loosecopy.com/link-placement-checker">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://loosecopy.com/link-placement-checker">
 <meta property="og:title" content="LinkedIn Link Checker: Post or First Comment? — Loosecopy">
-<meta property="og:description" content="Check your draft for raw links before you post. LinkedIn tends to show posts with outbound links to fewer people; the usual fix is the first comment.">
+<meta property="og:description" content="Paste your LinkedIn post to find every link before you post, then decide: keep it, drop the preview card, or move it to the first comment.">
 <meta property="og:image" content="https://loosecopy.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LinkedIn Link Checker: Post or First Comment? — Loosecopy">
-<meta name="twitter:description" content="Check your draft for raw links before you post. LinkedIn tends to show posts with outbound links to fewer people; the usual fix is the first comment.">
+<meta name="twitter:description" content="Paste your LinkedIn post to find every link before you post, then decide: keep it, drop the preview card, or move it to the first comment.">
 <meta name="twitter:image" content="https://loosecopy.com/og-image.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -54,7 +54,7 @@
   textarea{
     width:100%; min-height:200px; padding:16px; border:1px solid var(--border);
     background:var(--paper-card); border-radius:10px; font-family:'Inter',sans-serif;
-    font-size:1rem; color:var(--ink); resize:vertical;
+    font-size:max(16px,1rem); color:var(--ink); resize:vertical;
   }
   .row{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap;}
   .muted{color:var(--ink-soft); font-size:0.88rem;}
@@ -80,7 +80,7 @@
   .stat b{display:block; font-family:'Sora',sans-serif; font-size:1.3rem; color:var(--ink); font-weight:500;}
   .highlighted{
     white-space:pre-wrap; background:var(--paper-card); border:1px solid var(--border); border-radius:10px;
-    padding:16px 18px; font-size:0.96rem; line-height:1.75; margin-bottom:16px;
+    padding:16px 18px; font-size:0.96rem; line-height:1.75; margin-bottom:16px; overflow-wrap:anywhere;
   }
   mark.link{background:var(--orange-wash); border-bottom:2px solid var(--amber);}
 
@@ -138,6 +138,10 @@
 
   /* ---- Explainer, examples & FAQ below the tool (SEO round 2026-11) ---- */
   .lc-more{margin-top:44px;}
+  .keyfacts{background:var(--paper-card); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:14px 18px 10px; margin:20px 0 8px;}
+  .lc-more .keyfacts h2{font-size:1rem; margin:0 0 6px;}
+  .keyfacts ul{margin:0; padding-left:18px;}
+  .keyfacts li{font-size:0.94rem; margin:5px 0;}
   .lc-more h2{font-size:1.25rem; margin:34px 0 10px;}
   .lc-more h3{font-size:1rem; margin:20px 0 6px;}
   .lc-more p, .lc-more li{font-size:0.95rem; line-height:1.65;}
@@ -157,7 +161,7 @@
  "@type": "WebApplication",
  "name": "Link Placement Checker",
  "url": "https://loosecopy.com/link-placement-checker",
- "description": "Check your draft for raw links before you post. LinkedIn tends to show posts with outbound links to fewer people; the usual fix is the first comment.",
+ "description": "Paste your LinkedIn post to find every link before you post, then decide: keep it, drop the preview card, or move it to the first comment.",
  "applicationCategory": "UtilitiesApplication",
  "operatingSystem": "Any",
  "browserRequirements": "Requires JavaScript",
@@ -181,34 +185,34 @@
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "Does LinkedIn penalize posts with links?",
+   "name": "Does a link preview card hurt reach more than a typed URL?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "LinkedIn hasn't put a number on it, but studies covering hundreds of thousands of posts find that posts with links get fewer impressions, by roughly a quarter to a third at the median. The gap looks larger for company pages than for personal profiles."
+    "text": "It may. MagicPost (October 2026, personal profiles only) found about 35% fewer impressions when the card was the only visual and about 3% fewer for a URL in the post. Buffer (December 2026) found 28% fewer with a card and 16% fewer with a URL in the text, but warns against comparing those two directly because they come from different accounts. Neither study proves that the card is the cause."
    }
   },
   {
    "@type": "Question",
-   "name": "Should I put the link in the first comment?",
+   "name": "How do I remove the link preview on a LinkedIn post?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "It tends to protect reach, but fewer people click it. Use the first comment when you mostly want the post seen, and the post itself when the click is the whole point."
+    "text": "Paste the full URL, wait for the preview card to load, then click the X in the corner of the card. The URL stays in your text and stays clickable."
    }
   },
   {
    "@type": "Question",
-   "name": "Do links hurt reach on X (Twitter)?",
+   "name": "Does putting the link in the first comment still help?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "It's less clear. Some creators report a similar effect on X, but there's no equivalent official statement or large public study, so this checker's flag matters less there."
+    "text": "The evidence is mixed. Buffer saw 15% more impressions than for posts without a link, but in a smaller group of active accounts that chose to do it. MagicPost found no measurable difference between a first-comment link and a URL in the post. Either way, readers have to open the comments to find the link."
    }
   },
   {
    "@type": "Question",
-   "name": "Does the checker know which platform I am posting to?",
+   "name": "Do link shorteners hurt reach on LinkedIn?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. It flags every link because it can't tell where the text is going. You decide whether each one stays."
+    "text": "None of the studies listed on this page measures it. A short link mainly helps you count clicks, so use one if you track them and skip it if you don't."
    }
   },
   {
@@ -294,7 +298,7 @@
 
 <main class="wrap">
   <h1>LinkedIn links: in the post or the first comment?</h1>
-  <p class="lede">LinkedIn keeps people on LinkedIn — its own team has said the algorithm doesn't prioritize posts with outbound links as much as native content. The common workaround is to leave the link out of the body and drop it in the first comment instead. This finds any URL sitting in your draft so you can decide where it belongs.</p>
+  <p class="lede">Most large studies find that LinkedIn posts with a link get fewer impressions. Two of them suggest the gap is bigger when the link shows up as a preview card. Paste your draft to find every link, then decide where each one belongs.</p>
 
   <textarea id="input" placeholder="Paste your post here..."></textarea>
   <div class="row">
@@ -308,30 +312,56 @@
     <div class="highlighted" id="highlighted"></div>
     <div class="findings" id="findings"></div>
     <div class="callout" id="callout"></div>
-    <p class="source-note">LinkedIn's reduced reach for posts with outbound links is confirmed by <a href="https://blog.hootsuite.com/linkedin-algorithm/" target="_blank" rel="noopener">Hootsuite's 2026 breakdown of the LinkedIn algorithm</a>. It's less clearly documented for X/Twitter — some creators report a similar effect, but there's no equivalent official confirmation, so this note is lower-confidence there.</p>
+    <p class="source-note">LinkedIn hasn't published what a link costs. The LinkedIn figures come from the studies listed under Sources below, most of them by social media tool makers. On X, links can cost even more: <a href="https://buffer.com/resources/x-premium-review/" target="_blank" rel="noopener">Buffer's X study</a> found that link posts from accounts without Premium had a median engagement rate of 0% from March 2025.</p>
   </div>
 
-  <p class="disclaimer">This flags any URL-shaped text, whether or not it's actually going to LinkedIn — for a Twitter/X thread, a link in the body is far less of a concern. It also can't tell if a link is essential (like a signup link) versus optional; sometimes the link has to stay in the post, and that's a fine call to make.</p>
+  <p class="disclaimer">This flags any URL-shaped text, whether or not it's actually going to LinkedIn. The advice on this page is about LinkedIn. It also can't tell if a link is essential (like a signup link) versus optional; sometimes the link has to stay in the post, and that's a fine call to make.</p>
   <section class="lc-more" aria-label="About this link placement checker">
+  <div class="keyfacts"><h2>Key facts</h2><ul>
+<li>Most large studies find fewer impressions for LinkedIn posts with a link. Buffer's December 2026 study of 3.1 million link posts compared each account with itself: 28% fewer with a preview card, 16% fewer with a URL in the text.</li>
+<li>MagicPost's October 2026 study of 865,980 posts found a wider split: about 35% fewer when the preview card was the post's only visual, and about 3% fewer for a URL in the post, compared with equally promotional posts. The card gap was smaller, 27%, in January to July 2026.</li>
+<li>First-comment links are unsettled. In Buffer's data, posts with the link in a comment got 15% more impressions than posts without a link, but the group was smaller and self-selected, and Buffer calls the result "promising rather than proof". MagicPost found no measurable difference between a first-comment link and a URL in the post.</li>
+<li>Studies disagree about company pages. Ordinal's data puts most of the loss there, while Metricool's 2026 study found the opposite: posts with links got 51% more impressions than average on company pages and 27% fewer on personal profiles.</li>
+<li>LinkedIn hasn't published what a link costs, so these are observed patterns, not rules.</li>
+</ul></div>
   <h2>How the link checker works</h2>
 <p>It flags any URL-shaped text in the body of your draft, so you can decide before you post whether the link belongs there, in the first comment, or nowhere.</p>
-<p>It can't tell a must-have link, like a sign-up page, from an optional one, and it flags links even for X, where the reach question is less clear. Treat each flag as a prompt to decide, not a rule.</p>
+<p>It can't tell a must-have link, like a sign-up page, from an optional one, and it doesn't know which platform you're posting to. Treat each flag as a prompt to decide, not a rule.</p>
   <h2>What the data says about links on LinkedIn</h2>
-<p>LinkedIn hasn't published how much a link costs you, but large studies keep finding a gap. A 2026 analysis of about 358,000 posts by LinkPost, summarized by <a href="https://www.tryordinal.com/blog/linkedin-link-penalty-study" target="_blank" rel="noopener">Ordinal</a>, found a median of 448 impressions for posts with links against 705 for posts without, a 36% difference. Ordinal's own data put the loss at 26.5% and found it mostly hit company pages, with almost no effect on personal profiles.</p>
-<p>Moving the link to the first comment isn't free either. According to the same summary, it still helps company pages but costs a large share of clicks, because readers have to open the comments to find it. If the click matters more than the reach, a link in the post can still be the right call.</p>
+<p>LinkedIn hasn't published how much a link costs you, but most large studies find a gap. <a href="https://buffer.com/resources/data-linkedin-links/" target="_blank" rel="noopener">Buffer's December 2026 study</a> compared 3.1 million link posts with posts without a link from the same account in the same month. <a href="https://magicpost.in/studies/linkedin-link-penalty" target="_blank" rel="noopener">MagicPost's October 2026 study</a> did the same by quarter, for personal profiles only, and found a gap of about 17%, or about 11% once it matched the type of post and how promotional it was. A 2026 analysis of about 358,000 posts by LinkPost, summarized by <a href="https://www.tryordinal.com/blog/linkedin-link-penalty-study" target="_blank" rel="noopener">Ordinal</a>, found a 36% gap at the median across mixed account types.</p>
+<p>Not every study agrees. <a href="https://metricool.com/linkedin-trends/" target="_blank" rel="noopener">Metricool's 2026 study</a> of 673,658 posts found that posts with links did better than average on company pages and worse on personal profiles.</p>
+<p>Part of the gap may come from the content rather than the link. In MagicPost's data, 90% of posts with a link were promoting something, against 36% of posts without one.</p>
+  <h2>The preview card seems to cost more than the link</h2>
+<p>Two studies hint at this. MagicPost found 35% fewer impressions when the card was the only visual, 5% fewer for a URL in an image post, and no measurable difference for a URL in a text post. Buffer found 28% fewer with a preview card and 16% fewer with a URL in the text, but warns that those two figures come from different accounts and shouldn't be compared directly. So if a link has to stay in the post, removing the preview card may help.</p>
+<p>Moving the link to the first comment isn't a sure win. The studies above don't agree on whether it helps, and readers have to open the comments to find the link.</p>
+  <h2>Before you post: four quick decisions</h2>
+<ol>
+<li><b>Is the click the point?</b> For sign-ups, sales or event registration, keep the link in the post and give people a reason to click in the first two lines.</li>
+<li><b>Did LinkedIn add a preview card?</b> If the link stays, wait for the card to load, then click the X in its corner. The URL stays in your text as a clickable link (<a href="https://buffer.com/resources/data-linkedin-links/" target="_blank" rel="noopener">Buffer's how-to</a>).</li>
+<li><b>Are you posting from a company page?</b> The studies point in opposite directions, so compare a few of your own posts with and without links.</li>
+<li><b>More than one link?</b> In one analyst's 2026 data (Richard van der Blom, cited by <a href="https://www.tryordinal.com/blog/linkedin-link-penalty-study" target="_blank" rel="noopener">Ordinal</a>), four or more links did worse than two or three. That's a single data set, so mainly keep the links readers need.</li>
+</ol>
   <h2>Example</h2>
 <div class="lc-ex"><div><span class="lc-ex-h">Before</span>New post on our pricing changes: <code>https://example.com/pricing</code></div><div><span class="lc-ex-h">After</span>New post on our pricing changes. Link in the first comment.</div></div>
   <h2>Questions people ask</h2>
-  <h3>Does LinkedIn penalize posts with links?</h3>
-  <p>LinkedIn hasn't put a number on it, but studies covering hundreds of thousands of posts find that posts with links get fewer impressions, by roughly a quarter to a third at the median. The gap looks larger for company pages than for personal profiles.</p>
-  <h3>Should I put the link in the first comment?</h3>
-  <p>It tends to protect reach, but fewer people click it. Use the first comment when you mostly want the post seen, and the post itself when the click is the whole point.</p>
-  <h3>Do links hurt reach on X (Twitter)?</h3>
-  <p>It's less clear. Some creators report a similar effect on X, but there's no equivalent official statement or large public study, so this checker's flag matters less there.</p>
-  <h3>Does the checker know which platform I am posting to?</h3>
-  <p>No. It flags every link because it can't tell where the text is going. You decide whether each one stays.</p>
+  <h3>Does a link preview card hurt reach more than a typed URL?</h3>
+  <p>It may. MagicPost (October 2026, personal profiles only) found about 35% fewer impressions when the card was the only visual and about 3% fewer for a URL in the post. Buffer (December 2026) found 28% fewer with a card and 16% fewer with a URL in the text, but warns against comparing those two directly because they come from different accounts. Neither study proves that the card is the cause.</p>
+  <h3>How do I remove the link preview on a LinkedIn post?</h3>
+  <p>Paste the full URL, wait for the preview card to load, then click the X in the corner of the card. The URL stays in your text and stays clickable.</p>
+  <h3>Does putting the link in the first comment still help?</h3>
+  <p>The evidence is mixed. Buffer saw 15% more impressions than for posts without a link, but in a smaller group of active accounts that chose to do it. MagicPost found no measurable difference between a first-comment link and a URL in the post. Either way, readers have to open the comments to find the link.</p>
+  <h3>Do link shorteners hurt reach on LinkedIn?</h3>
+  <p>None of the studies listed on this page measures it. A short link mainly helps you count clicks, so use one if you track them and skip it if you don't.</p>
   <h3>Is my text sent anywhere?</h3>
   <p>No. The check runs in your browser, and nothing you paste is stored or sent.</p>
+  <h2>Sources</h2>
+<ul>
+<li><a href="https://buffer.com/resources/data-linkedin-links/" target="_blank" rel="noopener">Buffer: Do links hurt your reach on LinkedIn? 3M+ posts (December 2026)</a></li>
+<li><a href="https://magicpost.in/studies/linkedin-link-penalty" target="_blank" rel="noopener">MagicPost: Do links really hurt LinkedIn reach? 865,980 posts (October 2026)</a></li>
+<li><a href="https://metricool.com/linkedin-trends/" target="_blank" rel="noopener">Metricool: LinkedIn trends, 673,658 posts (2026)</a></li>
+<li><a href="https://buffer.com/resources/x-premium-review/" target="_blank" rel="noopener">Buffer: Does X Premium boost your reach? (includes link posts on X)</a></li>
+<li><a href="https://www.tryordinal.com/blog/linkedin-link-penalty-study" target="_blank" rel="noopener">Ordinal: LinkedIn link penalty study (summarizes LinkPost 2026 and Ordinal's own data)</a></li>
+</ul>
   <p><b>How much does a link really cost on LinkedIn?</b> <a href="/linkedin-link-in-comments">Read what the studies found →</a></p>
 </section>
   <nav class="lc-all-checks" aria-labelledby="lcAllChecksTitle">
@@ -373,9 +403,9 @@
 
 <script>
 (function(){
-  // 링크 위치 체커: 링크드인 알고리즘이 본문 내 외부링크가 있는 게시물의 노출을 줄인다는
-  // 리서치 확인(Hootsuite) 기반. 정규식으로 URL 탐지, AI 재호출 없음.
-  const URL_RE = /\bhttps?:\/\/[^\s<>"')\]]+|\bwww\.[^\s<>"')\]]+|\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.){1,}(?:com|net|org|io|co|dev|app|ai|me|info|biz|us|uk|ca)\b(?:\/[^\s<>"')\]]*)?/gi;
+  // 링크 위치 체커: 링크가 있는 링크드인 게시물의 노출이 줄어든다는 대규모 조사(Buffer 2026-12, MagicPost 2026-10) 기반.
+  // 정규식으로 URL 탐지, AI 재호출 없음.
+  const URL_RE = /\bhttps?:\/\/[^\s<>"')\]]+|\bwww\.[^\s<>"')\]]+|\b(?:lnkd\.in|youtu\.be|bit\.ly|buff\.ly|ow\.ly|cutt\.ly|rebrand\.ly|t\.ly|goo\.gl|is\.gd|rb\.gy|amzn\.to)(?![\w-]|\.\w)(?:\/[^\s<>"')\]]*)?|\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.){1,}(?:com|net|org|io|co|dev|app|ai|me|info|biz|us|uk|ca)\b(?:\/[^\s<>"')\]]*)?/gi;
 
   function trimTrailingPunct(u){
     return u.replace(/[.,;:!?'")\]]+$/, '');
@@ -387,6 +417,7 @@
     const re = new RegExp(URL_RE.source, URL_RE.flags);
     while ((m = re.exec(text)) !== null){
       if (text[m.index - 1] === '@'){ continue; } // email domain, not a standalone link
+      if (/^(?:lnkd\.in|youtu\.be|bit\.ly|buff\.ly|ow\.ly|cutt\.ly|rebrand\.ly|t\.ly|goo\.gl|is\.gd|rb\.gy|amzn\.to)/i.test(m[0]) && /\w[.-]$/.test(text.slice(Math.max(0, m.index - 2), m.index))) continue; // sub.bit.ly, my-bit.ly
       const trimmed = trimTrailingPunct(m[0]);
       if (!trimmed) continue;
       hits.push({ text: trimmed, index: m.index });
@@ -422,6 +453,7 @@
   input.addEventListener("input", () => {
     const wc = (input.value.trim().match(/\S+/g) || []).length;
     wordcountEl.textContent = wc + " words";
+    if (!input.value.trim()) results.style.display = "none";
   });
 
   btn.addEventListener("click", () => {
@@ -435,7 +467,7 @@
       calloutEl.innerHTML = `No link to worry about here. <a href="/app" class="lc-handoff">Run all 21 checks on this text →</a>`;
     } else {
       const plural = hits.length > 1 ? "links" : "link";
-      verdictEl.innerHTML = `<strong>${hits.length} ${plural} in the body.</strong>If this is going on LinkedIn, consider moving ${hits.length > 1 ? "them" : "it"} to the first comment instead and keeping the post itself native.`;
+      verdictEl.innerHTML = `<strong>${hits.length} ${plural} in the body.</strong>If this is going on LinkedIn, decide for each: keep it in the post (you can remove the preview card) or move it to the first comment.`;
       calloutEl.innerHTML = `A link in the post isn't wrong — sometimes it has to be there. This is just a heads-up so it's a choice, not an accident.
         Also checking formatting? <a href="/markdown-cleanup-checker">Run that check too →</a>
         <a href="/app" class="lc-handoff">Run all 21 checks on this text →</a>`;
@@ -444,7 +476,7 @@
     statRowEl.innerHTML = `<div class="stat"><b>${hits.length}</b>${hits.length === 1 ? "link" : "links"} found in body</div>`;
     highlightedEl.innerHTML = hits.length ? highlight(text, hits) : escapeHtml(text).replace(/\n/g, "<br>");
     findingsEl.innerHTML = hits.map(h => {
-      return `<div class="finding"><span class="ftag">link</span><span class="orig">${escapeHtml(h.text)}</span><span class="note">Sitting in the post body — on LinkedIn, this is the kind of thing that's usually moved to the first comment.</span></div>`;
+      return `<div class="finding"><span class="ftag">link</span><span class="orig">${escapeHtml(h.text)}</span><span class="note">In the post body. If LinkedIn adds a preview card for this link, consider removing the card.</span></div>`;
     }).join('');
 
     results.style.display = "block";

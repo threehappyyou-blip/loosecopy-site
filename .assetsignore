@@ -6,3 +6,5 @@ worker.js
 loosecopy-api-vercel
 loosecopy-api-vercel/**
 thread-splitter-char-counter.html
+handoff
+handoff/**
